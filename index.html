@@ -32,7 +32,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 .topstrip-coptic{display:none}
 .brand-name{font-size:21px!important}
 .hero-wrap{padding-top:28px!important;gap:8px!important}
-.hero-icon{width:76%!important}
+.hero-icon{width:72%!important}
 .ring{display:grid!important;grid-template-columns:repeat(3,1fr);gap:18px 6px!important;padding-bottom:20px!important;flex-basis:100%!important}
 .ring a.medal{flex-direction:column!important;text-align:center!important;gap:6px!important;min-height:44px}
 .medal .disc{width:54px!important;height:54px!important}
@@ -91,7 +91,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <!-- Hero: Saint Mina steps out of his icon -->
 <section id="top" aria-label="Explore the parish" style="position:relative;background:#14264A;overflow:hidden">
 <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden">
-<img id="bg" src="assets/hero-bg.jpg" alt="" style="position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.15);transform:translate(0.0px,0.0px)">
+<img id="bg" src="assets/hero-bg.jpg" alt="" style="position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.15);transform:translate(0.00px,0.00px)">
 <div style="position:absolute;inset:0;background:rgba(14,28,60,.42)"></div>
 </div>
 <div class="hero-wrap" style="position:relative;max-width:1240px;margin:0 auto;padding:48px 24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px">
@@ -116,8 +116,12 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 
 </nav>
 <div class="hero-icon" style="position:relative;flex:0 1 500px;width:min(500px,100%);aspect-ratio:540/840">
-<img id="panel" src="assets/mina-panel.webp" alt="" aria-hidden="true" style="position:absolute;left:0;bottom:11.8%;width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:translate(0.0px,0.0px)">
-<img id="fig" src="assets/mina-figure.webp" alt="Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.0px,0.0px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
+<div id="panelbox" aria-hidden="true" style="position:absolute;left:0;bottom:11.8%;width:100%;aspect-ratio:928/1152;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:50% 60%;transform:perspective(1400px) translate(0.00px,0.00px) rotateY(0.00deg) rotateX(0.00deg) scale(1.00)">
+<img id="panel" src="assets/mina-panel.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+<img id="shadow" src="assets/mina-figure.webp" alt="" style="position:absolute;left:0;bottom:-14.79%;width:100%;height:auto;display:block;transform-origin:50% 100%;transform:translate(26.00px,14.00px) scale(1.26);filter:brightness(0) blur(6.00px);opacity:0.50;mix-blend-mode:multiply">
+<div id="sheen" style="position:absolute;inset:0;background:radial-gradient(circle at 32.00% 18.00%, rgba(255,244,214,.55), rgba(255,244,214,0) 48%);mix-blend-mode:soft-light;pointer-events:none"></div>
+</div>
+<img id="fig" src="assets/mina-figure.webp" alt="Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.00px,0.00px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
 </div>
 <nav aria-label="Explore, right" class="ring" style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:40px;align-items:flex-start;padding-bottom:40px">
 
@@ -330,7 +334,7 @@ Midnight Praises</span>
 <div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 300px;min-width:0;display:flex;justify-content:center">
 <figure style="margin:0;text-align:center">
-<img src="assets/mina-icon.webp" loading="lazy" alt="Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him" style="display:block;width:300px;max-width:100%;height:auto;border-radius:6px;border:3px solid #B8862B;box-shadow:0 24px 50px rgba(0,0,0,.4)">
+<img src="assets/mina-icon.webp" alt="Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him" style="display:block;width:300px;max-width:100%;height:auto;border-radius:6px;border:3px solid #B8862B;box-shadow:0 24px 50px rgba(0,0,0,.4)">
 <figcaption style="margin-top:12px;font-size:14px;color:#D8DEEA">Draft icon<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent">To be replaced by a photo of the parish icon</span></figcaption>
 </figure>
 </div>
@@ -450,18 +454,25 @@ Midnight Praises</span>
 <script>
 (function(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var bg=document.getElementById('bg'), panel=document.getElementById('panel'), fig=document.getElementById('fig');
+  var ids=['bg','panelbox','fig','shadow','sheen'], el={};
+  for (var i=0;i<ids.length;i++){ el[ids[i]]=document.getElementById(ids[i]); if(!el[ids[i]]) return; }
   var mx=0,my=0,sy=0,raf=null,d=1;
+  function f(n){return n.toFixed(2);}
   function draw(){
     raf=null;
-    var lift=Math.min(sy,600);
-    bg.style.transform='translate('+(-mx*12*d).toFixed(1)+'px,'+(-my*8*d+lift*0.25*d).toFixed(1)+'px)';
-    panel.style.transform='translate('+(mx*6*d).toFixed(1)+'px,'+(my*4*d).toFixed(1)+'px)';
-    fig.style.transform='translate('+(mx*20*d).toFixed(1)+'px,'+(my*10*d-lift*0.08*d).toFixed(1)+'px) scale(1.28)';
+    var lift=Math.min(sy,600), p=Math.min(sy,500)/500;
+    el.bg.style.transform='translate('+f(-mx*12*d)+'px,'+f(-my*8*d+lift*0.25*d)+'px)';
+    el.panelbox.style.transform='perspective(1400px) translate('+f(mx*6*d)+'px,'+f(my*4*d+p*12)+'px) rotateY('+f(mx*5*d)+'deg) rotateX('+f(-my*4*d)+'deg) scale('+f(1-0.03*p)+')';
+    el.fig.style.transform='translate('+f(mx*20*d)+'px,'+f(my*10*d-lift*0.08*d)+'px) scale('+f(1.28+0.07*p)+')';
+    el.shadow.style.transform='translate('+f(26+20*p-mx*6*d)+'px,'+f(14+12*p-my*4*d)+'px) scale('+f(1.26+0.05*p)+')';
+    el.shadow.style.filter='brightness(0) blur('+f(6+6*p)+'px)';
+    el.shadow.style.opacity=f(0.5-0.12*p);
+    el.sheen.style.background='radial-gradient(circle at '+f(32-mx*22)+'% '+f(18-my*16)+'%, rgba(255,244,214,.55), rgba(255,244,214,0) 48%)';
   }
   function queue(){ if(!raf) raf=requestAnimationFrame(draw); }
   window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;queue();},{passive:true});
   window.addEventListener('scroll',function(){sy=window.scrollY||0;queue();},{passive:true});
+  sy=window.scrollY||0; queue();
 })();
 (function(){
   var t=new Date(), jd=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)+2440588, E=1825030;
