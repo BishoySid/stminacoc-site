@@ -18,13 +18,38 @@ a{color:#1E3A6E}a:hover{color:#8E2A22}
 .door{text-decoration:none;color:#1F1A14}
 .medal:hover span span:first-child{text-decoration:underline}
 .medal:focus-visible{outline:3px solid #F3D58A;outline-offset:4px}
+a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:12px;z-index:50;background:#1E3A6E;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
+.skip:focus{color:#fff}
+.medal .disc{transition:transform .2s ease,box-shadow .2s ease}
+.medal:hover .disc,.medal:focus-visible .disc{transform:scale(1.06);box-shadow:0 0 0 4px rgba(243,213,138,.25),0 6px 14px rgba(0,0,0,.35)}
+.card-link{transition:transform .2s ease}
+.card-link:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.medal .disc,.card-link{transition:none}}
 @media (max-width:900px){.hero-icon{order:-1;margin:24px auto 0}.ring{align-items:center!important}.ring a{margin:0!important}}
+@media (max-width:700px){
+.topstrip-coptic{display:none}
+.brand-name{font-size:21px!important}
+.hero-wrap{padding-top:28px!important;gap:8px!important}
+.hero-icon{width:76%!important}
+.ring{display:grid!important;grid-template-columns:repeat(3,1fr);gap:18px 6px!important;padding-bottom:20px!important;flex-basis:100%!important}
+.ring a.medal{flex-direction:column!important;text-align:center!important;gap:6px!important;min-height:44px}
+.medal .disc{width:54px!important;height:54px!important}
+.medal .mt{font-size:22px!important}
+.medal .ms{display:none!important}
+.h1{font-size:44px!important}
+.svc{flex-wrap:wrap;gap:2px 12px!important}
+.svc-day{min-width:100%!important}
+.today{flex-direction:row}
+}
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
 </head>
 <body>
 <div class="testbar" role="note">TEST PREVIEW of a proposed new homepage. Not the official site; some details are placeholders. The official site is <a href="https://www.saintmina-holmdel.org">saintmina-holmdel.org</a>.</div>
-<div class="" style="font-family:'Source Sans 3',sans-serif;color:#1F1A14;background:#F6EFE2;font-size:18px;line-height:1.55">
+<div class="" style="position:relative;font-family:'Source Sans 3',sans-serif;color:#1F1A14;background:#F6EFE2;font-size:18px;line-height:1.55">
+<a class="skip" href="#welcome">Skip to main content</a>
 
 <!-- Top strip -->
 <div style="background:#1E3A6E;color:#F6EFE2;font-size:15px">
@@ -37,7 +62,7 @@ a{color:#1E3A6E}a:hover{color:#8E2A22}
 </div>
 <div style="display:flex;gap:20px;align-items:center">
 <span>Sunday Liturgies: 5:30, 7:30 &amp; 8:15 AM</span>
-<span style="font-family:'Noto Sans Coptic',serif" lang="cop">ⲡⲓⲁⲅⲓⲟⲥ ⲙⲏⲛⲁ</span>
+<span class="topstrip-coptic" style="font-family:'Noto Sans Coptic',serif" lang="cop" title="Saint Mina, in Coptic">ⲡⲓⲁⲅⲓⲟⲥ ⲙⲏⲛⲁ</span>
 </div>
 </div>
 </div>
@@ -48,7 +73,7 @@ a{color:#1E3A6E}a:hover{color:#8E2A22}
 <a href="#top" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#1F1A14">
 <svg role="img" aria-label="Saint Mina pilgrim flask emblem" width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="#F6EFE2" stroke="#B8862B" stroke-width="2.5"></circle><circle cx="29" cy="29" r="21" fill="none" stroke="#1E3A6E" stroke-width="1.2" stroke-dasharray="2 3"></circle><path d="M29 14v30M14 29h30" stroke="#1E3A6E" stroke-width="4" stroke-linecap="round"></path><circle cx="29" cy="12" r="2.6" fill="#B8862B"></circle><circle cx="29" cy="46" r="2.6" fill="#B8862B"></circle><circle cx="12" cy="29" r="2.6" fill="#B8862B"></circle><circle cx="46" cy="29" r="2.6" fill="#B8862B"></circle></svg>
 <span style="display:flex;flex-direction:column;line-height:1.15">
-<span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;color:#1E3A6E">Saint Mina Coptic Orthodox Church</span>
+<span class="brand-name" style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;color:#1E3A6E">Saint Mina Coptic Orthodox Church</span>
 <span style="font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#6B5A3E">Holmdel, New Jersey</span>
 </span>
 </a>
@@ -64,53 +89,53 @@ a{color:#1E3A6E}a:hover{color:#8E2A22}
 </header>
 
 <!-- Hero: Saint Mina steps out of his icon -->
-<section id="top" style="position:relative;background:#14264A">
+<section id="top" aria-label="Explore the parish" style="position:relative;background:#14264A;overflow:hidden">
 <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden">
 <img id="bg" src="assets/hero-bg.jpg" alt="" style="position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.15);transform:translate(0.0px,0.0px)">
 <div style="position:absolute;inset:0;background:rgba(14,28,60,.42)"></div>
 </div>
-<div style="position:relative;max-width:1240px;margin:0 auto;padding:40px 24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px">
+<div class="hero-wrap" style="position:relative;max-width:1240px;margin:0 auto;padding:48px 24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px">
 <nav aria-label="Explore, left" class="ring" style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:40px;align-items:flex-end;padding-bottom:40px">
 
 <a class="medal" href="#visit" style="display:flex;align-items:center;gap:14px;flex-direction:row-reverse;text-align:right;text-decoration:none;margin-right:0px">
-<span style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Come</span><span style="font-size:15px;color:#ECE3CF">Visit, directions, your first Liturgy</span></span>
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Come</span><span class="ms" style="font-size:15px;color:#ECE3CF">Visit, directions, your first Liturgy</span></span>
 </a>
 
 
 <a class="medal" href="#worship" style="display:flex;align-items:center;gap:14px;flex-direction:row-reverse;text-align:right;text-decoration:none;margin-right:48px">
-<span style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0C9 7.5 10 6 12 3zM10 13h4v8h-4z"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Pray</span><span style="font-size:15px;color:#ECE3CF">Liturgies, Vespers, Midnight Praises, livestream</span></span>
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0C9 7.5 10 6 12 3zM10 13h4v8h-4z"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Pray</span><span class="ms" style="font-size:15px;color:#ECE3CF">Liturgies, Vespers, Midnight Praises, livestream</span></span>
 </a>
 
 
 <a class="medal" href="#ministries" style="display:flex;align-items:center;gap:14px;flex-direction:row-reverse;text-align:right;text-decoration:none;margin-right:0px">
-<span style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Grow</span><span style="font-size:15px;color:#ECE3CF">Sunday School, youth, fellowships, hymns</span></span>
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Grow</span><span class="ms" style="font-size:15px;color:#ECE3CF">Sunday School, youth, fellowships, hymns</span></span>
 </a>
 
 </nav>
-<div class="hero-icon" style="position:relative;flex:0 1 540px;width:min(540px,100%);aspect-ratio:540/840">
+<div class="hero-icon" style="position:relative;flex:0 1 500px;width:min(500px,100%);aspect-ratio:540/840">
 <img id="panel" src="assets/mina-panel.webp" alt="" aria-hidden="true" style="position:absolute;left:0;bottom:11.8%;width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:translate(0.0px,0.0px)">
-<img id="fig" src="assets/mina-figure.webp" alt="Icon of Saint Mina stepping out of his icon, a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, with two kneeling camels and his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.0px,0.0px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
+<img id="fig" src="assets/mina-figure.webp" alt="Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.0px,0.0px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
 </div>
 <nav aria-label="Explore, right" class="ring" style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:40px;align-items:flex-start;padding-bottom:40px">
 
 <a class="medal" href="#mina" style="display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;margin-left:0px">
-<span style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">His story</span><span style="font-size:15px;color:#ECE3CF">Soldier, martyr, wonder-worker</span></span>
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">His story</span><span class="ms" style="font-size:15px;color:#ECE3CF">Soldier, martyr, wonder-worker</span></span>
 </a>
 
 
 <a class="medal" href="#faith" style="display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;margin-left:48px">
-<span style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 9h12"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Our Faith</span><span style="font-size:15px;color:#ECE3CF">The Coptic Orthodox Church</span></span>
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 9h12"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Our Faith</span><span class="ms" style="font-size:15px;color:#ECE3CF">The Coptic Orthodox Church</span></span>
 </a>
 
 
 <a class="medal" href="#give" style="display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;margin-left:0px">
-<span style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Give</span><span style="font-size:15px;color:#ECE3CF">Tithes, building fund, charity</span></span>
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Give</span><span class="ms" style="font-size:15px;color:#ECE3CF">Tithes, building fund, charity</span></span>
 </a>
 
 </nav>
@@ -118,17 +143,18 @@ a{color:#1E3A6E}a:hover{color:#8E2A22}
 </section>
 
 <!-- Welcome under the hero -->
-<section style="max-width:1240px;margin:0 auto;padding:72px 24px 40px;text-align:center">
-<p style="margin:0;font-family:'Noto Sans Coptic',serif;color:#8A6214;font-size:20px" lang="cop">ⲁⲙⲱⲓⲛⲓ ⲙⲁⲣⲉⲛⲟⲩⲱϣⲧ</p>
-<h1 style="margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:60px;line-height:1.05;color:#1E3A6E">Come and see.</h1>
-<p style="margin:12px auto 0;font-size:19px;max-width:620px;color:#3D3426">O come, let us worship. Saint Mina welcomes you to his church in Holmdel, New Jersey.</p>
+<main id="welcome" tabindex="-1">
+<section aria-labelledby="welcome-h" style="max-width:1240px;margin:0 auto;padding:72px 24px 40px;text-align:center">
+<p style="margin:0;font-family:'Noto Sans Coptic',serif;color:#8A6214;font-size:20px"><span lang="cop">ⲁⲙⲱⲓⲛⲓ ⲙⲁⲣⲉⲛⲟⲩⲱϣⲧ</span></p>
+<h1 id="welcome-h" class="h1" style="margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:60px;line-height:1.05;color:#1E3A6E">Come and see.</h1>
+<p style="margin:12px auto 0;font-size:19px;max-width:620px;color:#3D3426"><em>Amoini marenouosht</em>: O come, let us worship. Saint Mina welcomes you to his church in Holmdel, New Jersey, where the Divine Liturgy is prayed in Coptic, English and Arabic.</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px">
 <a href="#visit" style="background:#1E3A6E;color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px">Plan your first visit</a>
 <a href="#live" style="border:2px solid #1E3A6E;color:#1E3A6E;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px">Watch the Liturgy live</a>
 </div>
-<div style="margin:28px auto 0;max-width:640px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:12px;padding:14px 20px;display:flex;gap:16px;align-items:center;text-align:left">
-<div style="background:#1E3A6E;color:#F6EFE2;border-radius:8px;padding:8px 12px;text-align:center;line-height:1.1;min-width:64px"><div style="font-size:26px;font-weight:700">26</div><div style="font-size:12px;letter-spacing:.08em">HATOUR</div></div>
-<div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church<span class="tag">Sample, needs a feed</span></div><div>Nativity Fast · Saint of the day · <a href="#readings">Today's readings</a></div></div>
+<div class="today" style="margin:28px auto 0;max-width:640px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:12px;padding:14px 20px;display:flex;gap:16px;align-items:center;text-align:left">
+<div style="background:#1E3A6E;color:#F6EFE2;border-radius:8px;padding:8px 12px;text-align:center;line-height:1.1;min-width:72px"><div id="copt-day" style="font-size:26px;font-weight:700">26</div><div id="copt-month" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Hatour</div><div id="copt-year" style="font-size:11px;opacity:.8;margin-top:2px">1743 A.M.</div></div>
+<div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church</div><div id="copt-season">Nativity Fast, day 11 of 43</div><div><a href="#synaxarium">Saint of the day</a> · <a href="#readings">Today's readings</a><span class="tag">Saints and readings need a feed</span></div></div>
 </div>
 <p style="margin:18px 0 0;font-size:14px;color:#6B5A3E">Icon draft<span class="tag">Final icon to be approved by the clergy</span></p>
 </section>
@@ -137,15 +163,15 @@ a{color:#1E3A6E}a:hover{color:#8E2A22}
 <section id="worship" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:40px">
 <div style="flex:1 1 420px;min-width:0">
 <h2 style="margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Weekly schedule</h2>
-<p style="margin:0 0 20px;color:#5B4A2E">Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar.</p>
+<p style="margin:0 0 20px;color:#5B4A2E">Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar; feasts and fasts can change them.</p>
 <div style="border-top:2px solid #B8862B">
 
-<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
-<span style="font-weight:700;min-width:110px">Sunday</span>
+<div class="svc" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<span class="svc-day" style="font-weight:700;min-width:110px">Sunday</span>
 <span style="flex:1;white-space:pre-line">1st Liturgy (Big Church)
 2nd Liturgy (Small Church)
 3rd Liturgy (Big Church)
-Sunday School, Pre-K to 5th grade</span>
+Sunday School (Pre-K to 5th)</span>
 <span style="color:#1E3A6E;font-weight:600;text-align:right;white-space:pre-line">5:30 AM
 7:30 AM
 8:15 AM
@@ -153,15 +179,15 @@ Sunday School, Pre-K to 5th grade</span>
 </div>
 
 
-<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
-<span style="font-weight:700;min-width:110px">Tuesday</span>
+<div class="svc" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<span class="svc-day" style="font-weight:700;min-width:110px">Tuesday</span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy</span>
 <span style="color:#1E3A6E;font-weight:600;text-align:right;white-space:pre-line">7:00 AM</span>
 </div>
 
 
-<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
-<span style="font-weight:700;min-width:110px">Wednesday</span>
+<div class="svc" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<span class="svc-day" style="font-weight:700;min-width:110px">Wednesday</span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy
 Hymns class · Ladies’ meeting</span>
 <span style="color:#1E3A6E;font-weight:600;text-align:right;white-space:pre-line">7:45 AM
@@ -169,8 +195,8 @@ Hymns class · Ladies’ meeting</span>
 </div>
 
 
-<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
-<span style="font-weight:700;min-width:110px">Thursday</span>
+<div class="svc" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<span class="svc-day" style="font-weight:700;min-width:110px">Thursday</span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy
 Graduate fellowship</span>
 <span style="color:#1E3A6E;font-weight:600;text-align:right;white-space:pre-line">4:00 AM
@@ -178,21 +204,23 @@ Graduate fellowship</span>
 </div>
 
 
-<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
-<span style="font-weight:700;min-width:110px">Friday</span>
+<div class="svc" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<span class="svc-day" style="font-weight:700;min-width:110px">Friday</span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy
 Agpeya prayer
-Men’s meeting · H.S. youth · Bible studies
+Men’s meeting · Bible studies
+High school youth meeting
 College fellowship</span>
 <span style="color:#1E3A6E;font-weight:600;text-align:right;white-space:pre-line">7:15 AM
 6:30 PM
+7:00 PM
 7:00 PM
 8:00 PM</span>
 </div>
 
 
-<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
-<span style="font-weight:700;min-width:110px">Saturday</span>
+<div class="svc" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<span class="svc-day" style="font-weight:700;min-width:110px">Saturday</span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy
 Vespers and Praises
 Midnight Praises</span>
@@ -206,11 +234,14 @@ Midnight Praises</span>
 <a href="#calendar" style="display:inline-block;margin-top:14px;font-weight:700">Full parish calendar →</a>
 </div>
 <div id="live" style="flex:1 1 460px;min-width:0">
-<div style="aspect-ratio:16/9;background:#1F1A14;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#F6EFE2;text-align:center;padding:16px;box-sizing:border-box">
+<h2 style="margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Pray with us from home</h2>
+<p style="margin:0 0 20px;color:#5B4A2E">Every Liturgy is streamed on the parish YouTube channel.</p>
+<a class="card-link" href="https://www.youtube.com/@stminaholmdel" style="aspect-ratio:16/9;background:#1F1A14;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#F6EFE2;text-align:center;padding:16px;box-sizing:border-box;text-decoration:none">
 <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="none" stroke="#F3D58A" stroke-width="2"></circle><path d="M26 20v24l19-12z" fill="#F3D58A"></path></svg>
-<span>Livestream from the Saint Mina YouTube channel, @stminaholmdel</span>
-</div>
-<p style="margin:12px 0 0;font-size:16px;color:#5B4A2E">Watching from home? Send names for the Litanies of the sick, travelers and departed. <a href="#names" style="font-weight:700">Send names</a></p>
+<span style="font-weight:600">Watch on YouTube, @stminaholmdel</span>
+<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent;margin:0">Live player embeds here</span>
+</a>
+<p style="margin:12px 0 0;font-size:16px;color:#5B4A2E">Send names for the Litanies of the sick, the travelers and the departed, and the priests will pray for them at the altar. <a href="#names" style="font-weight:700">Send names</a></p>
 </div>
 </section>
 
@@ -268,25 +299,25 @@ Midnight Praises</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:20px">
 
-<a href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
+<a class="card-link" href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
 <span style="display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E;line-height:1.15">The Agpeya and the Canonical Hours</span>
 <span style="display:block;margin-top:6px;font-size:16px;color:#3D3426">How the Coptic Book of Hours orders the day around psalms, Gospel readings and thanksgiving.</span>
 </a>
 
 
-<a href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
+<a class="card-link" href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
 <span style="display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E;line-height:1.15">Anba Bishoi: A Life of True Submission</span>
 <span style="display:block;margin-top:6px;font-size:16px;color:#3D3426">A life of true submission to God, from the desert of Scetis.</span>
 </a>
 
 
-<a href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
+<a class="card-link" href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
 <span style="display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E;line-height:1.15">Saint Marina the Monk</span>
 <span style="display:block;margin-top:6px;font-size:16px;color:#3D3426">Humility and asceticism, commemorated on 15 Mesra.</span>
 </a>
 
 
-<a href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
+<a class="card-link" href="#articles" style="flex:1 1 240px;min-width:0;text-decoration:none;color:#1F1A14;border-top:3px solid #B8862B;padding-top:14px">
 <span style="display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E;line-height:1.15">Did Science Kill God?</span>
 <span style="display:block;margin-top:6px;font-size:16px;color:#3D3426">Presentations from the Faith and Understanding series.</span>
 </a>
@@ -298,35 +329,42 @@ Midnight Praises</span>
 <section id="mina" style="background:#1E3A6E;color:#F6EFE2">
 <div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 300px;min-width:0;display:flex;justify-content:center">
-<div style="width:280px;height:340px;border-radius:140px 140px 40px 40px;background:#F3E3BF;border:3px solid #B8862B;display:flex;align-items:center;justify-content:center;text-align:center;color:#5B4A2E;padding:28px;box-sizing:border-box">
-<span>Icon of Saint Mina between two camels<br><span class="tag">Parish icon photo needed</span></span>
-</div>
+<figure style="margin:0;text-align:center">
+<img src="assets/mina-icon.webp" loading="lazy" alt="Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him" style="display:block;width:300px;max-width:100%;height:auto;border-radius:6px;border:3px solid #B8862B;box-shadow:0 24px 50px rgba(0,0,0,.4)">
+<figcaption style="margin-top:12px;font-size:14px;color:#D8DEEA">Draft icon<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent">To be replaced by a photo of the parish icon</span></figcaption>
+</figure>
 </div>
 <div style="flex:2 1 520px;min-width:0">
 <p style="margin:0 0 8px;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#F3D58A">Our patron saint</p>
 <h2 style="margin:0 0 24px;font-family:'Cormorant Garamond',serif;font-size:48px;line-height:1.1">Soldier, martyr, wonder-worker</h2>
 <div style="display:flex;flex-wrap:wrap;gap:24px">
 
-<div style="flex:1 1 180px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
+<div style="flex:1 1 260px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
 <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#F3D58A">The soldier</div>
 <div style="font-size:16px">Born in Nikiou around 285, he served in the Roman army before leaving it for a life of prayer in the desert.</div>
 </div>
 
 
-<div style="flex:1 1 180px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
+<div style="flex:1 1 260px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
 <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#F3D58A">The martyr</div>
 <div style="font-size:16px">He openly confessed Christ before the governor and was martyred around 309.</div>
 </div>
 
 
-<div style="flex:1 1 180px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
+<div style="flex:1 1 260px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
 <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#F3D58A">The camel knelt</div>
-<div style="font-size:16px">Carried into the desert, the camel knelt near Mariout. There he rests, and pilgrims still come.</div>
+<div style="font-size:16px">Carried into the desert, the camel carrying his body knelt near Mariout and would not rise. There he rests, and pilgrims still come, as they have for 1,700 years.</div>
+</div>
+
+
+<div style="flex:1 1 260px;min-width:0;border-top:2px solid #B8862B;padding-top:14px">
+<div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#F3D58A">Pope Kyrillos VI</div>
+<div style="font-size:16px">The great 20th-century Pope, devoted to Saint Mina all his life, rebuilt his monastery at Mariout in 1959 and is buried there.</div>
 </div>
 
 </div>
 <a href="#mina-story" style="display:inline-block;margin-top:28px;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px">Read the full story of Saint Mina</a>
-<p style="margin:14px 0 0;font-size:15px;color:#D8DEEA">Feast of his martyrdom: 15 Hatour (November 24)</p>
+<p style="margin:16px 0 0;font-size:16px;color:#D8DEEA">His feasts: <strong style="color:#F6EFE2">15 Hatour</strong> (November 24), his martyrdom · <strong style="color:#F6EFE2">15 Paona</strong> (June 22), the consecration of his church at Mariout</p>
 </div>
 </div>
 </section>
@@ -369,8 +407,8 @@ Midnight Praises</span>
 </div>
 <div style="flex:1 1 300px;min-width:0;font-size:17px">
 <div style="font-weight:700">132 Highway 34 South, Holmdel, NJ 07733</div>
-<div>(732) 332-1052 · info@saintminas.org</div>
-<a href="#directions" style="display:inline-block;margin-top:10px;font-weight:700">Get directions →</a>
+<div>(732) 332-1052 · <a href="mailto:info@saintminas.org">info@saintminas.org</a></div>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Saint+Mina+Coptic+Orthodox+Church+132+Highway+34+Holmdel+NJ" style="display:inline-block;margin-top:10px;font-weight:700">Get directions →</a>
 </div>
 </div>
 </section>
@@ -389,19 +427,22 @@ Midnight Praises</span>
 </div>
 </section>
 
+</main>
+
 <!-- Footer -->
 <footer style="background:#1F1A14;color:#D9CFBD;font-size:16px">
 <div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between">
 <div style="flex:1 1 280px">
 <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#F6EFE2;font-weight:700">Saint Mina Coptic Orthodox Church</div>
 <div>132 Highway 34 South, Holmdel, NJ 07733</div>
-<div style="margin-top:12px;font-family:'Noto Sans Coptic',serif;color:#F3D58A" lang="cop">ⲁⲅⲓⲟⲥ ⲁⲅⲓⲟⲥ ⲁⲅⲓⲟⲥ</div>
+<div>(732) 332-1052 · <a href="mailto:info@saintminas.org" style="color:#F6EFE2">info@saintminas.org</a></div>
+<div style="margin-top:12px;color:#F3D58A"><span lang="cop" style="font-family:'Noto Sans Coptic',serif">ⲁⲅⲓⲟⲥ ⲁⲅⲓⲟⲥ ⲁⲅⲓⲟⲥ</span> <span style="color:#D9CFBD;font-size:14px">· Holy, holy, holy</span></div>
 </div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
 <a href="#visit" style="color:#F6EFE2">Visit</a><a href="#worship" style="color:#F6EFE2">Worship and livestream</a><a href="#ministries" style="color:#F6EFE2">Ministries</a><a href="#faith" style="color:#F6EFE2">Our Faith</a>
 </div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
-<a href="#calendar" style="color:#F6EFE2">Calendar</a><a href="#give" style="color:#F6EFE2">Give</a><a href="#contact" style="color:#F6EFE2">Contact the office</a><a href="#youtube" style="color:#F6EFE2">YouTube @stminaholmdel</a><a href="#facebook" style="color:#F6EFE2">Facebook</a><a href="#flickr" style="color:#F6EFE2">Flickr photos</a>
+<a href="#calendar" style="color:#F6EFE2">Calendar</a><a href="#give" style="color:#F6EFE2">Give</a><a href="#contact" style="color:#F6EFE2">Contact the office</a><a href="https://www.youtube.com/@stminaholmdel" style="color:#F6EFE2">YouTube @stminaholmdel</a><a href="#facebook" style="color:#F6EFE2">Facebook</a><a href="#flickr" style="color:#F6EFE2">Flickr photos</a>
 </div>
 </div>
 </footer>
@@ -421,6 +462,17 @@ Midnight Praises</span>
   function queue(){ if(!raf) raf=requestAnimationFrame(draw); }
   window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;queue();},{passive:true});
   window.addEventListener('scroll',function(){sy=window.scrollY||0;queue();},{passive:true});
+})();
+(function(){
+  var t=new Date(), jd=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)+2440588, E=1825030;
+  var y=Math.floor((4*(jd-E)+1463)/1461), doy=jd-(E+365*(y-1)+Math.floor(y/4)), m=Math.floor(doy/30)+1, d=doy%30+1;
+  var names=['Tout','Baba','Hatour','Kiahk','Toba','Amshir','Baramhat','Baramouda','Bashans','Paona','Epep','Mesra','Nasie'];
+  var feasts={'3-15':'Feast of Saint Mina, our patron','10-15':'Consecration of the church of Saint Mina','4-29':'Feast of the Nativity','5-11':'Feast of the Theophany','1-1':'Feast of the Nayrouz, the Coptic New Year'};
+  var parts=[]; if(feasts[m+'-'+d]) parts.push(feasts[m+'-'+d]);
+  var nd=(m-3)*30+d-15; if(nd>=1&&nd<=43) parts.push('Nativity Fast, day '+nd+' of 43');
+  if(m===4) parts.push('Month of Kiahk');
+  function set(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+  set('copt-day',String(d)); set('copt-month',names[m-1]); set('copt-year',y+' A.M.'); set('copt-season',parts.join(' · ')||'Readings from the Katameros');
 })();
 
 </script>
