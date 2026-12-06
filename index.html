@@ -230,7 +230,6 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <div style="text-align:center;margin-bottom:22px">
 <p style="margin:0;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#C9A04A">Shepherds of Saint Mina&#8217;s flock</p>
 <h2 id="fathers-h" style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:#F3D58A">Our fathers</h2>
-<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent;margin:6px 0 0">Names and photos from the diocese directory, to confirm</span>
 </div>
 <ul class="fathers-row">
 
@@ -238,15 +237,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <span class="niche"><img src="assets/fr-georgy.webp" alt="Portrait of Fr. Abraam Georgy" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Abraam Georgy</span>
 <span class="ftitle">Hegumen</span>
-<a class="fmsg" href="#message-father" data-father="georgy" aria-label="Send a private message to Fr. Abraam Georgy"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
-</li>
 
-
-<li class="father">
-<span class="niche"><img src="assets/fr-boulos.webp" alt="Portrait of Fr. Samuel Boulos" loading="lazy" width="96" height="116"></span>
-<span class="fname">Fr. Samuel Boulos</span>
-<span class="ftitle">Hegumen</span>
-<a class="fmsg" href="#message-father" data-father="boulos" aria-label="Send a private message to Fr. Samuel Boulos"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
 </li>
 
 
@@ -254,7 +245,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <span class="niche"><img src="assets/fr-wassef.webp" alt="Portrait of Fr. Abraham Wassef" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Abraham Wassef</span>
 <span class="ftitle">Presbyter</span>
-<a class="fmsg" href="#message-father" data-father="wassef" aria-label="Send a private message to Fr. Abraham Wassef"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+
 </li>
 
 
@@ -262,7 +253,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <span class="niche"><img src="assets/fr-gerges.webp" alt="Portrait of Fr. Mina Gerges" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Mina Gerges</span>
 <span class="ftitle">Presbyter</span>
-<a class="fmsg" href="#message-father" data-father="gerges" aria-label="Send a private message to Fr. Mina Gerges"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+
 </li>
 
 
@@ -270,42 +261,11 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <span class="niche"><img src="assets/fr-ibrahim.webp" alt="Portrait of Fr. Anastasi Ibrahim" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Anastasi Ibrahim</span>
 <span class="ftitle">Presbyter</span>
-<a class="fmsg" href="#message-father" data-father="ibrahim" aria-label="Send a private message to Fr. Anastasi Ibrahim"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+
 </li>
 
 </ul>
-<details class="msgbox" id="message-father">
-<summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Send a private message to a father</summary>
-<form class="msgform" id="father-form" action="#message-father" method="post">
-<p class="msgnote">Only the father you choose will read your message. It is never published or shared.<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent">Test preview: messages are not sent yet</span></p>
-<div class="msggrid">
-<label>To<select name="father" id="father-select">
-<option value="any">Any available father</option>
-<option value="georgy">Fr. Abraam Georgy</option>
-<option value="boulos">Fr. Samuel Boulos</option>
-<option value="wassef">Fr. Abraham Wassef</option>
-<option value="gerges">Fr. Mina Gerges</option>
-<option value="ibrahim">Fr. Anastasi Ibrahim</option>
-</select></label>
-<label>About<select name="topic">
-<option>Confession appointment</option>
-<option>Prayer request</option>
-<option>Home or hospital visit</option>
-<option>Spiritual guidance</option>
-<option>Sacraments: baptism, wedding, funeral</option>
-<option>Something else</option>
-</select></label>
-<label>Your name<input name="name" autocomplete="name" required></label>
-<label>Email or phone, so he can reply<input name="reply_to" autocomplete="email" required></label>
-<label class="wide">Your message<textarea name="message" rows="4" required></textarea></label>
-<label class="check wide"><input type="checkbox" name="urgent"> It&#8217;s urgent (for example, someone is in hospital). Please also call the church office at <a href="tel:+17323321052" style="color:#F3D58A">(732) 332-1052</a>.</label>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px">
-<button type="submit" class="msgsend">Send privately</button>
-<span id="father-sent" role="status" style="color:#ECE3CF;font-size:15px"></span>
-</div>
-</form>
-</details>
+
 </div>
 </div>
 </section>
@@ -571,7 +531,7 @@ Midnight Praises</span>
 
 
 <div style="flex:1 1 200px;min-width:0;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:14px;padding:24px">
-<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">5</div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">4</div>
 <div style="margin-top:6px;color:#3D3426">priests</div>
 </div>
 
