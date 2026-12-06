@@ -93,9 +93,9 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <div style="background:#1E3A6E;color:#F6EFE2;font-size:15px">
 <div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-<span id="live-badge" class="live-dot" style="display:none;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
+<span id="live-badge" class="live-dot" style="display:inline-flex;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
 <svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#fff"></circle></svg>LIVE</span>
-<span role="status"><span id="live-text">Next: Divine Liturgy, tomorrow at 5:30 AM.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
+<span role="status"><span id="live-text">Live now: Divine Liturgy.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
 </div>
 <div style="display:flex;gap:20px;align-items:center">
 <span class="topstrip-times">Sunday Liturgies: 5:30, 7:30 &amp; 8:15 AM</span>
@@ -189,7 +189,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 </nav>
 <figure class="church3d-card">
 <canvas id="church3d" tabindex="0" role="img" aria-label="Simplified 3D model of the Saint Mina church in Holmdel, with its great dome, two bell towers and three altar domes. Drag, or use the arrow keys, to turn it." style="display:block;width:100%;height:146px;touch-action:pan-y"></canvas>
-<figcaption style="margin-top:6px;font-size:13px;line-height:1.35;color:#ECE3CF;text-align:center"><strong style="color:#F3D58A;font-weight:700">Our church on Route 34</strong> · drag to turn<span class="tag" style="display:block;width:max-content;margin:6px auto 0;color:#F3D58A;border-color:#F3D58A;background:transparent">Simplified model from aerial views</span></figcaption>
+<figcaption style="margin-top:6px;font-size:13px;line-height:1.35;color:#ECE3CF;text-align:center"><strong style="color:#F3D58A;font-weight:700">Our church on Route 34</strong> · drag to turn it<span class="tag" style="display:block;width:max-content;margin:6px auto 0;color:#F3D58A;border-color:#F3D58A;background:transparent">Simplified model from aerial views</span></figcaption>
 </figure>
 </div>
 </section>
@@ -218,7 +218,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <p style="margin:0 0 20px;color:#5B4A2E">Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar; feasts and fasts can change them.</p>
 <div style="border-top:2px solid #B8862B">
 
-<div class="svc " id="svc-Sunday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<div class="svc today" id="svc-Sunday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
 <span class="svc-day" style="font-weight:700;min-width:110px">Sunday<span class="today-tag">Today</span></span>
 <span style="flex:1;white-space:pre-line">1st Liturgy (Big Church)
 2nd Liturgy (Small Church)
@@ -271,7 +271,7 @@ College fellowship</span>
 </div>
 
 
-<div class="svc today" id="svc-Saturday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<div class="svc " id="svc-Saturday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
 <span class="svc-day" style="font-weight:700;min-width:110px">Saturday<span class="today-tag">Today</span></span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy
 Vespers and Praises
@@ -681,7 +681,7 @@ Midnight Praises</span>
   box(-9, 13, 0, 9, 44, 62, '#9C5E42', { e: 4, w: 4, s: 4 });
   hip(-9.5, 13.5, 43.5, 62.5, 9, 3.2, '#6F4E3E');
   var CX = 0, CZ = 22;
-  var yaw = 0.9, pitch = 0.42, spin = reduce ? 0 : 0.0016, drag = null, raf = null, visible = true, last = 0;
+  var yaw = 0.9, pitch = 0.42, spin = 0, drag = null, raf = null, visible = true, last = 0;
   var L = norm([-0.5, 0.85, -0.35]);
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
   function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
