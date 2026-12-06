@@ -55,6 +55,30 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 .mk-ada{background:#2D5A9A}
 .mk-church{background:#1E3A6E}
 @media (max-width:900px){.campus{grid-template-columns:1fr}}
+.fathers{position:relative;border-top:1px solid rgba(201,160,74,.45);background:linear-gradient(rgba(14,28,60,.25),rgba(14,28,60,.72))}
+.fathers-row{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 18px;max-width:1000px}
+.father{flex:0 0 180px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.niche{display:block;width:96px;height:116px;border-radius:48px 48px 10px 10px;border:3px solid #C9A04A;overflow:hidden;background:#1E3A6E;box-shadow:0 0 0 4px rgba(243,213,138,.15),0 12px 22px rgba(0,0,0,.4);margin-bottom:8px}
+.niche img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fname{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:#F3D58A;line-height:1.15}
+.ftitle{font-size:14px;color:#ECE3CF}
+.fmsg{margin-top:6px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1.5px solid #C9A04A;border-radius:999px;color:#F3D58A;text-decoration:none;font-size:14px;font-weight:700}
+.fmsg:hover,.fmsg:focus-visible{background:#F3D58A;color:#1F1A14}
+.msgbox{max-width:860px;margin:26px auto 0;border:1px solid rgba(201,160,74,.55);border-radius:14px;background:rgba(14,28,60,.6)}
+.msgbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 18px;color:#F3D58A;font-weight:700}
+.msgbox summary::-webkit-details-marker{display:none}
+.msgbox[open] summary{border-bottom:1px solid rgba(201,160,74,.35)}
+.msgform{padding:18px 22px 22px;color:#F6EFE2}
+.msgnote{margin:0 0 14px;font-size:15px;color:#ECE3CF}
+.msggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.msggrid label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:#ECE3CF}
+.msggrid .wide{grid-column:1 / -1}
+.msggrid .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
+.msggrid input:not([type=checkbox]),.msggrid select,.msggrid textarea{font:inherit;font-size:16px;font-weight:400;color:#1F1A14;background:#FBF7EF;border:1px solid #C9A04A;border-radius:8px;padding:10px 12px;min-height:44px;box-sizing:border-box;width:100%}
+.msggrid input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}
+.msgsend{font:inherit;font-weight:700;background:#F3D58A;color:#1F1A14;border:0;border-radius:999px;padding:13px 26px;min-height:46px;cursor:pointer}
+.msgsend:hover{background:#FBE3A6}
+@media (max-width:560px){.father{flex-basis:44%}.msggrid{grid-template-columns:1fr}.fname{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.medal .disc,.card-link{transition:none}}
 @media (max-width:900px){.hero-icon{order:-1;margin:24px auto 0}.ring{align-items:center!important}.ring a{margin:0!important}}
 .mnav{display:none}
@@ -101,9 +125,9 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <div style="background:#1E3A6E;color:#F6EFE2;font-size:15px">
 <div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-<span id="live-badge" class="live-dot" style="display:inline-flex;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
+<span id="live-badge" class="live-dot" style="display:none;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
 <svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#fff"></circle></svg>LIVE</span>
-<span role="status"><span id="live-text">Live now: Divine Liturgy.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
+<span role="status"><span id="live-text">Next: Divine Liturgy, Tuesday at 7:00 AM.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
 </div>
 <div style="display:flex;gap:20px;align-items:center">
 <span class="topstrip-times">Sunday Liturgies: 5:30, 7:30 &amp; 8:15 AM</span>
@@ -199,6 +223,90 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <canvas id="church3d" tabindex="0" role="img" aria-label="Simplified 3D model of the Saint Mina church in Holmdel, with its great dome, two bell towers and three altar domes. Drag, or use the arrow keys, to turn it." style="display:block;width:100%;height:146px;touch-action:pan-y"></canvas>
 <figcaption style="margin-top:6px;font-size:13px;line-height:1.35;color:#ECE3CF;text-align:center"><strong style="color:#F3D58A;font-weight:700">Our church on Route 34</strong> · drag to turn it<span class="tag" style="display:block;width:max-content;margin:6px auto 0;color:#F3D58A;border-color:#F3D58A;background:transparent">Simplified model from aerial views</span></figcaption>
 </figure>
+</div>
+<!-- Our fathers: the parish priests, standing with Saint Mina -->
+<div class="fathers" aria-labelledby="fathers-h">
+<div style="max-width:1200px;margin:0 auto;padding:30px 24px 34px">
+<div style="text-align:center;margin-bottom:22px">
+<p style="margin:0;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#C9A04A">Shepherds of Saint Mina&#8217;s flock</p>
+<h2 id="fathers-h" style="margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:#F3D58A">Our fathers</h2>
+<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent;margin:6px 0 0">Names and photos from the diocese directory, to confirm</span>
+</div>
+<ul class="fathers-row">
+
+<li class="father">
+<span class="niche"><img src="assets/fr-georgy.webp" alt="Portrait of Fr. Abraam Georgy" loading="lazy" width="96" height="116"></span>
+<span class="fname">Fr. Abraam Georgy</span>
+<span class="ftitle">Hegumen</span>
+<a class="fmsg" href="#message-father" data-father="georgy" aria-label="Send a private message to Fr. Abraam Georgy"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+</li>
+
+
+<li class="father">
+<span class="niche"><img src="assets/fr-boulos.webp" alt="Portrait of Fr. Samuel Boulos" loading="lazy" width="96" height="116"></span>
+<span class="fname">Fr. Samuel Boulos</span>
+<span class="ftitle">Hegumen</span>
+<a class="fmsg" href="#message-father" data-father="boulos" aria-label="Send a private message to Fr. Samuel Boulos"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+</li>
+
+
+<li class="father">
+<span class="niche"><img src="assets/fr-wassef.webp" alt="Portrait of Fr. Abraham Wassef" loading="lazy" width="96" height="116"></span>
+<span class="fname">Fr. Abraham Wassef</span>
+<span class="ftitle">Presbyter</span>
+<a class="fmsg" href="#message-father" data-father="wassef" aria-label="Send a private message to Fr. Abraham Wassef"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+</li>
+
+
+<li class="father">
+<span class="niche"><img src="assets/fr-gerges.webp" alt="Portrait of Fr. Mina Gerges" loading="lazy" width="96" height="116"></span>
+<span class="fname">Fr. Mina Gerges</span>
+<span class="ftitle">Presbyter</span>
+<a class="fmsg" href="#message-father" data-father="gerges" aria-label="Send a private message to Fr. Mina Gerges"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+</li>
+
+
+<li class="father">
+<span class="niche"><img src="assets/fr-ibrahim.webp" alt="Portrait of Fr. Anastasi Ibrahim" loading="lazy" width="96" height="116"></span>
+<span class="fname">Fr. Anastasi Ibrahim</span>
+<span class="ftitle">Presbyter</span>
+<a class="fmsg" href="#message-father" data-father="ibrahim" aria-label="Send a private message to Fr. Anastasi Ibrahim"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"></path></svg>Message</a>
+</li>
+
+</ul>
+<details class="msgbox" id="message-father">
+<summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Send a private message to a father</summary>
+<form class="msgform" id="father-form" action="#message-father" method="post">
+<p class="msgnote">Only the father you choose will read your message. It is never published or shared.<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent">Test preview: messages are not sent yet</span></p>
+<div class="msggrid">
+<label>To<select name="father" id="father-select">
+<option value="any">Any available father</option>
+<option value="georgy">Fr. Abraam Georgy</option>
+<option value="boulos">Fr. Samuel Boulos</option>
+<option value="wassef">Fr. Abraham Wassef</option>
+<option value="gerges">Fr. Mina Gerges</option>
+<option value="ibrahim">Fr. Anastasi Ibrahim</option>
+</select></label>
+<label>About<select name="topic">
+<option>Confession appointment</option>
+<option>Prayer request</option>
+<option>Home or hospital visit</option>
+<option>Spiritual guidance</option>
+<option>Sacraments: baptism, wedding, funeral</option>
+<option>Something else</option>
+</select></label>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Email or phone, so he can reply<input name="reply_to" autocomplete="email" required></label>
+<label class="wide">Your message<textarea name="message" rows="4" required></textarea></label>
+<label class="check wide"><input type="checkbox" name="urgent"> It&#8217;s urgent (for example, someone is in hospital). Please also call the church office at <a href="tel:+17323321052" style="color:#F3D58A">(732) 332-1052</a>.</label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px">
+<button type="submit" class="msgsend">Send privately</button>
+<span id="father-sent" role="status" style="color:#ECE3CF;font-size:15px"></span>
+</div>
+</form>
+</details>
+</div>
 </div>
 </section>
 
@@ -463,7 +571,7 @@ Midnight Praises</span>
 
 
 <div style="flex:1 1 200px;min-width:0;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:14px;padding:24px">
-<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">4</div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">5</div>
 <div style="margin-top:6px;color:#3D3426">priests</div>
 </div>
 
@@ -639,6 +747,22 @@ Midnight Praises</span>
   if(m===4) parts.push('Month of Kiahk');
   function set(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
   set('copt-day',String(d)); set('copt-month',names[m-1]); set('copt-year',y+' A.M.'); set('copt-season',parts.join(' · ')||'Readings from the Katameros');
+})();
+
+(function(){
+  var box=document.getElementById('message-father'), sel=document.getElementById('father-select'), form=document.getElementById('father-form'), out=document.getElementById('father-sent');
+  if(!box||!sel||!form) return;
+  var links=document.querySelectorAll('.fmsg[data-father]');
+  for(var i=0;i<links.length;i++) links[i].addEventListener('click',function(e){
+    e.preventDefault(); sel.value=this.getAttribute('data-father'); box.open=true;
+    box.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    setTimeout(function(){var n=form.querySelector('[name=name]'); if(n) n.focus({preventScroll:true});},350);
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var who=sel.options[sel.selectedIndex].text;
+    out.textContent='Test preview: your message to '+who+' was not sent. On the live site it will go privately to him.';
+  });
 })();
 
 (function (canvas) {
