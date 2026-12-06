@@ -47,6 +47,14 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 @media (max-width:1199px){.church3d-card{position:static;order:3;flex:0 0 300px;margin:4px auto 28px}}
 @media (max-width:900px){.gallery{grid-template-columns:1fr 1fr}.g-big{grid-column:1 / span 2;grid-row:auto}.g-tall{grid-row:span 2}.gallery{grid-auto-rows:190px}.links-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.links-grid{grid-template-columns:1fr}}
+.campus{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.campus-key{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:16px;color:#3D3426}
+.campus-key li{display:flex;gap:12px;align-items:flex-start}
+.campus-key strong{color:#1E3A6E}
+.mk{flex:none;width:30px;height:30px;border-radius:50%;background:#8E2A22;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;box-shadow:0 0 0 1px #C9B99A}
+.mk-ada{background:#2D5A9A}
+.mk-church{background:#1E3A6E}
+@media (max-width:900px){.campus{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.medal .disc,.card-link{transition:none}}
 @media (max-width:900px){.hero-icon{order:-1;margin:24px auto 0}.ring{align-items:center!important}.ring a{margin:0!important}}
 .mnav{display:none}
@@ -55,7 +63,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 .mnav[open] summary{background:#1E3A6E;color:#fff}
 .mnav-panel{position:absolute;left:0;right:0;top:100%;background:#FBF7EF;border-bottom:1px solid #E4D6BC;box-shadow:0 18px 30px rgba(31,26,20,.18);padding:8px 24px 20px;display:flex;flex-direction:column}
 .mnav-panel a{padding:13px 0;border-bottom:1px solid #E4D6BC;color:#1F1A14;font-weight:600;text-decoration:none;font-size:18px}
-.mnav-panel a.mnav-give{margin-top:14px;border:0;background:#8E2A22;color:#fff;text-align:center;border-radius:999px}
+.mnav-panel a.mnav-give{margin-top:14px;border:0;background:#1E3A6E;color:#fff;text-align:center;border-radius:999px}
 .svc.today{background:#FBF1DC;box-shadow:inset 3px 0 0 #B8862B;padding-left:12px!important;padding-right:10px!important;border-radius:4px}
 .svc .today-tag{display:none;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8E2A22;font-weight:700}
 .svc.today .today-tag{display:inline}
@@ -120,13 +128,13 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <a class="navlink" href="#ministries">Ministries</a>
 <a class="navlink" href="#faith">Our Faith</a>
 <a class="navlink" href="#mina">Saint Mina</a>
-<a href="#give" style="background:#8E2A22;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Give</a>
+<a href="#getting-here" style="background:#1E3A6E;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Plan a visit</a>
 </nav>
 <details class="mnav">
 <summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary>
 <nav aria-label="Main, mobile" class="mnav-panel">
 <a href="#visit">Visit</a><a href="#worship">Worship and livestream</a><a href="#ministries">Ministries</a><a href="#faith">Our Faith</a><a href="#mina">Saint Mina</a><a href="#links-h">All parish pages</a>
-<a href="#give" class="mnav-give">Give</a>
+<a href="#getting-here" class="mnav-give">Plan a visit</a>
 </nav>
 </details>
 </div>
@@ -181,9 +189,9 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 </a>
 
 
-<a class="medal" href="#give" style="display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;margin-left:0px">
-<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
-<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Give</span><span class="ms" style="font-size:15px;color:#ECE3CF">Tithes, building fund, charity</span></span>
+<a class="medal" href="#live" style="display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;margin-left:0px">
+<span class="disc" style="flex:none;width:68px;height:68px;border-radius:50%;background:#1E3A6E;border:3px solid #C9A04A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H4zM10 9.5v4l3.5-2zM9 20h6"></path></svg></span>
+<span style="display:flex;flex-direction:column"><span class="mt" style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1">Watch</span><span class="ms" style="font-size:15px;color:#ECE3CF">Livestream of every Liturgy</span></span>
 </a>
 
 </nav>
@@ -473,54 +481,97 @@ Midnight Praises</span>
 <a href="#first-visit" style="font-weight:700">Your first visit guide →</a>
 </div>
 <div style="flex:1 1 380px;min-width:0;font-size:17px">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Saint+Mina+Coptic+Orthodox+Church+132+Highway+34+Holmdel+NJ" aria-label="Open the church's location in Google Maps" style="display:block;border-radius:12px;overflow:hidden;border:1px solid #E4D6BC;margin-bottom:14px">
-<svg role="img" aria-label="Map: the church is on the west side of Route 34 in Holmdel, north of Schanck Road, with parking on site" viewBox="0 0 520 260" style="display:block;width:100%;height:auto;background:#EFE7D6">
-<path d="M0 60 C120 40 200 90 300 70 S460 30 520 50" fill="none" stroke="#E0D3B8" stroke-width="10"></path>
-<path d="M30 260 C90 200 140 190 210 150" fill="none" stroke="#E0D3B8" stroke-width="8"></path>
-<path d="M0 214 C140 206 300 196 520 232" fill="none" stroke="#FBF7EF" stroke-width="12"></path>
-<path d="M0 214 C140 206 300 196 520 232" fill="none" stroke="#D8C7A4" stroke-width="1"></path>
-<path d="M232 -10 C262 70 300 150 352 270" fill="none" stroke="#F3D58A" stroke-width="18"></path>
-<path d="M232 -10 C262 70 300 150 352 270" fill="none" stroke="#C9A04A" stroke-width="1.5" stroke-dasharray="8 8"></path>
-<rect x="112" y="84" width="72" height="54" rx="6" fill="#DDE3CC" stroke="#B9C39F"></rect>
-<g fill="#6B5A3E" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">
-<text x="300" y="44" transform="rotate(64 300 44)">Route 34</text>
-<text x="390" y="230">Schanck Rd</text>
-<text x="124" y="152" font-size="11" font-weight="400">Parking</text>
-<text x="246" y="20" font-size="11" font-weight="400">↑ Matawan</text>
-<text x="330" y="252" font-size="11" font-weight="400">Colts Neck ↓</text>
-</g>
-<g transform="translate(232 108)">
-<circle r="22" fill="#8E2A22"></circle>
-<path d="M0 -11v22M-11 0h22" stroke="#FBF7EF" stroke-width="4" stroke-linecap="round"></path>
-</g>
-<text x="98" y="196" fill="#1E3A6E" font-family="Cormorant Garamond, serif" font-size="20" font-weight="700">Saint Mina Church</text>
-<g transform="translate(486 36)" fill="#6B5A3E" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700"><path d="M0 -14 L6 4 L0 0 L-6 4Z"></path><text x="-4" y="18">N</text></g>
-</svg>
-</a>
+
 <div style="font-weight:700">132 Highway 34 South, Holmdel, NJ 07733</div>
 <div>(732) 332-1052 · <a href="mailto:info@saintminas.org">info@saintminas.org</a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px">
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Saint+Mina+Coptic+Orthodox+Church+132+Highway+34+Holmdel+NJ" style="font-weight:700">Google Maps →</a>
 <a href="https://maps.apple.com/?q=Saint+Mina+Coptic+Orthodox+Church&amp;address=132+NJ-34,+Holmdel,+NJ+07733" style="font-weight:700">Apple Maps →</a>
 </div>
-<p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">On the southbound side of Route 34, with free parking on the church grounds.</p>
+<p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">On the southbound side of Route 34, with free parking on the church grounds. <a href="#getting-here" style="font-weight:700">Parking and accessibility map ↓</a></p>
 </div>
 </div>
 </section>
 
-<!-- Give -->
-<section id="give" style="background:#8E2A22;color:#FBF7EF">
-<div style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 480px;min-width:0">
-<h2 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:40px">Offer your gift</h2>
-<p style="margin:0">Your gifts support worship, ministries, outreach and the mission of Saint Mina Church. Give securely through PayPal.<span class="tag" style="color:#FBF7EF;border-color:#FBF7EF;background:transparent">Recurring giving and funds to confirm</span></p>
+<!-- Getting here: campus map traced from the aerial view -->
+<section id="getting-here" aria-labelledby="gh-h" style="max-width:1200px;margin:0 auto;padding:8px 24px 64px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px">
+<h2 id="gh-h" style="margin:0;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Getting here and parking</h2>
+<a href="https://www.google.com/maps/@40.3676,-74.1990,250m/data=!3m1!1e3" style="font-weight:700">See the satellite view →</a>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="https://www.paypal.com/us/fundraiser/charity/1444738" style="background:#FBF7EF;color:#8E2A22;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px">Give online</a>
-<a href="mailto:info@saintminas.org?subject=Prayer%20request" style="border:2px solid #FBF7EF;color:#FBF7EF;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px">Prayer requests</a>
+<div class="campus">
+<figure style="margin:0;border-radius:14px;overflow:hidden;border:1px solid #E4D6BC;background:#E4E6CF">
+<svg role="img" aria-labelledby="campus-t campus-d" viewBox="130 0 1070 860" style="display:block;width:100%;height:auto;background:#E4E6CF">
+<title id="campus-t">Campus map of Saint Mina Church</title>
+<desc id="campus-d">The church is on the west side of Route 34. Turn in at the driveway just north of the church. Accessible parking is in the front lot beside the church and in the striped spaces at the crosswalk. A drop-off loop runs past the church doors. The main lot is north of the church and overflow parking is at its far west end.</desc>
+<defs>
+<pattern id="stalls" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)"><rect width="18" height="18" fill="#CFC8B8"></rect><path d="M0 0v18" stroke="#F6EFE2" stroke-width="1.6"></path></pattern>
+<pattern id="stalls2" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(56)"><rect width="16" height="16" fill="#CFC8B8"></rect><path d="M0 0v16" stroke="#F6EFE2" stroke-width="1.6"></path></pattern>
+<pattern id="ada" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="14" height="14" fill="#3D6FB6"></rect><path d="M0 0v14" stroke="#7FA6DD" stroke-width="5"></path></pattern>
+</defs>
+<!-- woods -->
+<g fill="#C3CEA6">
+<path d="M330 560 C380 470 520 400 640 330 C700 360 740 430 770 500 C720 560 700 640 690 700 C640 760 560 800 470 760 C420 700 360 640 330 560Z"></path>
+<path d="M960 470 C1020 520 1080 600 1200 640 L1200 860 L980 860 C990 760 950 640 960 470Z" opacity=".7"></path>
+<circle cx="1040" cy="170" r="60" opacity=".6"></circle><circle cx="1150" cy="90" r="50" opacity=".6"></circle>
+</g>
+<!-- Route 34 -->
+<path d="M772 -20 L1232 830" stroke="#E9DDBE" stroke-width="74" fill="none"></path>
+<path d="M772 -20 L1232 830" stroke="#F3D58A" stroke-width="62" fill="none"></path>
+<path d="M772 -20 L1232 830" stroke="#B8862B" stroke-width="2" stroke-dasharray="14 12" fill="none"></path>
+<!-- main lot (L shape) -->
+<path d="M18 468 L560 100 L622 52 L690 46 L940 398 L905 432 L800 470 L662 302 L152 645 L18 505Z" fill="url(#stalls)" stroke="#B9AF9B" stroke-width="2"></path>
+<path d="M600 60 L690 46 L940 398 L905 432 L800 470 L662 302Z" fill="url(#stalls2)"></path>
+<!-- service road NW -->
+<path d="M250 278 L330 210 L470 120 L560 40 L585 -10" stroke="#EFE7D6" stroke-width="16" fill="none" stroke-linecap="round"></path>
+<!-- driveway from Route 34 -->
+<path d="M800 470 L905 432 L1010 418 L1020 468 L915 492 L830 510Z" fill="#FBF7EF" stroke="#B9AF9B" stroke-width="2"></path>
+<!-- drop-off loop and front lot -->
+<path d="M790 505 C730 520 690 560 682 640 C676 720 700 790 740 820 L800 815 L808 520Z" fill="#FBF7EF" stroke="#B9AF9B" stroke-width="2"></path>
+<path d="M716 600 L778 590 L786 800 L748 806 C720 760 708 680 716 600Z" fill="url(#ada)" stroke="#2D5A9A" stroke-width="2"></path>
+<path d="M752 432 L800 470 L786 486 L742 452Z" fill="url(#ada)" stroke="#2D5A9A" stroke-width="2"></path>
+<!-- crosswalk -->
+<path d="M796 482 L826 540" stroke="#FFFFFF" stroke-width="12" stroke-dasharray="4 4"></path>
+<!-- church buildings -->
+<g stroke="#8E5A3E" stroke-width="2">
+<path d="M808 540 L930 532 L944 664 L816 670Z" fill="#E08A66"></path>
+<circle cx="878" cy="600" r="30" fill="#D27552"></circle>
+<circle cx="936" cy="560" r="10" fill="#D27552"></circle><circle cx="940" cy="590" r="10" fill="#D27552"></circle><circle cx="942" cy="620" r="10" fill="#D27552"></circle>
+<rect x="800" y="534" width="16" height="16" fill="#F3EEE3"></rect><rect x="806" y="648" width="16" height="16" fill="#F3EEE3"></rect>
+<path d="M824 670 L900 666 L906 770 L832 774Z" fill="#E59A7C"></path>
+<path d="M836 770 L950 764 L958 846 L846 852Z" fill="#9C6A52"></path>
+</g>
+<!-- labels -->
+<g font-family="Source Sans 3, sans-serif" fill="#5B4A2E" font-weight="700" font-size="22">
+<text x="1030" y="290" transform="rotate(61 1030 290)" fill="#6B5A3E">ROUTE 34</text>
+<text x="300" y="470" transform="rotate(-34 300 470)" font-size="20" fill="#6B5A3E">MAIN PARKING</text>
+<text x="350" y="155" transform="rotate(-36 350 155)" font-size="15" font-weight="600" fill="#8A7A5E">service road</text>
+</g>
+<!-- numbered markers -->
+<g font-family="Source Sans 3, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+<g transform="translate(1050 420)"><circle r="20" fill="#8E2A22" stroke="#fff" stroke-width="3"></circle><text y="7" fill="#fff">1</text></g>
+<g transform="translate(748 700)"><circle r="22" fill="#2D5A9A" stroke="#fff" stroke-width="3"></circle><path d="M-2 -12a3 3 0 1 0 0.1 0M-3 -6v9h8l3 7M-3 -1h7M-7 -2a8 8 0 1 0 9 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(722 452)"><circle r="18" fill="#2D5A9A" stroke="#fff" stroke-width="3"></circle><path d="M-2 -10a2.5 2.5 0 1 0 0.1 0M-2.5 -5v7.5h6.5l2.5 6M-2.5 -1h6M-6 -2a6.5 6.5 0 1 0 7.5 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(672 560)"><circle r="20" fill="#8E2A22" stroke="#fff" stroke-width="3"></circle><text y="7" fill="#fff">3</text></g>
+<g transform="translate(846 500)"><circle r="18" fill="#8E2A22" stroke="#fff" stroke-width="3"></circle><text y="7" fill="#fff">4</text></g>
+<g transform="translate(878 600)"><circle r="20" fill="#1E3A6E" stroke="#fff" stroke-width="3"></circle><path d="M0 -10v20M-10 0h20" stroke="#F3D58A" stroke-width="4" stroke-linecap="round"></path></g>
+<g transform="translate(610 200)"><circle r="20" fill="#8E2A22" stroke="#fff" stroke-width="3"></circle><text y="7" fill="#fff">5</text></g>
+<g transform="translate(205 500)"><circle r="20" fill="#8E2A22" stroke="#fff" stroke-width="3"></circle><text y="7" fill="#fff">6</text></g>
+<g transform="translate(902 808)"><circle r="20" fill="#8E2A22" stroke="#fff" stroke-width="3"></circle><text y="7" fill="#fff">7</text></g>
+</g>
+<!-- north arrow + scale -->
+<g transform="translate(170 60)" fill="#5B4A2E" font-family="Source Sans 3, sans-serif" font-size="18" font-weight="700" text-anchor="middle"><path d="M0 -26 L10 6 L0 0 L-10 6Z"></path><text y="28">N</text></g>
+<g transform="translate(170 820)" font-family="Source Sans 3, sans-serif" font-size="15" fill="#5B4A2E"><path d="M0 0h110" stroke="#5B4A2E" stroke-width="3"></path><path d="M0 -6v12M110 -6v12" stroke="#5B4A2E" stroke-width="3"></path><text x="0" y="-12">100 ft</text></g>
+</svg>
+</figure>
+<div>
+<ol class="campus-key"><li><span class="mk" aria-hidden="true">1</span><span><strong>Turn in from Route 34</strong><br>The driveway just north of the church, with lanes marked IN and OUT. From the north, turn right; from the south, turn left across Route 34.</span></li><li><span class="mk mk-ada" aria-hidden="true"><svg width="18" height="18" viewBox="-11 -13 22 26"><path d="M-2 -12a3 3 0 1 0 0.1 0M-3 -6v9h8l3 7M-3 -1h7M-7 -2a8 8 0 1 0 9 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span><strong>Accessible parking</strong><br>The front lot beside the church, plus the striped spaces at the crosswalk. These are the closest spaces to the doors.</span></li><li><span class="mk" aria-hidden="true">3</span><span><strong>Drop-off loop</strong><br>Let passengers out right at the church doors. This is a fire lane, so please don’t park here.</span></li><li><span class="mk" aria-hidden="true">4</span><span><strong>Crosswalk</strong><br>From the main lot to the church doors.</span></li><li><span class="mk mk-church" aria-hidden="true"><svg width="14" height="14" viewBox="-10 -10 20 20"><path d="M0 -9v18M-9 0h18" stroke="#F3D58A" stroke-width="4" stroke-linecap="round"></path></svg></span><span><strong>The church</strong><br>Main doors on the west front, facing the drop-off loop.</span></li><li><span class="mk" aria-hidden="true">5</span><span><strong>Main parking</strong><br>The large lot north of the church.</span></li><li><span class="mk" aria-hidden="true">6</span><span><strong>Overflow parking</strong><br>The far west end of the main lot, about a 3-minute walk on busy Sundays and feasts.</span></li><li><span class="mk" aria-hidden="true">7</span><span><strong>Rear hall</strong><br>At the back of the church, past the south wing.</span></li></ol>
+<p style="margin:14px 0 0;font-size:14px;color:#6B5A3E">Map traced from aerial imagery.<span class="tag">Accessible spaces and door locations to confirm on site</span></p>
 </div>
 </div>
 </section>
+
+
 
 <!-- Find your way: everything from the current site -->
 <section aria-labelledby="links-h" style="background:#FBF7EF;border-bottom:1px solid #E4D6BC">
@@ -528,9 +579,9 @@ Midnight Praises</span>
 <h2 id="links-h" style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Find your way</h2>
 <p style="margin:0 0 26px;color:#5B4A2E;max-width:680px">Every page of the parish site in one place.<span class="tag">Links go to the current site for now</span></p>
 <nav aria-label="Parish pages" class="links-grid">
-<div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Worship</h3><a href="https://www.saintmina-holmdel.org/index.php/services/liturgy-registration">Liturgy registration</a><a href="https://www.saintmina-holmdel.org/index.php/services/calendar/liturgical">Liturgical calendar</a><a href="https://www.saintmina-holmdel.org/index.php/services/calendar/livestream-calendar">Livestream calendar</a><a href="https://www.youtube.com/@stminaholmdel">Watch the livestream</a><a href="https://www.saintmina-holmdel.org/index.php/our-church/announcements">Announcements</a></div>
+<div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Worship</h3><a href="https://www.saintmina-holmdel.org/index.php/services/liturgy-registration">Liturgy registration</a><a href="https://www.saintmina-holmdel.org/index.php/services/calendar/liturgical">Liturgical calendar</a><a href="https://www.saintmina-holmdel.org/index.php/services/calendar/livestream-calendar">Livestream calendar</a><a href="https://www.youtube.com/@stminaholmdel">Watch the livestream</a><a href="https://www.saintmina-holmdel.org/index.php/services/calendar">Service times</a></div>
 <div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Learn and serve</h3><a href="https://www.saintmina-holmdel.org/index.php/services/sunday-school">Sunday School</a><a href="https://www.saintmina-holmdel.org/index.php/services/how-to-read-coptic">How to read Coptic</a><a href="https://www.saintmina-holmdel.org/index.php/services/competitions">Coptic hymn competitions</a><a href="https://www.saintmina-holmdel.org/index.php/services/servants-prep-courses">St. Paul Disciples servants class</a><a href="https://www.saintmina-holmdel.org/index.php/services/st-joseph-meeting">St. Joseph meeting</a></div>
-<div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Parish life</h3><a href="https://www.saintmina-holmdel.org/index.php/services/newsletters">Newsletters</a><a href="https://www.saintmina-holmdel.org/index.php/services/forms">Forms</a><a href="https://www.saintmina-holmdel.org/index.php/our-church/faith-truth-life">Faith, Truth &amp; Life Convention</a><a href="https://www.saintmina-holmdel.org/index.php/resources/events-gallery">Events gallery</a><a href="https://www.saintmina-holmdel.org/index.php/donate">Donate</a></div>
+<div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Parish life</h3><a href="https://www.saintmina-holmdel.org/index.php/services/newsletters">Newsletters</a><a href="https://www.saintmina-holmdel.org/index.php/services/forms">Forms</a><a href="https://www.saintmina-holmdel.org/index.php/our-church/faith-truth-life">Faith, Truth &amp; Life Convention</a><a href="https://www.saintmina-holmdel.org/index.php/resources/events-gallery">Events gallery</a><a href="https://www.saintmina-holmdel.org/index.php/our-church/announcements">Parish announcements</a></div>
 <div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Our faith</h3><a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/coptic-history">Coptic history</a><a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/pope-shenouda-iii">Pope Shenouda III</a><a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/monasticism">Monasticism</a><a href="https://www.saintmina-holmdel.org/index.php/resources/downloads">Downloads and presentations</a><a href="https://www.youtube.com/@stminaholmdel">Media library</a></div>
 </nav>
 </div>
@@ -550,7 +601,7 @@ Midnight Praises</span>
 <a href="#visit" style="color:#F6EFE2">Visit</a><a href="#worship" style="color:#F6EFE2">Worship and livestream</a><a href="#ministries" style="color:#F6EFE2">Ministries</a><a href="#faith" style="color:#F6EFE2">Our Faith</a>
 </div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
-<a href="https://www.saintmina-holmdel.org/index.php/services/calendar" style="color:#F6EFE2">Calendar</a><a href="#give" style="color:#F6EFE2">Give</a><a href="mailto:info@saintminas.org" style="color:#F6EFE2">Contact the office</a><a href="https://www.youtube.com/@stminaholmdel" style="color:#F6EFE2">YouTube @stminaholmdel</a><a href="https://www.facebook.com/saintminas" style="color:#F6EFE2">Facebook</a><a href="https://www.flickr.com/photos/saintminas/" style="color:#F6EFE2">Flickr photos</a>
+<a href="https://www.saintmina-holmdel.org/index.php/services/calendar" style="color:#F6EFE2">Calendar</a><a href="mailto:info@saintminas.org" style="color:#F6EFE2">Contact the office</a><a href="https://www.youtube.com/@stminaholmdel" style="color:#F6EFE2">YouTube @stminaholmdel</a><a href="https://www.facebook.com/saintminas" style="color:#F6EFE2">Facebook</a><a href="https://www.flickr.com/photos/saintminas/" style="color:#F6EFE2">Flickr photos</a>
 </div>
 </div>
 </footer>
