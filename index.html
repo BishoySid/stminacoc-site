@@ -127,7 +127,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <span id="live-badge" class="live-dot" style="display:none;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
 <svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#fff"></circle></svg>LIVE</span>
-<span role="status"><span id="live-text">Next: Divine Liturgy, Tuesday at 7:00 AM.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
+<span role="status"><span id="live-text">Next: Divine Liturgy, tomorrow at 7:00 AM.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
 </div>
 <div style="display:flex;gap:20px;align-items:center">
 <span class="topstrip-times">Sunday Liturgies: 5:30, 7:30 &amp; 8:15 AM</span>
@@ -220,8 +220,8 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 
 </nav>
 <figure class="church3d-card">
-<canvas id="church3d" tabindex="0" role="img" aria-label="Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind. Drag or use the arrow keys to turn; press I to step inside." style="display:block;width:100%;height:146px;touch-action:pan-y"></canvas>
-<figcaption style="margin-top:6px;font-size:13px;line-height:1.35;color:#ECE3CF;text-align:center"><strong style="color:#F3D58A;font-weight:700">Our church on Route 34</strong> · drag to turn, or step inside<span class="tag" style="display:block;width:max-content;margin:6px auto 0;color:#F3D58A;border-color:#F3D58A;background:transparent">Model from aerial views and photos</span></figcaption>
+<canvas id="church3d" tabindex="0" role="img" aria-label="Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside." style="display:block;width:100%;height:146px;touch-action:pan-y"></canvas>
+<figcaption style="margin-top:6px;font-size:13px;line-height:1.35;color:#ECE3CF;text-align:center"><strong style="color:#F3D58A;font-weight:700">Our church on Route 34</strong> · drag to turn, pinch to zoom, or step inside<span class="tag" style="display:block;width:max-content;margin:6px auto 0;color:#F3D58A;border-color:#F3D58A;background:transparent">Model from aerial views and photos</span></figcaption>
 </figure>
 </div>
 <!-- Our fathers: the parish priests, standing with Saint Mina -->
@@ -281,8 +281,8 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <a href="#live" style="border:2px solid #1E3A6E;color:#1E3A6E;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px">Watch the Liturgy live</a>
 </div>
 <div class="today" style="margin:28px auto 0;max-width:640px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:12px;padding:14px 20px;display:flex;gap:16px;align-items:center;text-align:left">
-<div style="background:#1E3A6E;color:#F6EFE2;border-radius:8px;padding:8px 12px;text-align:center;line-height:1.1;min-width:72px"><div id="copt-day" style="font-size:26px;font-weight:700">27</div><div id="copt-month" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Hatour</div><div id="copt-year" style="font-size:11px;opacity:.8;margin-top:2px">1743 A.M.</div></div>
-<div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church</div><div id="copt-season">Nativity Fast, day 12 of 43</div><div><a href="#synaxarium">Saint of the day</a> · <a href="#readings">Today's readings</a><span class="tag">Saints and readings need a feed</span></div></div>
+<div style="background:#1E3A6E;color:#F6EFE2;border-radius:8px;padding:8px 12px;text-align:center;line-height:1.1;min-width:72px"><div id="copt-day" style="font-size:26px;font-weight:700">28</div><div id="copt-month" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Hatour</div><div id="copt-year" style="font-size:11px;opacity:.8;margin-top:2px">1743 A.M.</div></div>
+<div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church</div><div id="copt-season">Nativity Fast, day 13 of 43</div><div><a href="#synaxarium">Saint of the day</a> · <a href="#readings">Today's readings</a><span class="tag">Saints and readings need a feed</span></div></div>
 </div>
 <p style="margin:18px 0 0;font-size:14px;color:#6B5A3E">Icon draft<span class="tag">Final icon to be approved by the clergy</span></p>
 </section>
@@ -294,7 +294,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <p style="margin:0 0 20px;color:#5B4A2E">Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar; feasts and fasts can change them.</p>
 <div style="border-top:2px solid #B8862B">
 
-<div class="svc today" id="svc-Sunday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<div class="svc " id="svc-Sunday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
 <span class="svc-day" style="font-weight:700;min-width:110px">Sunday<span class="today-tag">Today</span></span>
 <span style="flex:1;white-space:pre-line">1st Liturgy (Big Church)
 2nd Liturgy (Small Church)
@@ -760,11 +760,13 @@ Midnight Praises</span>
       var t0 = j / rings * PI / 2, t1 = (j + 1) / rings * PI / 2;
       for (var i = 0; i < n; i++) {
         var b0 = a0 + (a1 - a0) * i / n, b1 = a0 + (a1 - a0) * (i + 1) / n;
-        if (j === rings - 1) add([P(b1, t0), P(b0, t0), [cx, cy + r * sq, cz]], color, { rib: 1 });
-        else add([P(b1, t0), P(b0, t0), P(b0, t1), P(b1, t1)], color, { rib: 1 });
+        var fo = { rib: 1 };
+        if (o.ic) { fo.ic = o.ic; if (o.ring && j === 1) fo.saint = 1; if (o.ring && j >= rings - 2) fo.panto = 1; }
+        if (j === rings - 1) add([P(b1, t0), P(b0, t0), [cx, cy + r * sq, cz]], color, fo);
+        else add([P(b1, t0), P(b0, t0), P(b0, t1), P(b1, t1)], color, fo);
       }
     }
-    if (o.cross !== false) crosses.push([cx, cy + r * sq, cz, o.ch || r * 0.55, G]);
+    if (o.cross !== false) crosses.push([cx, cy + r * sq, cz, o.ch || r * 0.55, o.cg || G]);
   }
   // gable roof; ridge along z (alongX false) or x
   function gable(x0, x1, z0, z1, y, h, color, wallColor, alongX) {
@@ -801,8 +803,11 @@ Midnight Praises</span>
     add([[-15, y, 13], [-15, y, -13], [-15, y + h, 0]], BRICK, { band: 1 });            // west gable
     crosses.push([-15.2, y + h, 0, 1.5, 'roof']);
   })();
-  cyl(0, 0, 6, 13.5, 17.2, BRICK, 20, 0, 2 * PI, function (i) { return { ocul: i % 2 }; });
-  dome(0, 17.2, 0, 6.3, COPPER, 22, 6, { sq: 0.9, ch: 2.6 });
+  // the drum and dome are a 'shell' too: inside, the near half hides and the far half shows its painted ceiling
+  G = 'shell';
+  cyl(0, 0, 6, 13.5, 17.2, BRICK, 20, 0, 2 * PI, function (i) { return { ocul: i % 2, ic: '#E9DCC4' }; });
+  dome(0, 17.2, 0, 6.3, COPPER, 22, 6, { sq: 0.9, ch: 2.6, ic: '#2C559E', ring: 1, cg: 'roof' });
+  G = 'roof';
   // three altar domes on square bases above the apses
   [[-8, 2, 13.5, 1.9], [0, 2.4, 14.6, 2.3], [8, 2, 13.5, 1.9]].forEach(function (d) {
     box(12.4 - d[1], 12.4 + d[1], 11, d[2], d[0] - d[1], d[0] + d[1], BRICK, { band: 1 }, ROOF);
@@ -862,7 +867,17 @@ Midnight Praises</span>
   add([[9, 0, 12.9], [9, 0, -12.9], [9, 8.2, -12.9], [9, 8.2, 12.9]], '#B48655', { icono: 1, ds: 1 });
   add([[14.85, 1, 4.5], [14.85, 1, -4.5], [14.85, 10.5, -4.5], [14.85, 10.5, 4.5]], '#2E5DA6', { apse: 1, ds: 1, bias: -2 });
   box(11.6, 13, 0, 1.6, -0.8, 0.8, '#F4F0E6');
-  dome(12.3, 3.4, 0, 1.1, '#C9A04A', 8, 2, { ch: 0.6 });
+  // altar canopy (ciborium): four slim columns under a gold dome, seen through the central door
+  [[10.9, -1.5], [13.7, -1.5], [10.9, 1.5], [13.7, 1.5]].forEach(function (c) { box(c[0] - 0.14, c[0] + 0.14, 0, 3.4, c[1] - 0.14, c[1] + 0.14, '#EDE3CF'); });
+  box(10.7, 13.9, 3.2, 3.5, -1.7, 1.7, '#C9A04A');
+  dome(12.3, 3.5, 0, 1.3, '#C9A04A', 8, 2, { ch: 0.6 });
+  // icon stands in front of the iconostasis, north and south of the nave
+  [-7.5, 7.5].forEach(function (z) {
+    box(7.1, 7.5, 0, 1.2, z - 0.5, z + 0.5, '#7A4A2A');
+    C0 = [7.8, 1.8, z]; add([[7.2, 1.2, z - 0.55], [7.2, 1.2, z + 0.55], [7.2, 2.6, z + 0.55], [7.2, 2.6, z - 0.55]], '#D4AE52', { icon: 1, ds: 1 });
+  });
+  // brass chandeliers: [x, z, hang-from y, ring y, radius]
+  var lamps = [[0, 0, 13.5, 7.6, 2.4], [-9, 0, 11, 7.8, 1.3], [5, 0, 11, 7.8, 1.1]];
 
   // ---- normals (outward from each part's centre)
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
@@ -877,7 +892,13 @@ Midnight Praises</span>
 
   // ---- view state (eased toward targets)
   var yaw = 0.95, pitch = 0.5, inside = false, drag = null, raf = null, visible = true;
-  var cur = { cx: 0, cz: 21, cy: 6, zoom: 1 }, tgt = { cx: 0, cz: 21, cy: 6, zoom: 1 };
+  var cur = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1 }, tgt = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1 };
+  var YAW0 = 0.95, PITCH0 = 0.5, PMIN = 0.12, PMAX = 1.3, UZMIN = 0.7, UZMAX = 2.6, turning = null, pinch = null, pts = {}, armed = false;
+  function clampP(v) { return Math.max(PMIN, Math.min(PMAX, v)); }
+  function setZoom(v) { tgt.uz = Math.max(UZMIN, Math.min(UZMAX, v)); kick(); }
+  function changed() { return Math.abs(yaw - YAW0) > 0.03 || Math.abs(pitch - (inside ? Math.max(PITCH0, 0.7) : PITCH0)) > 0.03 || Math.abs(tgt.uz - 1) > 0.02; }
+  function resetView() { turning = { yaw: YAW0 + Math.round((yaw - YAW0) / (2 * PI)) * 2 * PI, pitch: inside ? Math.max(PITCH0, 0.7) : PITCH0 }; tgt.uz = 1; kick(); }
+  var rbtn = null, pin = null;
   var L = norm([-0.45, 0.85, -0.3]);
   var btn = null;
 
@@ -908,6 +929,9 @@ Midnight Praises</span>
         arch(s0, s1, t0, t1, fill);
       }
     }
+    if (back && o.saint) { var sc = at(0.5, 0.5), sr = Math.max(0.9, S * k * 0.42); ctx.fillStyle = '#D9B04E'; ctx.beginPath(); ctx.arc(sc[0], sc[1], sr, 0, 2 * PI); ctx.fill(); ctx.fillStyle = '#E5C9A6'; ctx.beginPath(); ctx.arc(sc[0], sc[1], sr * 0.5, 0, 2 * PI); ctx.fill(); }
+    if (back && o.panto) { poly(pts.length === 3 ? [[0, 0], [1, 0], [1, 1]] : [[0, 0], [1, 0], [1, 1], [0, 1]], 'rgba(214,170,74,.85)'); }
+    if (o.icon) { poly([[0.12, 0.1], [0.88, 0.1], [0.88, 0.9], [0.12, 0.9]], '#2E4E8C'); poly([[0.38, 0.55], [0.62, 0.55], [0.62, 0.78], [0.38, 0.78]], '#E5C9A6'); }
     if (o.ocul) { var c = at(0.5, 0.5); ctx.fillStyle = 'rgba(52,44,40,.75)'; ctx.beginPath(); ctx.arc(c[0], c[1], Math.max(0.8, S * k * 0.55), 0, 2 * PI); ctx.fill(); }
     if (o.facade && !back) {
       // three arched glass doors and the gold mosaic tympanum (A is the south end, so s=0.5 is the centre)
@@ -952,7 +976,7 @@ Midnight Praises</span>
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    var S = Math.min(W * 0.95, H * 1.25) / 76 * cur.zoom, D = 170;
+    var S = Math.min(W * 0.95, H * 1.25) / 76 * cur.zoom * cur.uz, D = 170;
     function view(p) {
       var x = p[0] - cur.cx, y = p[1] - cur.cy, z = p[2] - cur.cz;
       var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
@@ -996,6 +1020,15 @@ Midnight Praises</span>
       var kk = pts.reduce(function (s, p) { return s + p[2]; }, 0) / pts.length;
       decorate(f2, pts, S, kk, it.back);
     }
+    // brass chandeliers with warm lights (inside only; nothing sits between them and the camera in the cut-away)
+    if (inside) lamps.forEach(function (l) {
+      var top = proj(view([l[0], l[2], l[1]])), bot = proj(view([l[0], l[3], l[1]]));
+      ctx.strokeStyle = 'rgba(90,70,40,.7)'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(top[0], top[1]); ctx.lineTo(bot[0], bot[1]); ctx.stroke();
+      var ring = []; for (var a = 0; a < 12; a++) ring.push(proj(view([l[0] + l[4] * Math.cos(a / 12 * 2 * PI), l[3], l[1] + l[4] * Math.sin(a / 12 * 2 * PI)])));
+      ctx.strokeStyle = '#B8913E'; ctx.lineWidth = Math.max(0.8, S * bot[2] * 0.16); ctx.beginPath();
+      ring.forEach(function (q, i) { i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.stroke();
+      ring.forEach(function (q) { var rr = Math.max(1, S * q[2] * 0.28); var gl = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr * 2.2); gl.addColorStop(0, 'rgba(255,236,170,.95)'); gl.addColorStop(1, 'rgba(255,214,120,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(q[0], q[1], rr * 2.2, 0, 2 * PI); ctx.fill(); });
+    });
     // Coptic crosses
     ctx.strokeStyle = '#C9A04A'; ctx.lineCap = 'round';
     for (var r = 0; r < crosses.length; r++) {
@@ -1013,48 +1046,82 @@ Midnight Praises</span>
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 8.5); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#F3D58A'; ctx.textBaseline = 'middle'; ctx.fillText(label, bx + 7, by + bh / 2 + 0.5);
     btn = [bx, by, bw, bh];
+    // reset-view button (top right) once the view has moved; zoom hint while zoomed
+    rbtn = null;
+    if (changed()) {
+      var rx = W - 22, ry = 5, rs = 17;
+      ctx.fillStyle = 'rgba(14,28,60,.82)'; ctx.strokeStyle = 'rgba(243,213,138,.9)'; ctx.beginPath(); ctx.arc(rx + rs / 2, ry + rs / 2, rs / 2, 0, 2 * PI); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#F3D58A'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(rx + rs / 2, ry + rs / 2, 4.2, -PI * 0.1, PI * 1.45); ctx.stroke();
+      ctx.fillStyle = '#F3D58A'; ctx.beginPath(); var ax = rx + rs / 2 + 4.2 * Math.cos(-PI * 0.1), ay = ry + rs / 2 + 4.2 * Math.sin(-PI * 0.1); ctx.moveTo(ax + 2.6, ay - 0.6); ctx.lineTo(ax - 1.8, ay - 2.4); ctx.lineTo(ax - 0.4, ay + 2.2); ctx.closePath(); ctx.fill();
+      rbtn = [rx, ry, rs, rs];
+    }
   }
 
   function step() {
     raf = null;
     var done = true;
-    ['cx', 'cz', 'cy', 'zoom'].forEach(function (k) { var d = tgt[k] - cur[k]; if (Math.abs(d) > 0.002) { cur[k] += reduce ? d : d * 0.18; done = false; } else cur[k] = tgt[k]; });
+    ['cx', 'cz', 'cy', 'zoom', 'uz'].forEach(function (k) { var d = tgt[k] - cur[k]; if (Math.abs(d) > 0.002) { cur[k] += reduce ? d : d * 0.18; done = false; } else cur[k] = tgt[k]; });
+    if (turning) {
+      var dy = turning.yaw - yaw, dp = turning.pitch - pitch;
+      if (Math.abs(dy) + Math.abs(dp) > 0.003 && !reduce) { yaw += dy * 0.18; pitch += dp * 0.18; done = false; } else { yaw = turning.yaw; pitch = turning.pitch; turning = null; }
+    }
     draw();
     if (!done && visible) raf = requestAnimationFrame(step);
   }
   function kick() { if (!raf) raf = requestAnimationFrame(step); }
   function setInside(v) {
     inside = v;
-    if (v) { tgt.cx = 0.5; tgt.cz = 0; tgt.cy = 2; tgt.zoom = 1.75; pitch = Math.max(pitch, 0.7); }
-    else { tgt.cx = 0; tgt.cz = 21; tgt.cy = 6; tgt.zoom = 1; }
-    canvas.setAttribute('aria-label', v ? 'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory. Drag or use the arrow keys to turn; press I to step outside.'
-      : 'Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind. Drag or use the arrow keys to turn; press I to step inside.');
+    if (v) { tgt.cx = 0.5; tgt.cz = 0; tgt.cy = 2; tgt.zoom = 1.75; pin = pitch; turning = { yaw: yaw, pitch: Math.max(pitch, 0.7) }; }
+    else { tgt.cx = 0; tgt.cz = 21; tgt.cy = 6; tgt.zoom = 1; if (pin !== null && Math.abs(pitch - Math.max(pin, 0.7)) < 0.03) turning = { yaw: yaw, pitch: pin }; pin = null; }
+    canvas.setAttribute('aria-label', v ? 'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar canopy, brass chandeliers and the blue dome ceiling ringed with saints. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside.'
+      : 'Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.');
     kick();
   }
-  function down(e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch, moved: false }; canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; }
+  function gap() { var k = Object.keys(pts); return k.length < 2 ? 0 : Math.hypot(pts[k[0]][0] - pts[k[1]][0], pts[k[0]][1] - pts[k[1]][1]); }
+  function down(e) {
+    pts[e.pointerId] = [e.clientX, e.clientY]; armed = true; turning = null;
+    if (Object.keys(pts).length === 2) { pinch = { d: gap(), uz: tgt.uz }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch, moved: false }; canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
+  }
   function move(e) {
+    if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    if (pinch) { var g = gap(); if (g && pinch.d) { setZoom(pinch.uz * g / pinch.d); } return; }
     if (!drag) return;
     if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
-    yaw = drag.yaw + (e.clientX - drag.x) * 0.012; pitch = Math.max(0.15, Math.min(1.25, drag.pitch + (e.clientY - drag.y) * 0.006)); draw();
+    yaw = drag.yaw + (e.clientX - drag.x) * 0.012; pitch = clampP(drag.pitch + (e.clientY - drag.y) * 0.006); draw();
   }
   function up(e) {
+    if (e && e.pointerId !== undefined) delete pts[e.pointerId];
+    if (pinch) { if (Object.keys(pts).length < 2) pinch = null; drag = null; draw(); return; }
     if (!drag) return;
     var moved = drag.moved; drag = null; canvas.style.cursor = 'grab';
     if (!moved && btn && e && e.clientX !== undefined) {
       var rc = canvas.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
       if (x >= btn[0] - 4 && x <= btn[0] + btn[2] + 4 && y >= btn[1] - 4 && y <= btn[1] + btn[3] + 4) setInside(!inside);
+      else if (rbtn && x >= rbtn[0] - 4 && x <= rbtn[0] + rbtn[2] + 4 && y >= rbtn[1] - 4 && y <= rbtn[1] + rbtn[3] + 4) resetView();
     }
+    draw();
   }
+  // wheel zooms only after the visitor has touched the model, so the page still scrolls past it
+  function wheel(e) {
+    if (!armed && !e.ctrlKey) return;
+    e.preventDefault(); setZoom(tgt.uz * Math.exp(-e.deltaY * 0.0015));
+  }
+  function leave() { if (!drag) armed = false; }
   function key(e) {
     var k = e.key;
     if (k === 'ArrowLeft') yaw -= 0.2; else if (k === 'ArrowRight') yaw += 0.2;
-    else if (k === 'ArrowUp') pitch = Math.min(1.25, pitch + 0.1); else if (k === 'ArrowDown') pitch = Math.max(0.15, pitch - 0.1);
+    else if (k === 'ArrowUp') pitch = clampP(pitch + 0.1); else if (k === 'ArrowDown') pitch = clampP(pitch - 0.1);
+    else if (k === '+' || k === '=') { setZoom(tgt.uz * 1.2); e.preventDefault(); return; }
+    else if (k === '-' || k === '_') { setZoom(tgt.uz / 1.2); e.preventDefault(); return; }
+    else if (k === '0' || k === 'r' || k === 'R') { resetView(); e.preventDefault(); return; }
     else if (k === 'i' || k === 'I' || k === 'Enter' || k === ' ') { setInside(!inside); e.preventDefault(); return; }
     else return;
     e.preventDefault(); draw();
   }
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('keydown', key);
+  canvas.addEventListener('wheel', wheel, { passive: false }); canvas.addEventListener('pointerleave', leave);
   canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
   var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }) : null;
   if (io) io.observe(canvas);
@@ -1067,6 +1134,7 @@ Midnight Praises</span>
     window.removeEventListener('resize', onResize);
     canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
     canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('keydown', key);
+    canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('pointerleave', leave);
   };
 })(document.getElementById('church3d'));
 (function(){var n=(function (now) {
