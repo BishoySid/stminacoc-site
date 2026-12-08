@@ -2315,6 +2315,8 @@ Midnight Praises</span>
   // phone numbers never break at their hyphen
   var ph=document.querySelectorAll('a[href^="sms:"],a[href^="tel:"]');
   for(var q=0;q<ph.length;q++){ var w=document.createTreeWalker(ph[q],4), x; while((x=w.nextNode())) x.nodeValue=x.nodeValue.replace(/(\d)-(\d)/g,'$1\u2011$2'); }
+  // the skip link is the very first Tab stop, ahead of the test-preview bar
+  var sk=document.querySelector('a.skip'); if(sk&&document.body.firstElementChild!==sk) document.body.insertBefore(sk,document.body.firstChild);
 })();
 
 </script>
