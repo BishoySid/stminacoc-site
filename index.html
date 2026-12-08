@@ -252,6 +252,8 @@ section{break-inside:auto}h2,h3{break-after:avoid}
 }
 /* short phones held upright (iPhone SE, small Androids): a slightly smaller icon so the Agpeya book peeks above the fold */
 @media (max-width:700px) and (max-height:700px) and (orientation:portrait){.hero-icon{width:60%!important}.hero-wrap{padding-top:18px!important}}
+/* Windows high-contrast (forced colours): filled pill buttons and the date chip keep a visible outline */
+@media (forced-colors:active){a[style*="border-radius:999px"],.agp-open-btn,.mnav-panel a.mnav-give,.today>div:first-child,.mk{border:2px solid ButtonText!important}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
