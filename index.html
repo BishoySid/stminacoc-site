@@ -930,7 +930,10 @@ Midnight Praises</span>
   sy=window.scrollY||0; queue();
 })();
 (function(){
-  var t=new Date(), jd=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)+2440588, E=1825030;
+  // the parish's date (Holmdel time), so the Coptic date always matches the readings and fasting lines beside it
+  var t=new Date(), Y=t.getFullYear(), Mo=t.getMonth(), D=t.getDate();
+  try{ var pp=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(t), gg=function(k){for(var i=0;i<pp.length;i++)if(pp[i].type===k)return parseInt(pp[i].value,10);}; Y=gg('year'); Mo=gg('month')-1; D=gg('day'); }catch(e){}
+  var jd=Math.floor(Date.UTC(Y,Mo,D)/86400000)+2440588, E=1825030;
   var y=Math.floor((4*(jd-E)+1463)/1461), doy=jd-(E+365*(y-1)+Math.floor(y/4)), m=Math.floor(doy/30)+1, d=doy%30+1;
   var names=['Tout','Baba','Hatour','Kiahk','Toba','Amshir','Baramhat','Baramouda','Bashans','Paona','Epep','Mesra','Nasie'];
   var feasts={'3-15':'Feast of Saint Mina, our patron','10-15':'Consecration of the church of Saint Mina','4-29':'Feast of the Nativity','5-11':'Feast of the Theophany','1-1':'Feast of the Nayrouz, the Coptic New Year'};
