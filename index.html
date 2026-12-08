@@ -14,6 +14,7 @@
 <title>TEST PREVIEW · Saint Mina homepage: The Pilgrim's Way</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Ccircle cx='29' cy='29' r='27' fill='%23F6EFE2' stroke='%23B8862B' stroke-width='3'/%3E%3Cpath d='M29 14v30M14 29h30' stroke='%231E3A6E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Noto+Sans+Coptic&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F6EFE2}
@@ -170,15 +171,28 @@ footer a{padding:6px 0}
 .agp{overflow:clip!important}
 /* responsive:end */
 </style>
+<style>
+/* polish:start (overnight polish rounds; see tools/polish.css and test-site/polish-log.md) */
+/* headings that wrap keep their lines together */
+h1,h2,h3{line-height:1.12}
+/* our fathers: the role line sits level under every name */
+@media (min-width:900px){.father{flex:0 0 200px!important}.fathers-row{max-width:900px}}
+@media (max-width:899px){.fname{min-height:2.3em;display:flex;align-items:flex-end;justify-content:center}}
+/* welcome buttons: equal width when stacked on phones */
+@media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}.cta-row a{text-align:center}}
+/* campus map is a scrollable region on phones: show its keyboard focus */
+.campus-map:focus-visible{outline:3px solid #B8862B;outline-offset:3px}
+/* polish:end */
+</style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
 </head>
 <body>
-<div class="testbar" role="note">TEST PREVIEW of a proposed new homepage. Not the official site; some details are placeholders. The official site is <a href="https://www.saintmina-holmdel.org">saintmina-holmdel.org</a>.</div>
+<div class="testbar" role="region" aria-label="Test preview notice">TEST PREVIEW of a proposed new homepage. Not the official site; some details are placeholders. The official site is <a href="https://www.saintmina-holmdel.org">saintmina-holmdel.org</a>.</div>
 <div class="" style="position:relative;font-family:'Source Sans 3',sans-serif;color:#1F1A14;background:#F6EFE2;font-size:18px;line-height:1.55">
 <a class="skip" href="#welcome">Skip to main content</a>
 
 <!-- Top strip -->
-<div style="background:#1E3A6E;color:#F6EFE2;font-size:15px">
+<div role="region" aria-label="Services today" style="background:#1E3A6E;color:#F6EFE2;font-size:15px">
 <div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <span id="live-badge" class="live-dot" style="display:none;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
@@ -223,7 +237,7 @@ footer a{padding:6px 0}
 <!-- Hero: Saint Mina steps out of his icon -->
 <section id="top" aria-label="Explore the parish" style="position:relative;background:#14264A;overflow:hidden">
 <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden">
-<img id="bg" src="assets/hero-bg.jpg" alt="" style="position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.15);transform:translate(0.00px,0.00px)">
+<img id="bg" src="assets/hero-bg-soft.jpg" alt="" style="position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.15);transform:translate(0.00px,0.00px)">
 <div style="position:absolute;inset:0;background:rgba(14,28,60,.42)"></div>
 </div>
 <div class="hero-wrap" style="position:relative;max-width:1240px;margin:0 auto;padding:48px 24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px">
@@ -249,11 +263,11 @@ footer a{padding:6px 0}
 </nav>
 <div class="hero-icon" style="position:relative;flex:0 1 500px;width:min(500px,100%);aspect-ratio:540/840">
 <div id="panelbox" aria-hidden="true" style="position:absolute;left:0;bottom:11.8%;width:100%;aspect-ratio:928/1152;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:50% 60%;transform:perspective(1400px) translate(0.00px,0.00px) rotateY(0.00deg) rotateX(0.00deg) scale(1.00)">
-<img id="panel" src="assets/mina-panel.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+<img id="panel" src="assets/mina-panel.webp" fetchpriority="high" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
 <img id="shadow" src="assets/mina-figure.webp" alt="" style="position:absolute;left:0;bottom:-14.79%;width:100%;height:auto;display:block;transform-origin:50% 100%;transform:translate(26.00px,14.00px) scale(1.26);filter:brightness(0) blur(6.00px);opacity:0.50;mix-blend-mode:multiply">
 <div id="sheen" style="position:absolute;inset:0;background:radial-gradient(circle at 32.00% 18.00%, rgba(255,244,214,.55), rgba(255,244,214,0) 48%);mix-blend-mode:soft-light;pointer-events:none"></div>
 </div>
-<img id="fig" src="assets/mina-figure.webp" alt="Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.00px,0.00px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
+<img id="fig" src="assets/mina-figure.webp" fetchpriority="high" alt="Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.00px,0.00px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
 </div>
 <nav aria-label="Explore, right" class="ring" style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:40px;align-items:flex-start;padding-bottom:40px">
 
@@ -332,7 +346,7 @@ footer a{padding:6px 0}
 <p style="margin:0;font-family:'Noto Sans Coptic',serif;color:#8A6214;font-size:20px"><span lang="cop">ⲁⲙⲱⲓⲛⲓ ⲙⲁⲣⲉⲛⲟⲩⲱϣⲧ</span></p>
 <h1 id="welcome-h" class="h1" style="margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:60px;line-height:1.05;color:#1E3A6E">Come and see.</h1>
 <p style="margin:12px auto 0;font-size:19px;max-width:620px;color:#3D3426"><em>Amoini marenouosht</em>: O come, let us worship. Saint Mina welcomes you to his church in Holmdel, New Jersey, where the Divine Liturgy is prayed in Coptic, English and Arabic.</p>
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px">
+<div class="cta-row" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:24px">
 <a href="#visit" style="background:#1E3A6E;color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px">Plan your first visit</a>
 <a href="#live" style="border:2px solid #1E3A6E;color:#1E3A6E;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px">Watch the Liturgy live</a>
 </div>
@@ -532,7 +546,7 @@ Midnight Praises</span>
 <div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 300px;min-width:0;display:flex;justify-content:center">
 <figure style="margin:0;text-align:center">
-<img src="assets/mina-icon.webp" alt="Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him" style="display:block;width:300px;max-width:100%;height:auto;border-radius:6px;border:3px solid #B8862B;box-shadow:0 24px 50px rgba(0,0,0,.4)">
+<img src="assets/mina-icon.webp" loading="lazy" decoding="async" width="560" height="695" alt="Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him" style="display:block;width:300px;max-width:100%;height:auto;border-radius:6px;border:3px solid #B8862B;box-shadow:0 24px 50px rgba(0,0,0,.4)">
 <figcaption style="margin-top:12px;font-size:14px;color:#D8DEEA">Draft icon<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent">To be replaced by a photo of the parish icon</span></figcaption>
 </figure>
 </div>
@@ -565,7 +579,7 @@ Midnight Praises</span>
 </div>
 
 </div>
-<a href="#mina-story" style="display:inline-block;margin-top:28px;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px">Read the full story of Saint Mina</a>
+<a href="https://www.saintmina-holmdel.org/index.php/saint-mina-article-archive/archive-62-martyrdom-of-st-mina-menas-the-wonder-worker?Itemid=798" style="display:inline-block;margin-top:28px;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px">Read the full story of Saint Mina</a>
 <p style="margin:16px 0 0;font-size:16px;color:#D8DEEA">His feasts: <strong style="color:#F6EFE2">15 Hatour</strong> (November 24), his martyrdom · <strong style="color:#F6EFE2">15 Paona</strong> (June 22), the consecration of his church at Mariout</p>
 <p id="mariout" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #B8862B;font-size:16px;color:#D8DEEA;max-width:640px">The pilgrim's way still leads to Mariout. His monastery west of Alexandria, rebuilt by Pope Kyrillos VI, welcomes pilgrims and receives prayer requests from around the world. <a href="https://www.stmina-monastery.org" style="color:#F3D58A;font-weight:700;white-space:nowrap">Visit the monastery's site →</a></p>
 </div>
@@ -579,10 +593,10 @@ Midnight Praises</span>
 <a href="https://www.flickr.com/photos/saintminas/" style="font-weight:700">More parish photos →</a>
 </div>
 <div class="gallery">
-<figure class="g-big"><img src="assets/photo-pantocrator.webp" alt="Wall painting of Christ enthroned in glory inside a red and gold mandorla, surrounded by the four living creatures, on a blue sanctuary wall" loading="lazy"><figcaption>Christ in glory, painted in the sanctuary</figcaption></figure>
-<figure><img src="assets/photo-lastsupper.webp" alt="Icon of the Last Supper above the carved wooden iconostasis, with Psalm 5:7 carved beneath it" loading="lazy"><figcaption>The Last Supper over the iconostasis</figcaption></figure>
-<figure class="g-tall"><img src="assets/photo-barbara.webp" alt="Icon of Saint Barbara holding a cross, a palm and a chalice, with Saint Juliana beside her, in a carved wooden frame" loading="lazy"><figcaption>Saint Barbara and Saint Juliana</figcaption></figure>
-<figure><img src="assets/photo-elders.webp" alt="Wall painting of the twenty-four elders in white and gold, each holding a censer, on a blue background" loading="lazy"><figcaption>The twenty-four elders with their censers</figcaption></figure>
+<figure class="g-big"><img src="assets/photo-pantocrator.webp" width="900" height="599" decoding="async" alt="Wall painting of Christ enthroned in glory inside a red and gold mandorla, surrounded by the four living creatures, on a blue sanctuary wall" loading="lazy"><figcaption>Christ in glory, painted in the sanctuary</figcaption></figure>
+<figure><img src="assets/photo-lastsupper.webp" width="900" height="599" decoding="async" alt="Icon of the Last Supper above the carved wooden iconostasis, with Psalm 5:7 carved beneath it" loading="lazy"><figcaption>The Last Supper over the iconostasis</figcaption></figure>
+<figure class="g-tall"><img src="assets/photo-barbara.webp" width="598" height="900" decoding="async" alt="Icon of Saint Barbara holding a cross, a palm and a chalice, with Saint Juliana beside her, in a carved wooden frame" loading="lazy"><figcaption>Saint Barbara and Saint Juliana</figcaption></figure>
+<figure><img src="assets/photo-elders.webp" width="900" height="599" decoding="async" alt="Wall painting of the twenty-four elders in white and gold, each holding a censer, on a blue background" loading="lazy"><figcaption>The twenty-four elders with their censers</figcaption></figure>
 </div>
 <p style="margin:12px 0 0;font-size:14px;color:#6B5A3E">Photos from the parish Flickr<span class="tag">From 2010: newer photos of the church wanted</span></p>
 </section>
@@ -621,7 +635,7 @@ Midnight Praises</span>
 <div style="flex:1 1 360px;min-width:0">
 <h3 style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:30px;color:#1E3A6E">New here? You are welcome.</h3>
 <p style="margin:0 0 14px">What to wear, how long the Liturgy lasts, when to stand, the hymns in Coptic, Arabic and English, and why visitors receive the blessed bread at the end.</p>
-<a href="#first-visit" style="font-weight:700">Your first visit guide →</a>
+<span style="font-weight:700;color:#1E3A6E">Your first visit guide</span><span class="tag">Guide to write</span>
 <div id="responses" style="margin-top:22px;padding-top:16px;border-top:1px solid #B8862B">
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">Sing with us</div>
 <p style="margin:6px 0 10px;font-size:16px;color:#3D3426">A few of the people's responses you will hear again and again:</p>
@@ -654,6 +668,8 @@ Midnight Praises</span>
 <p style="margin:6px 0 0;font-size:16px;color:#3D3426">New to Monmouth County? Register your family with the parish, so the fathers can know you, visit you and keep you in their prayers, and your children can join Sunday School.<span class="tag">Family registration form to add</span></p>
 </div>
 </div>
+</div>
+</div>
 </section>
 
 <!-- Getting here: campus map traced from the aerial view -->
@@ -663,7 +679,7 @@ Midnight Praises</span>
 <a href="https://www.google.com/maps/@40.3676,-74.1990,250m/data=!3m1!1e3" style="font-weight:700">See the satellite view →</a>
 </div>
 <div class="campus">
-<figure class="campus-map" style="margin:0;border-radius:14px;overflow:hidden;border:1px solid #E4D6BC;background:#E4E6CF">
+<figure class="campus-map" tabindex="0" role="region" aria-label="Campus map" style="margin:0;border-radius:14px;overflow:hidden;border:1px solid #E4D6BC;background:#E4E6CF">
 <svg role="img" aria-labelledby="campus-t campus-d" viewBox="130 0 1070 860" style="display:block;width:100%;height:auto;background:#E4E6CF">
 <title id="campus-t">Campus map of Saint Mina Church</title>
 <desc id="campus-d">The church is on the west side of Route 34. Turn in at the driveway just north of the church. Accessible parking is in the front lot beside the church and in the striped spaces at the crosswalk. A drop-off loop runs past the church doors. The main lot is north of the church and overflow parking is at its far west end.</desc>
@@ -751,8 +767,6 @@ Midnight Praises</span>
 <div style="text-align:center">
 <a href="sms:+10000000000?&amp;body=STMINA" style="display:inline-block;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px">Text STMINA to (000) 000-0000</a>
 <div style="margin-top:8px"><span class="tag" style="margin:0;color:#F3D58A;border-color:#F3D58A;background:transparent">Placeholder number: needs a texting service</span></div>
-</div>
-</div>
 </div>
 </div>
 </section>
