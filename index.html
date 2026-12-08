@@ -331,13 +331,16 @@ nav.ring[aria-label="Explore, right"]{padding-bottom:230px!important}}
 <a class="navlink" href="#ministries">Ministries</a>
 <a class="navlink" href="#faith">Our Faith</a>
 <a class="navlink" href="#mina">Saint Mina</a>
+<button type="button" class="langbtn" lang="ar" aria-label="اقرأ هذه الصفحة بالعربية">العربية</button>
 <a href="#getting-here" style="background:#1E3A6E;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Plan a visit</a>
 </nav>
+<button type="button" class="langbtn langbtn-m" lang="ar" aria-label="اقرأ هذه الصفحة بالعربية">العربية</button>
 <details class="mnav">
 <summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary>
 <nav aria-label="Main, mobile" class="mnav-panel">
 <a href="#visit">Visit</a><a href="#worship">Worship and livestream</a><a href="#ministries">Ministries</a><a href="#faith">Our Faith</a><a href="#mina">Saint Mina</a><a href="#links-h">All parish pages</a>
 <a href="#getting-here" class="mnav-give">Plan a visit</a>
+<button type="button" class="langbtn" lang="ar" aria-label="اقرأ هذه الصفحة بالعربية">العربية</button>
 </nav>
 </details>
 </div>
@@ -890,6 +893,19 @@ Midnight Praises</span>
 <div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Parish life</h3><a href="https://www.saintmina-holmdel.org/index.php/services/newsletters">Newsletters</a><a href="https://www.saintmina-holmdel.org/index.php/services/forms">Forms</a><a href="https://www.saintmina-holmdel.org/index.php/our-church/faith-truth-life">Faith, Truth &amp; Life Convention</a><a href="https://www.saintmina-holmdel.org/index.php/resources/events-gallery">Events gallery</a><a href="https://www.saintmina-holmdel.org/index.php/our-church/announcements">Parish announcements</a></div>
 <div><h3 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:24px;color:#8E2A22">Our Faith</h3><a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/coptic-history">Coptic history</a><a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/pope-shenouda-iii">Pope Shenouda III</a><a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/monasticism">Monasticism</a><a href="https://www.saintmina-holmdel.org/index.php/resources/downloads">Downloads and presentations</a><a href="https://www.youtube.com/@stminaholmdel">Media library</a></div>
 </nav>
+<div id="office" style="margin-top:36px;border-top:3px solid #B8862B;padding-top:14px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start">
+<div style="flex:1 1 300px;min-width:0">
+<h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#8E2A22">From the church office</h3>
+<p style="margin:6px 0 0;font-size:16px;color:#3D3426">Certificates, letters and prayers the fathers can prepare for you. Call the office at <a href="tel:+17323321052" style="font-weight:700;white-space:nowrap">(732) 332-1052</a>.<span class="tag">Online request form to add</span></p>
+</div>
+<ul style="flex:2 1 460px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 28px">
+<li style="padding:7px 0;border-bottom:1px solid #E4D6BC">Baptism certificate</li>
+<li style="padding:7px 0;border-bottom:1px solid #E4D6BC">Marriage recommendation letter</li>
+<li style="padding:7px 0;border-bottom:1px solid #E4D6BC">Membership letter for another parish</li>
+<li style="padding:7px 0;border-bottom:1px solid #E4D6BC">House blessing</li>
+<li style="padding:7px 0;border-bottom:1px solid #E4D6BC;grid-column:1/-1">Commemoration of the departed: 3rd, 40th day and yearly</li>
+</ul>
+</div>
 </div>
 </section>
 </main>
@@ -2403,6 +2419,224 @@ Midnight Praises</span>
   document.body.appendChild(tt);
   var shown=false; function chk(){ var s=(window.scrollY||0)>1400; if(s!==shown){ shown=s; tt.classList.toggle('on',s); } }
   window.addEventListener('scroll',chk,{passive:true}); chk();
+})();
+
+</script>
+<script>
+(function(){
+  // Arabic version of the homepage (idea from the Coptic Patriarchate's English/Arabic site, copticorthodox.church).
+  // A dictionary keyed by the exact English text; text nodes keep their English in n.__en so the switch is reversible.
+  // Tags (.tag), the test bar, Coptic and Greek text stay as they are. Arabic text to be reviewed by the parish.
+  if (window.__arabic) return; window.__arabic = true;
+  (function(){var st=document.createElement('style');st.textContent='html.ar body{font-family:\'Noto Naskh Arabic\',\'Source Sans 3\',sans-serif}\nhtml.ar header,html.ar main,html.ar footer,html.ar section{direction:rtl}\nhtml.ar #top,html.ar .campus-map,html.ar canvas,html.ar .tag,html.ar .testbar{direction:ltr}\nhtml.ar [style*="Cormorant"],html.ar h1,html.ar h2,html.ar h3{font-family:\'Amiri\',\'Cormorant Garamond\',serif!important}\nhtml.ar [style*="letter-spacing"]{letter-spacing:0!important}\nhtml.ar #responses dt{direction:ltr;text-align:right}\nhtml.ar a[href^="tel:"],html.ar a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:inline-block}\n.langbtn{font:inherit;background:none;border:1.5px solid #B8862B;color:#1E3A6E;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;line-height:1}\n.langbtn[lang="ar"]{font-family:\'Noto Naskh Arabic\',\'Amiri\',serif;font-size:17px}\n.langbtn:hover,.langbtn:focus-visible{background:#F3D58A;outline:none}\n.mnav-panel .langbtn{margin:10px 0 0;width:100%;padding:12px}\n.langbtn-m{display:none}\n@media (max-width:900px){.langbtn-m{display:inline-block;flex:none;padding:9px 11px;font-size:15px;margin-inline-start:auto}\n@media (max-width:400px){.langbtn-m{padding:7px 8px;font-size:14px}}.mnav-panel .langbtn{display:none}}';document.head.appendChild(st);})();
+  var T = {
+"Skip to main content":"انتقل إلى المحتوى",
+"LIVE":"مباشر",
+"Watch on YouTube":"شاهد على يوتيوب",
+"Sunday Liturgies: 5:30, 7:30 & 8:15 AM":"قداسات الأحد: 5:30 و7:30 و8:15 صباحًا",
+"Saint Mina Coptic Orthodox Church":"كنيسة مارمينا القبطية الأرثوذكسية",
+"Holmdel, New Jersey":"هولمدل، نيوجيرسي",
+"Visit":"زيارة","Worship":"العبادة","Ministries":"الخدمات","Our Faith":"إيماننا","Saint Mina":"مارمينا",
+"Plan a visit":"خطط لزيارتك","Menu":"القائمة","Worship and livestream":"العبادة والبث المباشر","All parish pages":"كل صفحات الكنيسة",
+"The Agpeya":"الأجبية","Pray the hour with us now":"صلِّ معنا صلاة الساعة الآن",
+"Come":"تعالَ","Visit, directions, your first Liturgy":"الزيارة والاتجاهات وقداسك الأول",
+"Pray":"صلِّ","Liturgies, Vespers, Midnight Praises, livestream":"القداسات وعشية وتسبحة نصف الليل والبث المباشر",
+"Grow":"انمُ","Sunday School, youth, fellowships, hymns":"مدارس الأحد والشباب والاجتماعات والألحان",
+"His story":"قصته","Soldier, martyr, wonder-worker":"جندي وشهيد وصانع عجائب",
+"The Coptic Orthodox Church":"الكنيسة القبطية الأرثوذكسية",
+"Watch":"شاهد","Livestream of every Liturgy":"بث مباشر لكل قداس",
+"Our church on Route 34":"كنيستنا على طريق 34",
+"· drag to turn, scroll to zoom, or step inside":"· اسحب للتدوير، ومرّر للتكبير، أو ادخل إلى الداخل",
+"Shepherds of Saint Mina’s flock":"رعاة رعية مارمينا","Our fathers":"آباؤنا الكهنة",
+"Fr. Abraam Georgy":"القمص أبرآم جورجي","Hegumen":"قمص","Fr. Abraham Wassef":"القس أبراهام واصف","Presbyter":"قس",
+"Fr. Mina Gerges":"القس مينا جرجس","Fr. Anastasi Ibrahim":"القس أنسطاسي إبراهيم",
+"Come and see.":"تعالَ وانظر.",
+"Amoini marenouosht":"أمويني مارين أوأوشت",
+": O come, let us worship. Saint Mina welcomes you to his church in Holmdel, New Jersey, where the Divine Liturgy is prayed in Coptic, English and Arabic.":": هلمّوا نسجد. يرحّب بك مارمينا في كنيسته في هولمدل بنيوجيرسي، حيث يُصلّى القداس الإلهي بالقبطية والإنجليزية والعربية.",
+"Plan your first visit":"خطط لزيارتك الأولى","Watch the Liturgy live":"شاهد القداس مباشرة",
+"Today in the Coptic Church":"اليوم في الكنيسة القبطية","Saint of the day":"سنكسار اليوم","Today's readings":"قراءات اليوم",
+"Fasting today:":"الصوم اليوم:","Pray the hour:":"صلاة الساعة:","Pray the Agpeya":"صلِّ الأجبية",
+"Icon draft":"مسودة الأيقونة",
+"Weekly schedule":"المواعيد الأسبوعية",
+"Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar; feasts and fasts can change them.":"القداس الإلهي ستة أيام في الأسبوع، وثلاثة قداسات كل أحد في كنيستينا. المواعيد من تقويم الكنيسة، وقد تتغير في الأعياد والأصوام.",
+"Sunday":"الأحد","Monday":"الاثنين","Tuesday":"الثلاثاء","Wednesday":"الأربعاء","Thursday":"الخميس","Friday":"الجمعة","Saturday":"السبت","Today":"اليوم",
+"1st Liturgy (Big Church)":"القداس الأول (الكنيسة الكبيرة)","2nd Liturgy (Small Church)":"القداس الثاني (الكنيسة الصغيرة)","3rd Liturgy (Big Church)":"القداس الثالث (الكنيسة الكبيرة)",
+"Sunday School (Pre-K to 5th)":"مدارس الأحد (من الحضانة إلى الصف الخامس)",
+"Divine Liturgy":"القداس الإلهي","Hymns class · Ladies’ meeting":"فصل الألحان · اجتماع السيدات","Graduate fellowship":"اجتماع الخريجين",
+"Agpeya prayer":"صلاة الأجبية","Men’s meeting · Bible studies":"اجتماع الرجال · دراسة الكتاب المقدس","High school youth meeting":"اجتماع شباب المدرسة الثانوية",
+"College fellowship":"اجتماع الجامعيين","Vespers and Praises":"عشية والتسبحة","Midnight Praises":"تسبحة نصف الليل",
+"Coming up:":"قريبًا:","Kiahk Praises begin Saturday, December 12 at 5:30 PM.":"تبدأ تسبحة كيهك يوم السبت 12 ديسمبر في 5:30 مساءً.",
+"Full parish calendar":"تقويم الكنيسة الكامل",
+"Pray with us from home":"صلِّ معنا من البيت","Every Liturgy is streamed on the parish YouTube channel.":"كل قداس يُبث مباشرة على قناة الكنيسة على يوتيوب.",
+"Watch on YouTube, @stminaholmdel":"شاهد على يوتيوب، ‎@stminaholmdel",
+"Missed a service?":"فاتتك صلاة؟","Past Liturgies and sermons":"القداسات والعظات السابقة",
+"Send names for the Litanies of the sick, the travelers and the departed, and the priests will pray for them at the altar.":"أرسل الأسماء لأواشي المرضى والمسافرين والراقدين، ويصلي الآباء من أجلهم على المذبح.",
+"Send names":"أرسل الأسماء",
+"Visiting the sick:":"افتقاد المرضى:",
+"if someone is ill at home or in the hospital, a father will come to pray with them, anoint them with the Holy Unction and bring them Communion. Call the church office at":"إذا كان أحد مريضًا في البيت أو في المستشفى، يأتي أحد الآباء ليصلي معه ويمسحه بزيت مسحة المرضى ويناوله. اتصل بمكتب الكنيسة على",
+"Confession:":"الاعتراف:","call the office to set a time with a father, or speak with your father of confession after the Liturgy.":"اتصل بالمكتب لتحديد موعد مع أحد الآباء، أو كلّم أب اعترافك بعد القداس.",
+"With our Pope:":"مع قداسة البابا:","every Wednesday evening in Cairo, Pope Tawadros II teaches the faithful.":"كل مساء أربعاء في القاهرة يعلّم قداسة البابا تواضروس الثاني الشعب.",
+"His sermons on the Patriarchate's site":"عظاته على موقع البطريركية",
+"Grow with us":"انمُ معنا","Meetings for every age, every week, from the parish calendar.":"اجتماعات لكل الأعمار كل أسبوع، من تقويم الكنيسة.",
+"Children":"الأطفال","Sunday School, Pre-K to 5th grade · Children’s Bible study":"مدارس الأحد من الحضانة إلى الصف الخامس · دراسة الكتاب للأطفال",
+"Youth":"الشباب","Middle School Sunday School · H.S. Bible study · H.S. youth meeting · H.S. book club":"مدارس أحد المرحلة الإعدادية · دراسة الكتاب للثانوي · اجتماع شباب الثانوي · نادي القراءة للثانوي",
+"College and graduates":"الجامعيون والخريجون","College fellowship · Graduate fellowship":"اجتماع الجامعيين · اجتماع الخريجين",
+"Adults":"الكبار","Ladies’ meeting · Men’s meeting · Adult Bible study (Arabic) · St. Joseph the Carpenter elders meeting":"اجتماع السيدات · اجتماع الرجال · دراسة الكتاب للكبار (بالعربية) · اجتماع كبار السن للقديس يوسف النجار",
+"Hymns and Coptic":"الألحان والقبطي","Hymns class · How to read Coptic · Coptic hymns competitions":"فصل الألحان · قراءة القبطي · مسابقات الألحان القبطية",
+"Servants":"الخدام","Follow Me servants preparation class (St. Paul Disciples)":"فصل إعداد الخدام «اتبعني» (تلاميذ القديس بولس)",
+"A word for this week":"كلمة لهذا الأسبوع",
+"From our library":"من مكتبتنا","All articles on saints and the faith":"كل المقالات عن القديسين والإيمان",
+"The Agpeya and the Canonical Hours":"الأجبية وصلوات السواعي","How the Coptic Book of Hours orders the day around psalms, Gospel readings and thanksgiving.":"كيف ترتّب الأجبية اليوم حول المزامير والأناجيل والشكر.",
+"Anba Bishoi: A Life of True Submission":"الأنبا بيشوي: حياة التسليم الحقيقي","A life of true submission to God, from the desert of Scetis.":"حياة تسليم حقيقي لله، من برية شيهيت.",
+"Saint Marina the Monk":"القديسة مارينا الراهب","Humility and asceticism, commemorated on 15 Mesra.":"الاتضاع والنسك، وتذكارها في 15 مسرى.",
+"Did Science Kill God?":"هل قتل العلم الله؟","Presentations from the Faith and Understanding series.":"عروض من سلسلة الإيمان والفهم.",
+"The Orthodox Creed":"قانون الإيمان الأرثوذكسي","What we confess together at every Liturgy, as the Church has since Nicaea in 325.":"ما نعترف به معًا في كل قداس، كما تعترف الكنيسة منذ مجمع نيقية سنة 325.",
+"Read ↓":"اقرأ ↓",
+"We believe in one God, God the Father, the Pantocrator, who created heaven and earth, and all things seen and unseen.":"بالحقيقة نؤمن بإله واحد، الله الآب، ضابط الكل، خالق السماء والأرض، ما يُرى وما لا يُرى.",
+"We believe in one Lord Jesus Christ, the only-begotten Son of God, begotten of the Father before all ages; Light of Light, true God of true God, begotten not created, of one essence with the Father, by whom all things were made; who for us men and for our salvation came down from heaven, and was incarnate of the Holy Spirit and of the Virgin Mary, and became man. And He was crucified for us under Pontius Pilate, suffered and was buried. And on the third day He rose from the dead according to the Scriptures, ascended into the heavens, and sat at the right hand of His Father. And He is coming again in His glory to judge the living and the dead, whose kingdom shall have no end.":"نؤمن برب واحد يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نور من نور، إله حق من إله حق، مولود غير مخلوق، مساوٍ للآب في الجوهر، الذي به كان كل شيء. هذا الذي من أجلنا نحن البشر ومن أجل خلاصنا نزل من السماء، وتجسد من الروح القدس ومن مريم العذراء، وتأنس. وصُلب عنا على عهد بيلاطس البنطي، وتألم وقُبر، وقام من بين الأموات في اليوم الثالث كما في الكتب، وصعد إلى السماوات، وجلس عن يمين أبيه، وأيضًا يأتي في مجده ليدين الأحياء والأموات، الذي ليس لملكه انقضاء.",
+"Yes, we believe in the Holy Spirit, the Lord, the Giver of life, who proceeds from the Father, who with the Father and the Son is worshipped and glorified, who spoke by the prophets. And in one, holy, catholic and apostolic Church. We confess one baptism for the remission of sins. We look for the resurrection of the dead and the life of the age to come. Amen.":"نعم نؤمن بالروح القدس، الرب المحيي، المنبثق من الآب، نسجد له ونمجده مع الآب والابن، الناطق في الأنبياء. وبكنيسة واحدة مقدسة جامعة رسولية. ونعترف بمعمودية واحدة لمغفرة الخطايا. وننتظر قيامة الأموات وحياة الدهر الآتي. آمين.",
+"English text":"النص العربي",
+"Draft icon":"مسودة الأيقونة","Our patron saint":"شفيع كنيستنا",
+"The soldier":"الجندي","Born in Nikiou around 285, he served in the Roman army before leaving it for a life of prayer in the desert.":"وُلد في نيقيوس نحو سنة 285، وخدم في الجيش الروماني ثم تركه ليحيا حياة الصلاة في البرية.",
+"The martyr":"الشهيد","He openly confessed Christ before the governor and was martyred around 309.":"اعترف بالمسيح علانية أمام الوالي، واستُشهد نحو سنة 309.",
+"The camel knelt":"الجمل الذي برك","Carried into the desert, the camel carrying his body knelt near Mariout and would not rise. There he rests, and pilgrims still come, as they have for 1,700 years.":"حُمل جسده إلى البرية، فبرك الجمل الحامل له قرب مريوط ولم يقم. هناك يستريح، وما زال الزوار يأتون إليه كما يأتون منذ 1700 سنة.",
+"Pope Kyrillos VI":"البابا كيرلس السادس","The great 20th-century Pope, devoted to Saint Mina all his life, rebuilt his monastery at Mariout in 1959 and is buried there.":"البابا العظيم في القرن العشرين، الذي أحب مارمينا طوال حياته، أعاد بناء ديره في مريوط سنة 1959 ودُفن هناك.",
+"Read the full story of Saint Mina":"اقرأ قصة مارمينا كاملة",
+"His feasts:":"أعياده:","15 Hatour":"15 هاتور","(November 24), his martyrdom ·":"(24 نوفمبر)، استشهاده ·","15 Paona":"15 بؤونة","(June 22), the consecration of his church at Mariout":"(22 يونيو)، تكريس كنيسته في مريوط",
+"The pilgrim's way still leads to Mariout. His monastery west of Alexandria, rebuilt by Pope Kyrillos VI, welcomes pilgrims and receives prayer requests from around the world.":"ما زال طريق الزوار يقود إلى مريوط. ديره غرب الإسكندرية، الذي أعاد بناءه البابا كيرلس السادس، يستقبل الزوار وطلبات الصلاة من كل العالم.",
+"Visit the monastery's site":"زُر موقع الدير",
+"Inside our church":"داخل كنيستنا","More parish photos":"صور أخرى للكنيسة",
+"Christ in glory, painted in the sanctuary":"المسيح في المجد، مرسوم في الهيكل","The Last Supper over the iconostasis":"العشاء الأخير فوق حامل الأيقونات",
+"Saint Barbara and Saint Juliana":"القديسة بربارة والقديسة يوليانة","The twenty-four elders with their censers":"الأربعة والعشرون قسيسًا بمجامرهم",
+"Photos from the parish Flickr":"صور من حساب الكنيسة على فليكر",
+"A parish family in Monmouth County":"عائلة كنسية في مقاطعة مونماوث",
+"Two churches and a chapel on one campus, with a bookstore, a cafeteria, and a room where the Qorban is baked for every Liturgy.":"كنيستان ومصلّى في موقع واحد، مع مكتبة وكافتيريا وغرفة يُخبز فيها القربان لكل قداس.",
+"acres on Route 34":"فدانًا على طريق 34","families":"أسرة","priests":"كهنة","volunteer deacons":"شماسًا متطوعًا",
+"New here? You are welcome.":"جديد هنا؟ أهلًا بك.",
+"What to wear, how long the Liturgy lasts, when to stand, the hymns in Coptic, Arabic and English, and why visitors receive the blessed bread at the end.":"ماذا ترتدي، وكم يستغرق القداس، ومتى تقف، والألحان بالقبطية والعربية والإنجليزية، ولماذا يأخذ الزوار القربان المبارك (اللقمة البركة) في النهاية.",
+"Your first visit guide":"دليل زيارتك الأولى",
+"Sing with us":"رتّل معنا","A few of the people's responses you will hear again and again:":"بعض مردّات الشعب التي ستسمعها كثيرًا:",
+"Lord, have mercy":"يا رب ارحم","And with your spirit":"ولروحك أيضًا","Glory to You, O Lord":"المجد لك يا رب","So be it. Praise the Lord.":"ليكن. سبحوا الرب.",
+"Listen and practice before you come.":"استمع وتدرّب قبل أن تأتي.",
+"During the Liturgy, follow every prayer in Coptic, English and Arabic side by side with the":"أثناء القداس، تابع كل صلاة بالقبطية والإنجليزية والعربية جنبًا إلى جنب مع",
+"Coptic Reader app":"تطبيق Coptic Reader",
+"132 Highway 34 South, Holmdel, NJ 07733":"132 طريق 34 جنوب، هولمدل، نيوجيرسي 07733",
+"Google Maps":"خرائط جوجل","Apple Maps":"خرائط أبل",
+"On the southbound side of Route 34, with free parking on the church grounds.":"على الجانب المتجه جنوبًا من طريق 34، مع موقف سيارات مجاني داخل أرض الكنيسة.",
+"Parking and accessibility map":"خريطة المواقف وسهولة الوصول",
+"Exploring the Orthodox faith?":"تريد أن تتعرف على الإيمان الأرثوذكسي؟",
+"You are welcome to come and see, with no expectations. A father will gladly meet with you, answer your questions and walk with you, at your own pace, toward baptism and chrismation if you choose. Call the office at":"أهلًا بك أن تأتي وترى، بلا أي التزام. يسعد أحد الآباء أن يقابلك ويجيب عن أسئلتك ويرافقك بحسب وقتك نحو المعمودية والميرون إن اخترت ذلك. اتصل بالمكتب على",
+"Making Saint Mina your home?":"تريد أن تكون مارمينا كنيستك؟",
+"New to Monmouth County? Register your family with the parish, so the fathers can know you, visit you and keep you in their prayers, and your children can join Sunday School.":"جديد في مقاطعة مونماوث؟ سجّل أسرتك في الكنيسة حتى يعرفك الآباء ويفتقدوك ويذكروك في صلواتهم، ويلتحق أولادك بمدارس الأحد.",
+"Getting here and parking":"الوصول والمواقف","See the satellite view":"شاهد صورة القمر الصناعي",
+"Swipe sideways to see the whole campus.":"اسحب جانبًا لترى الموقع كله.",
+"Turn in from Route 34":"الدخول من طريق 34",
+"The driveway just north of the church, with lanes marked IN and OUT. From the north, turn right; from the south, turn left across Route 34.":"المدخل شمال الكنيسة مباشرة، بحارتين مكتوب عليهما IN وOUT. من الشمال انعطف يمينًا، ومن الجنوب انعطف يسارًا عبر طريق 34.",
+"Accessible parking":"مواقف ذوي الاحتياجات","The front lot beside the church, plus the striped spaces at the crosswalk. These are the closest spaces to the doors.":"الموقف الأمامي بجوار الكنيسة، والأماكن المخططة عند ممر المشاة. هي الأقرب إلى الأبواب.",
+"Drop-off loop":"منطقة الإنزال","Let passengers out right at the church doors. This is a fire lane, so please don’t park here.":"أنزل الركاب عند أبواب الكنيسة مباشرة. هذه حارة إطفاء، فالرجاء عدم الوقوف فيها.",
+"Crosswalk":"ممر المشاة","From the main lot to the church doors.":"من الموقف الرئيسي إلى أبواب الكنيسة.",
+"The church":"الكنيسة","Main doors on the west front, facing the drop-off loop.":"الأبواب الرئيسية في الواجهة الغربية، مقابل منطقة الإنزال.",
+"Main parking":"الموقف الرئيسي","The large lot north of the church.":"الموقف الكبير شمال الكنيسة.",
+"Overflow parking":"الموقف الإضافي","The far west end of the main lot, about a 3-minute walk on busy Sundays and feasts.":"الطرف الغربي من الموقف الرئيسي، على بُعد نحو 3 دقائق سيرًا في أيام الآحاد والأعياد المزدحمة.",
+"Rear hall":"القاعة الخلفية","At the back of the church, past the south wing.":"خلف الكنيسة، بعد الجناح الجنوبي.",
+"Map traced from aerial imagery.":"خريطة مرسومة من الصور الجوية.",
+"Stay close to the parish":"ابقَ قريبًا من كنيستك","Parish news, by text":"أخبار الكنيسة برسالة نصية",
+"Liturgy changes, snow closings and reminders of the feasts, sent to your phone.":"تغييرات مواعيد القداسات، والإغلاق بسبب الثلج، وتذكير بالأعياد، على هاتفك.",
+"Choose what you hear about:":"اختر ما يصلك:","Parish news":"أخبار الكنيسة","Sunday School":"مدارس الأحد","Deacons":"الشمامسة",
+"Message and data rates may apply. Reply STOP to stop, HELP for help. Your number is used only for parish messages.":"قد تُطبَّق رسوم الرسائل والبيانات. أرسل STOP للإيقاف وHELP للمساعدة. يُستخدم رقمك لرسائل الكنيسة فقط.",
+"Find your way":"دليل الصفحات","Every page of the parish site in one place.":"كل صفحات موقع الكنيسة في مكان واحد.",
+"Liturgy registration":"التسجيل في القداس","Liturgical calendar":"التقويم الكنسي","Livestream calendar":"مواعيد البث المباشر","Watch the livestream":"شاهد البث المباشر","Service times":"مواعيد الصلوات",
+"Learn and serve":"تعلّم واخدم","How to read Coptic":"قراءة القبطي","Coptic hymn competitions":"مسابقات الألحان القبطية","St. Paul Disciples servants class":"فصل خدام تلاميذ القديس بولس","St. Joseph meeting":"اجتماع القديس يوسف",
+"Parish life":"حياة الكنيسة","Newsletters":"النشرات","Forms":"النماذج","Faith, Truth & Life Convention":"مؤتمر الإيمان والحق والحياة","Events gallery":"صور المناسبات","Parish announcements":"إعلانات الكنيسة",
+"Coptic history":"تاريخ الأقباط","Pope Shenouda III":"البابا شنوده الثالث","Monasticism":"الرهبنة","Downloads and presentations":"التحميلات والعروض","Media library":"مكتبة الوسائط",
+"· Holy, holy, holy":"· قدوس، قدوس، قدوس","Calendar":"التقويم","Contact the office":"اتصل بالمكتب","YouTube @stminaholmdel":"يوتيوب ‎@stminaholmdel","Facebook":"فيسبوك","Flickr photos":"صور فليكر",
+"From the church office":"من مكتب الكنيسة",
+"Certificates, letters and prayers the fathers can prepare for you. Call the office at":"شهادات وخطابات وصلوات يمكن أن يعدّها لك الآباء. اتصل بالمكتب على",
+"Baptism certificate":"شهادة معمودية","Marriage recommendation letter":"خطاب تزكية للزواج","Membership letter for another parish":"خطاب عضوية لكنيسة أخرى",
+"Commemoration of the departed: 3rd, 40th day and yearly":"تذكار الراقدين: اليوم الثالث والأربعين والسنوي","House blessing":"تبريك المنزل",
+"Request a certificate, letter or prayer":"اطلب شهادة أو خطابًا أو صلاة",
+"→":"←","~800":"نحو 800","ROUTE 34":"طريق 34","MAIN PARKING":"الموقف الرئيسي","service road":"طريق الخدمة"
+  };
+  var MON={Tout:'توت',Baba:'بابة',Hatour:'هاتور',Kiahk:'كيهك',Toba:'طوبة',Amshir:'أمشير',Baramhat:'برمهات',Baramouda:'برمودة',Bashans:'بشنس',Paona:'بؤونة',Epep:'أبيب',Mesra:'مسرى',Nasie:'النسيء'};
+  var GM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var GA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var NAMES={'Nativity Fast':'صوم الميلاد','Fast of Jonah':'صوم يونان','Great Lent':'الصوم الكبير','Holy Week':'أسبوع الآلام','the Holy Fifty Days':'الخماسين المقدسة',
+    'Apostles’ Fast':'صوم الرسل','Fast of the Virgin Mary':'صوم السيدة العذراء','Wednesday':'الأربعاء','Friday':'الجمعة','the Nativity and Theophany feasts':'أعياد الميلاد والغطاس',
+    'Month of Kiahk':'شهر كيهك','Readings from the Katameros':'قراءات القطمارس',
+    'Feast of Saint Mina, our patron':'عيد مارمينا شفيع كنيستنا','Consecration of the church of Saint Mina':'تذكار تكريس كنيسة مارمينا','Feast of the Nativity':'عيد الميلاد المجيد',
+    'Feast of the Theophany':'عيد الغطاس المجيد','Feast of the Nayrouz, the Coptic New Year':'عيد النيروز، رأس السنة القبطية'};
+  var FEAST={'the Feast of the Nativity':'عيد الميلاد المجيد','the Feast of the Theophany':'عيد الغطاس المجيد','the Feast of the Annunciation':'عيد البشارة','Palm Sunday':'أحد الشعانين',
+    'the Feast of the Resurrection':'عيد القيامة المجيد','the Feast of the Ascension':'عيد الصعود','the Feast of Pentecost':'عيد العنصرة','the Feast of the Apostles':'عيد الرسل',
+    'the Feast of the Assumption':'عيد صعود جسد السيدة العذراء','the Feast of the Nayrouz':'عيد النيروز','the Feast of the Cross':'عيد الصليب','the Feast of Saint Mina, our patron':'عيد مارمينا شفيع كنيستنا'};
+  var HOURS={'Prime, the first hour':'باكر، الساعة الأولى','Terce, the third hour':'الساعة الثالثة','Sext, the sixth hour':'الساعة السادسة','None, the ninth hour':'الساعة التاسعة',
+    'Vespers, the eleventh hour':'الغروب، الساعة الحادية عشرة','Compline, the twelfth hour':'النوم، الساعة الثانية عشرة','the Midnight prayer':'صلاة نصف الليل'};
+  var VERSES={'Revelation 2:10':['كُنْ أَمِينًا إِلَى الْمَوْتِ فَسَأُعْطِيكَ إِكْلِيلَ الْحَيَاةِ.','رؤيا 2: 10'],
+    'Matthew 11:28':['تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ.','متى 11: 28'],
+    'Psalm 122:1':['فَرِحْتُ بِالْقَائِلِينَ لِي: إِلَى بَيْتِ الرَّبِّ نَذْهَبُ.','مزمور 122: 1'],
+    'Psalm 46:10':['كُفُّوا وَاعْلَمُوا أَنِّي أَنَا اللهُ.','مزمور 46: 10'],
+    'Psalm 119:105':['سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي.','مزمور 119: 105'],
+    'Matthew 5:8':['طُوبَى لِلأَنْقِيَاءِ الْقَلْبِ، لأَنَّهُمْ يُعَايِنُونَ اللهَ.','متى 5: 8'],
+    '1 John 4:16':['اَللهُ مَحَبَّةٌ، وَمَنْ يَثْبُتْ فِي الْمَحَبَّةِ، يَثْبُتْ فِي اللهِ وَاللهُ فِيهِ.','1 يوحنا 4: 16'],
+    '1 Thessalonians 5:17':['صَلُّوا بِلاَ انْقِطَاعٍ.','1 تسالونيكي 5: 17'],
+    'Philippians 4:4':['اِفْرَحُوا فِي الرَّبِّ كُلَّ حِينٍ، وَأَقُولُ أَيْضًا: افْرَحُوا.','فيلبي 4: 4'],
+    'Proverbs 3:5':['تَوَكَّلْ عَلَى الرَّبِّ بِكُلِّ قَلْبِكَ، وَعَلَى فَهْمِكَ لاَ تَعْتَمِدْ.','أمثال 3: 5'],
+    'Psalm 23:1':['اَلرَّبُّ رَاعِيَّ فَلاَ يُعْوِزُنِي شَيْءٌ.','مزمور 23: 1'],
+    'Philippians 4:13':['أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي.','فيلبي 4: 13']};
+  function ampm(s){return s.replace(/(\d{1,2}:\d\d)\s?AM/g,'$1 ص').replace(/(\d{1,2}:\d\d)\s?PM/g,'$1 م');}
+  function pat(s, el){
+    var m, id=el&&el.id;
+    if (id==='copt-month' && MON[s]) return MON[s];
+    if ((m=s.match(/^(\d+) A\.M\.$/))) return m[1]+' للشهداء';
+    if (id==='copt-season') return s.split(' · ').map(function(p){var q=p.match(/^Nativity Fast, day (\d+) of (\d+)$/); if(q) return 'صوم الميلاد، اليوم '+q[1]+' من '+q[2]; return NAMES[p]||p;}).join(' · ');
+    if (id==='fast-rule'){
+      if (s==='none.') return 'لا يوجد صوم.';
+      if ((m=s.match(/^none, in (.+)\.$/))) return 'لا صوم، في '+(NAMES[m[1]]||m[1])+'.';
+      if ((m=s.match(/^vegan, (fish allowed|no fish) \((.+)\)\.$/))) return 'صوم نباتي، '+(m[1]==='fish allowed'?'مسموح بالسمك':'بدون سمك')+' ('+(NAMES[m[2]]||m[2])+').';
+    }
+    if (id==='agpeya-link' && HOURS[s]) return HOURS[s];
+    if ((m=s.match(/^This week · (\w+) (\d+) to (?:(\w+) )?(\d+)$/))){var a=GA[GM.indexOf(m[1])], b=m[3]?GA[GM.indexOf(m[3])]:a; return 'هذا الأسبوع · من '+m[2]+(m[3]?' '+a:'')+' إلى '+m[4]+' '+b;}
+    if (id==='feast-count'){
+      if ((m=s.match(/^(.+) in (\d+) days\.$/))) {var f=FEAST[m[1].charAt(0).toLowerCase()+m[1].slice(1)]||FEAST[m[1]]||m[1]; return f+' بعد '+m[2]+' يومًا.';}
+      if ((m=s.match(/^(.+) is tomorrow\.$/))) {var f2=FEAST[m[1].charAt(0).toLowerCase()+m[1].slice(1)]||FEAST[m[1]]||m[1]; return f2+' غدًا.';}
+      if ((m=s.match(/^Today is (.+)\.$/))) return 'اليوم '+(FEAST[m[1]]||m[1])+'.';
+    }
+    if (id==='verse-ref'){var k=s.replace(/ \(KJV\)$/,''); if(VERSES[k]) return VERSES[k][1]+' (ترجمة فاندايك)';}
+    if (id==='verse-text'){var r=document.getElementById('verse-ref'), rk=r&&(r.__en||r.textContent).replace(/ \(KJV\)$/,''); if(VERSES[rk]) return VERSES[rk][0];}
+    if ((m=s.match(/^Next: (.+), (today|tomorrow|\w+day) at (.+)\.$/))){var when=m[2]==='today'?'اليوم':m[2]==='tomorrow'?'غدًا':'يوم '+(T[m[2]]||m[2]); return 'التالي: '+(T[m[1]]||m[1])+'، '+when+' الساعة '+ampm(m[3])+'.';}
+    if ((m=s.match(/^Live now: (.+)\.$/))) return 'مباشر الآن: '+(T[m[1]]||m[1])+'.';
+    if ((m=s.match(/^Text STMINA to (.+)$/))) return 'أرسل STMINA إلى '+m[1];
+    if (/^\d{1,2}:\d\d\s?(AM|PM)$/.test(s)) return ampm(s);
+    return null;
+  }
+  var SKIP='script,style,.tag,.testbar,[lang="cop"],#responses dt,svg title,svg desc,.skip-ar,#agpeya-room,[data-agpeya-room]';
+  function nodes(){var out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(!n.nodeValue.trim())continue;var e=n.parentElement;if(!e||e.closest(SKIP))continue;out.push(n);}return out;}
+  var font=null;
+  function apply(lang){
+    var ar=lang==='ar';
+    if (ar && !font){font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap';document.head.appendChild(font);}
+    nodes().forEach(function(n){
+      if (ar){
+        if (n.__en===undefined) n.__en=n.nodeValue;
+        var raw=n.__en, s=raw.trim().replace(/\s+/g,' '), e=n.parentElement, v=T[s]; if(v===undefined) v=pat(s,e);
+        var out=v!=null?raw.replace(raw.trim(),v):raw;
+        out=out.replace(/\u2066?(\(\d{3}\)\s?\d{3}[-\u2011]\d{4})\u2069?/g,'\u2066$1\u2069');
+        if (out!==n.nodeValue) n.nodeValue=out;
+      } else if (n.__en!==undefined){ n.nodeValue=n.__en; }
+    });
+    document.documentElement.lang=ar?'ar':'en';
+    document.documentElement.classList.toggle('ar',ar);
+    var btns=document.querySelectorAll('.langbtn');
+    for (var i=0;i<btns.length;i++){var lbl=ar?'English':'العربية'; if(btns[i].textContent!==lbl) btns[i].textContent=lbl;btns[i].setAttribute('lang',ar?'en':'ar');btns[i].setAttribute('aria-label',ar?'Read this page in English':'اقرأ هذه الصفحة بالعربية');}
+    try{localStorage.setItem('site-lang',lang);}catch(e){}
+  }
+  function cur(){return document.documentElement.classList.contains('ar')?'ar':'en';}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.langbtn'); if(!b) return; e.preventDefault(); apply(cur()==='ar'?'en':'ar'); var m=b.closest('details'); if(m) m.open=false;});
+  var saved=null; try{saved=localStorage.getItem('site-lang');}catch(e){}
+  if (/[?&]lang=ar\b/.test(location.search)) saved='ar';
+  if (saved==='ar') setTimeout(function(){apply('ar');},0);
+  // texts added later (the Agpeya entry, live status) follow the chosen language
+  var pend=null; new MutationObserver(function(ms){ if(cur()!=='ar') return; for(var i=0;i<ms.length;i++) if(ms[i].addedNodes.length){ clearTimeout(pend); pend=setTimeout(function(){ if(cur()==='ar') apply('ar'); },60); return; } }).observe(document.body,{childList:true,subtree:true});
+  window.siteLang=apply;
 })();
 
 </script>
