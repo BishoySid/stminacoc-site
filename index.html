@@ -20,6 +20,7 @@ body{margin:0;background:#F6EFE2}
 a{color:#1E3A6E}a:hover{color:#8E2A22}
 .tag{display:inline-block;font:600 11px/1 'Source Sans 3',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8E2A22;border:1px dashed #8E2A22;border-radius:4px;padding:4px 6px;vertical-align:middle;margin-left:8px;background:#FFF8EE}
 .tags-off .tag{display:none}
+@media(max-width:480px){.resp{grid-template-columns:1fr!important;gap:0!important}.resp dd{margin-bottom:8px!important}}
 .navlink{color:#1F1A14;text-decoration:none;font-weight:600;padding:12px 4px}
 .navlink:hover{color:#8E2A22}
 .door{text-decoration:none;color:#1F1A14}
@@ -282,7 +283,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 </div>
 <div class="today" style="margin:28px auto 0;max-width:640px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:12px;padding:14px 20px;display:flex;gap:16px;align-items:center;text-align:left">
 <div style="background:#1E3A6E;color:#F6EFE2;border-radius:8px;padding:8px 12px;text-align:center;line-height:1.1;min-width:72px"><div id="copt-day" style="font-size:26px;font-weight:700">29</div><div id="copt-month" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Hatour</div><div id="copt-year" style="font-size:11px;opacity:.8;margin-top:2px">1743 A.M.</div></div>
-<div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church</div><div id="copt-season">Nativity Fast, day 14 of 43</div><div><a id="saint-link" href="https://suscopts.org/readings/">Saint of the day</a> · <a id="read-link" href="https://suscopts.org/readings/">Today's readings</a></div><div id="agpeya-line" style="margin-top:2px">Pray the hour: <a id="agpeya-link" href="https://www.agpeya.org/">the Agpeya</a></div></div>
+<div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church</div><div id="copt-season">Nativity Fast, day 14 of 43</div><div><a id="saint-link" href="https://suscopts.org/readings/">Saint of the day</a> · <a id="read-link" href="https://suscopts.org/readings/">Today's readings</a></div><div id="fast-line" style="color:#5B4A2E">Fasting today: <span id="fast-rule">see the parish calendar</span><span class="tag">Fasting rules to confirm with the clergy</span></div><div id="agpeya-line" style="margin-top:2px">Pray the hour: <a id="agpeya-link" href="https://www.agpeya.org/">the Agpeya</a></div></div>
 </div>
 <p style="margin:18px 0 0;font-size:14px;color:#6B5A3E">Icon draft<span class="tag">Final icon to be approved by the clergy</span></p>
 </section>
@@ -371,6 +372,7 @@ Midnight Praises</span>
 </a>
 <p style="margin:12px 0 0;font-size:16px;color:#5B4A2E">Send names for the Litanies of the sick, the travelers and the departed, and the priests will pray for them at the altar. <a href="mailto:info@saintminas.org?subject=Names%20for%20the%20Litanies" style="font-weight:700">Send names</a></p>
 <div id="pastoral-care" style="margin-top:16px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:10px;padding:12px 16px;font-size:16px"><strong style="color:#8E2A22">Visiting the sick:</strong> if someone is ill at home or in the hospital, a father will come to pray with them, anoint them with the Holy Unction and bring them Communion. Call the church office at <a href="tel:+17323321052" style="font-weight:700;white-space:nowrap">(732) 332-1052</a>.<span class="tag">How visits are arranged: to confirm with the clergy</span></div>
+<p id="pope-sermon" style="margin:16px 0 0;font-size:16px;color:#5B4A2E"><strong style="color:#1E3A6E">With our Pope:</strong> every Wednesday evening in Cairo, Pope Tawadros II teaches the faithful. <a href="https://copticorthodox.church/en/" style="font-weight:700">His sermons on the Patriarchate's site →</a></p>
 </div>
 </section>
 
@@ -494,6 +496,7 @@ Midnight Praises</span>
 </div>
 <a href="#mina-story" style="display:inline-block;margin-top:28px;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px">Read the full story of Saint Mina</a>
 <p style="margin:16px 0 0;font-size:16px;color:#D8DEEA">His feasts: <strong style="color:#F6EFE2">15 Hatour</strong> (November 24), his martyrdom · <strong style="color:#F6EFE2">15 Paona</strong> (June 22), the consecration of his church at Mariout</p>
+<p id="mariout" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #B8862B;font-size:16px;color:#D8DEEA;max-width:640px">The pilgrim's way still leads to Mariout. His monastery west of Alexandria, rebuilt by Pope Kyrillos VI, welcomes pilgrims and receives prayer requests from around the world. <a href="https://www.stmina-monastery.org" style="color:#F3D58A;font-weight:700;white-space:nowrap">Visit the monastery's site →</a></p>
 </div>
 </div>
 </section>
@@ -548,6 +551,18 @@ Midnight Praises</span>
 <h3 style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:30px;color:#1E3A6E">New here? You are welcome.</h3>
 <p style="margin:0 0 14px">What to wear, how long the Liturgy lasts, when to stand, the hymns in Coptic, Arabic and English, and why visitors receive the blessed bread at the end.</p>
 <a href="#first-visit" style="font-weight:700">Your first visit guide →</a>
+<div id="responses" style="margin-top:22px;padding-top:16px;border-top:1px solid #B8862B">
+<div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">Sing with us</div>
+<p style="margin:6px 0 10px;font-size:16px;color:#3D3426">A few of the people's responses you will hear again and again:</p>
+<dl class="resp" style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:16px">
+<dt style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#1E3A6E">Kyrie eleison</dt><dd style="margin:0;align-self:center;color:#5B4A2E">Lord, have mercy</dd>
+<dt style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#1E3A6E">Ke to pnevmati sou</dt><dd style="margin:0;align-self:center;color:#5B4A2E">And with your spirit</dd>
+<dt style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#1E3A6E">Doxa si Kyrie</dt><dd style="margin:0;align-self:center;color:#5B4A2E">Glory to You, O Lord</dd>
+<dt style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#1E3A6E">Amen. Alleluia.</dt><dd style="margin:0;align-self:center;color:#5B4A2E">So be it. Praise the Lord.</dd>
+</dl>
+<p style="margin:12px 0 0;font-size:15px;color:#5B4A2E">Listen and practice before you come.<span class="tag">Parish recordings to add</span></p>
+<p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">During the Liturgy, follow every prayer in Coptic, English and Arabic side by side with the <a href="https://apps.apple.com/app/id649434138" style="font-weight:700">Coptic Reader app</a>.</p>
+</div>
 </div>
 <div style="flex:1 1 380px;min-width:0;font-size:17px">
 
@@ -1169,6 +1184,26 @@ Midnight Praises</span>
     var a=document.getElementById('agpeya-link'); if(a){a.textContent=H[i][2]; a.href='https://www.agpeya.org/'+H[i][3]+'/'; a.target='_blank'; a.rel='noopener';}
     break;
   }
+})();
+(function(){
+  // Coptic fasting for today's Holmdel date (general rule; the clergy's guidance and the parish calendar come first).
+  var now=new Date(), y=now.getFullYear(), mo=now.getMonth(), d=now.getDate();
+  try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+    var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return parseInt(p[i].value,10);return NaN;}; y=g('year'); mo=g('month')-1; d=g('day');}catch(e){}
+  var DAY=86400000, t=Date.UTC(y,mo,d), U=function(m,dd,yy){return Date.UTC(yy===undefined?y:yy,m,dd);};
+  function easter(Y){var a=Y%4,b=Y%7,c=Y%19,dd=(19*c+15)%30,e=(2*a+4*b-dd+34)%7,m=Math.floor((dd+e+114)/31),day=(dd+e+114)%31+1;return Date.UTC(Y,m-1,day)+13*DAY;}
+  var E=easter(y), dow=new Date(t).getUTCDay();
+  var strict='vegan, no fish', fish='vegan, fish allowed', rule=null, name='';
+  if(t>=E-69*DAY&&t<=E-67*DAY){rule=strict;name='Fast of Jonah';}
+  else if(t>=E-55*DAY&&t<E){rule=strict;name=t>=E-7*DAY?'Holy Week':'Great Lent';}
+  else if(t>=E&&t<=E+49*DAY){name='the Holy Fifty Days';}
+  else if(t>E+49*DAY&&t<U(6,12)){rule=fish;name='Apostles’ Fast';}
+  else if(t>=U(7,7)&&t<=U(7,21)){rule=fish;name='Fast of the Virgin Mary';}
+  else if(t>=U(10,25)||t<=U(0,6)){rule=fish;name='Nativity Fast';}
+  else if(t>=U(0,7)&&t<=U(0,19)){name='the Nativity and Theophany feasts';}
+  else if(dow===3||dow===5){rule=strict;name=dow===3?'Wednesday':'Friday';}
+  var el=document.getElementById('fast-rule'); if(!el) return;
+  el.textContent = rule ? rule+' ('+name+').' : (name ? 'none, in '+name+'.' : 'none.');
 })();
 
 (function(){var n=(function (now) {
