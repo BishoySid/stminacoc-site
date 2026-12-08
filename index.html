@@ -278,7 +278,7 @@ section{break-inside:auto}h2,h3{break-after:avoid}
 <header style="position:relative;z-index:20;background:#FBF7EF;border-bottom:1px solid #E4D6BC">
 <div class="hdr" style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between">
 <a href="#top" class="brand" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#1F1A14">
-<svg role="img" aria-label="Saint Mina pilgrim flask emblem" width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="#F6EFE2" stroke="#B8862B" stroke-width="2.5"></circle><circle cx="29" cy="29" r="21" fill="none" stroke="#1E3A6E" stroke-width="1.2" stroke-dasharray="2 3"></circle><path d="M29 14v30M14 29h30" stroke="#1E3A6E" stroke-width="4" stroke-linecap="round"></path><circle cx="29" cy="12" r="2.6" fill="#B8862B"></circle><circle cx="29" cy="46" r="2.6" fill="#B8862B"></circle><circle cx="12" cy="29" r="2.6" fill="#B8862B"></circle><circle cx="46" cy="29" r="2.6" fill="#B8862B"></circle></svg>
+<svg aria-hidden="true" width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="#F6EFE2" stroke="#B8862B" stroke-width="2.5"></circle><circle cx="29" cy="29" r="21" fill="none" stroke="#1E3A6E" stroke-width="1.2" stroke-dasharray="2 3"></circle><path d="M29 14v30M14 29h30" stroke="#1E3A6E" stroke-width="4" stroke-linecap="round"></path><circle cx="29" cy="12" r="2.6" fill="#B8862B"></circle><circle cx="29" cy="46" r="2.6" fill="#B8862B"></circle><circle cx="12" cy="29" r="2.6" fill="#B8862B"></circle><circle cx="46" cy="29" r="2.6" fill="#B8862B"></circle></svg>
 <span style="display:flex;flex-direction:column;line-height:1.15">
 <span class="brand-name" style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;color:#1E3A6E">Saint Mina Coptic Orthodox Church</span>
 <span style="font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#6B5A3E">Holmdel, New Jersey</span>
@@ -2286,7 +2286,9 @@ Midnight Praises</span>
   }
   // keep link arrows on the same line as their last word
   var as=document.querySelectorAll('a');
-  for(var k=0;k<as.length;k++){ var t=as[k].lastChild; if(t&&t.nodeType===3&&/ [→↓]\s*$/.test(t.nodeValue)) t.nodeValue=t.nodeValue.replace(/ ([→↓])(\s*)$/,' $1$2'); }
+  // ...and hide them from screen readers, which would say "right arrow"
+  for(var k=0;k<as.length;k++){ var t=as[k].lastChild; if(t&&t.nodeType===3&&/ [→↓]\s*$/.test(t.nodeValue)){
+    var m=t.nodeValue.match(/^([\s\S]*?) ([→↓])\s*$/); t.nodeValue=m[1]+'\u00a0'; var ar=document.createElement('span'); ar.setAttribute('aria-hidden','true'); ar.textContent=m[2]; as[k].appendChild(ar); } }
   // phone numbers never break at their hyphen
   var ph=document.querySelectorAll('a[href^="sms:"],a[href^="tel:"]');
   for(var q=0;q<ph.length;q++){ var w=document.createTreeWalker(ph[q],4), x; while((x=w.nextNode())) x.nodeValue=x.nodeValue.replace(/(\d)-(\d)/g,'$1\u2011$2'); }
