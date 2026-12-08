@@ -227,6 +227,15 @@ p,dd,li{text-wrap:pretty}
 #verse-text{font-weight:500}
 /* text only screen readers hear */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* weekly schedule: each service and its time on one row */
+.svc-items{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:2px}
+.svc-t{color:#1E3A6E;font-weight:600;text-align:right;white-space:nowrap}
+/* the smallest phones (320-360px): a two-line church name in the header instead of four */
+@media (max-width:360px){.brand svg{width:38px!important;height:38px!important}.brand-name{font-size:17px!important}.brand>span>span:last-child{font-size:11px!important;letter-spacing:.06em!important}.mnav summary{padding:0 12px}.hdr{padding:10px 12px!important;gap:8px!important}}
+/* phones: section headings one step smaller so "Soldier, martyr, wonder-worker" no longer breaks inside a word */
+@media (max-width:480px){main h2:not(.agp *){font-size:clamp(30px,9.4vw,36px)!important}}
+/* pill buttons with long labels wrap into two even, centred lines on narrow phones */
+main a[style*="border-radius:999px"]{text-wrap:balance;text-align:center}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -242,7 +251,7 @@ p,dd,li{text-wrap:pretty}
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <span id="live-badge" class="live-dot" style="display:none;align-items:center;gap:6px;background:#8E2A22;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 8px;border-radius:3px">
 <svg aria-hidden="true" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#fff"></circle></svg>LIVE</span>
-<span role="status"><span id="live-text">Next: Divine Liturgy, tomorrow at 7:00 AM.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
+<span role="status"><span id="live-text">Next: Divine Liturgy, today at 7:00 AM.</span> <a href="https://www.youtube.com/@stminaholmdel" style="color:#F3D58A;font-weight:600">Watch on YouTube</a></span>
 </div>
 <div style="display:flex;gap:20px;align-items:center">
 <span class="topstrip-times">Sunday Liturgies: 5:30, 7:30 &amp; 8:15 AM</span>
@@ -423,7 +432,7 @@ Sunday School (Pre-K to 5th)</span>
 </div>
 
 
-<div class="svc " id="svc-Tuesday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
+<div class="svc today" id="svc-Tuesday" style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E4D6BC">
 <span class="svc-day" style="font-weight:700;min-width:110px">Tuesday<span class="today-tag">Today</span></span>
 <span style="flex:1;white-space:pre-line">Divine Liturgy</span>
 <span style="color:#1E3A6E;font-weight:600;text-align:right;white-space:pre-line">7:00 AM</span>
@@ -2245,19 +2254,25 @@ Midnight Praises</span>
 })(new Date());var b=document.getElementById('live-badge'),t=document.getElementById('live-text');if(b)b.style.display=n.live?'inline-flex':'none';if(t)t.textContent=n.text;var r=document.querySelectorAll('.svc');for(var i=0;i<r.length;i++)r[i].classList.toggle('today',r[i].id==='svc-'+n.today);})();
 // polish.js: small homepage fixes from the overnight polish rounds (inlined last by dc2static.js)
 (function(){
-  // Weekly schedule: a screen reader read all the service names, then all the times. Give each day one spoken sentence
-  // that pairs every service with its time, and hide the visual columns from assistive tech.
+  // Weekly schedule: names and times were two separate columns, so when a name wrapped on a phone the times drifted
+  // next to the wrong service, and a screen reader read all the names before all the times. Pair each service with its time.
   var rows=document.querySelectorAll('.svc');
   for(var i=0;i<rows.length;i++){
-    var r=rows[i], c=r.children; if(c.length<3||r.querySelector('.sr-only')) continue;
-    var day=(c[0].firstChild&&c[0].firstChild.textContent||'').trim();
-    var names=c[1].textContent.split('\n'), times=c[2].textContent.split('\n'), parts=[];
-    for(var j=0;j<names.length;j++){ var n=names[j].trim(); if(n) parts.push(n+', '+(times[j]||'').trim()); }
-    var s=document.createElement('span'); s.className='sr-only';
-    s.textContent=day+(r.classList.contains('today')?' (today)':'')+': '+parts.join('; ')+'.';
-    for(var k=0;k<c.length;k++) c[k].setAttribute('aria-hidden','true');
-    r.insertBefore(s,r.firstChild);
+    var r=rows[i], c=r.children; if(c.length<3||r.querySelector('.svc-items')) continue;
+    var names=c[1].textContent.split('\n'), times=c[2].textContent.split('\n');
+    var box=document.createElement('span'); box.className='svc-items';
+    for(var j=0;j<names.length;j++){ var n=names[j].trim(); if(!n) continue;
+      var a=document.createElement('span'); a.className='svc-n'; a.textContent=n;
+      var b=document.createElement('span'); b.className='svc-t'; b.textContent=(times[j]||'').trim();
+      box.appendChild(a); box.appendChild(b); }
+    r.replaceChild(box,c[1]); r.removeChild(r.children[2]);
   }
+  // keep link arrows on the same line as their last word
+  var as=document.querySelectorAll('a');
+  for(var k=0;k<as.length;k++){ var t=as[k].lastChild; if(t&&t.nodeType===3&&/ [→↓]\s*$/.test(t.nodeValue)) t.nodeValue=t.nodeValue.replace(/ ([→↓])(\s*)$/,' $1$2'); }
+  // phone numbers never break at their hyphen
+  var ph=document.querySelectorAll('a[href^="sms:"],a[href^="tel:"]');
+  for(var q=0;q<ph.length;q++){ var w=document.createTreeWalker(ph[q],4), x; while((x=w.nextNode())) x.nodeValue=x.nodeValue.replace(/(\d)-(\d)/g,'$1\u2011$2'); }
 })();
 
 </script>
