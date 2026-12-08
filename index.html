@@ -1860,6 +1860,7 @@ Midnight Praises</span>
       '<ellipse cx="40" cy="197" rx="40" ry="5" fill="url(#agpSh)"/>'+
       '<path d="M2 190 Q40 176 78 190 Q78 197 40 199 Q2 197 2 190Z" fill="url(#agpB)"/>'+
       '<ellipse cx="40" cy="189" rx="30" ry="5" fill="#5b3b18"/>'+
+      '<ellipse class="agp-dish" cx="40" cy="193.5" rx="20" ry="1.6" fill="#fff0c0" opacity="0" style="filter:blur(.8px);mix-blend-mode:screen"/>'+
       '<path d="M17 44 C19 40 24 41 27 39 C31 36 35 40 40 39 C45 38 49 35 53 39 C56 41 61 40 63 44 L63 186 Q40 192 17 186Z" fill="url(#agpW)"/>'+
       '<path d="M17 44 C19 40 24 41 27 39 C31 36 35 40 40 39 C45 38 49 35 53 39 C56 41 61 40 63 44 L63 186 Q40 192 17 186Z" fill="url(#agpTex)" opacity=".8"/>'+
       '<path d="M22 42 q-3 10 -1 20 q1 6 3 2 q2 -8 1 -20z M52 40 q2 16 0 34 q-1 7 2 7 q3 -2 2 -12 q-1 -16 -2 -29z M33 41 q-1 6 0 11 q1 3 2 0 q0 -6 0 -11z" fill="url(#agpD)" opacity=".95"/>'+
@@ -1922,7 +1923,7 @@ Midnight Praises</span>
     FX={dark0:q('.agp-dark0'), dark1:q('.agp-dark1'), light:q('.agp-light'), litc:q('.agp-litc'), desk:q('.agp-deskglow'), wick:q('.agp-wick'),
         sh0:root.querySelectorAll('.agp-shade0'), sh1:root.querySelectorAll('.agp-shade'), warm:root.querySelectorAll('.agp-warm'),
         bsh:q('.agp-bsh'), icsh:root.querySelectorAll('.agp-icsh'),
-        sss:q('.agp-sss'), rim:q('.agp-rim'), pool:q('.agp-pool'), refl:q('.agp-refl'), drip:q('.agp-drip'), cdark:q('.agp-cdark')};
+        sss:q('.agp-sss'), rim:q('.agp-rim'), pool:q('.agp-pool'), refl:q('.agp-refl'), drip:q('.agp-drip'), cdark:q('.agp-cdark'), dish:q('.agp-dish')};
     var dpr=Math.min(2,window.devicePixelRatio||1); flameCv.width=200*dpr; flameCv.height=300*dpr; smokeCv.width=200*dpr; smokeCv.height=320*dpr; sctx.scale(dpr,dpr);
     try { gl=flameCv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true}); } catch(e){ gl=null; }
     if (!gl) return;
@@ -1944,13 +1945,13 @@ Midnight Praises</span>
   // gold sparks (when the book opens and the candle catches) and dust in the window light
   function burst(x,y,n,spread,up){ if (RM) return; for (var i=0;i<n;i++){ var a=Math.random()*Math.PI*2, s=Math.random()*spread; parts.push({x:x+Math.cos(a)*s*.3,y:y+Math.sin(a)*s*.15,vx:Math.cos(a)*(.4+Math.random()*1.6),vy:-(up||1)*(.4+Math.random()*1.8),l:1,d:.006+Math.random()*.012,r:.6+Math.random()*1.8,sp:1}); } }
   function dust(){ if (RM || !fxCv) return; var W=fxCv.clientWidth, H=fxCv.clientHeight; for (var i=0;i<26;i++) parts.push({x:W*(.55+Math.random()*.45),y:Math.random()*H,vx:(Math.random()-.5)*.08,vy:-(.02+Math.random()*.06),l:.4+Math.random()*.6,d:0,r:.5+Math.random()*1.2,sp:0,ph:Math.random()*6}); }
-  function drawFx(t){
+  function drawFx(t,dt){ var f=Math.max(.2,Math.min(3,(dt||1/60)*60));
     var W=fxCv.clientWidth, H=fxCv.clientHeight, dpr=Math.min(2,window.devicePixelRatio||1);
     if (fxCv.width!==Math.round(W*dpr)){ fxCv.width=Math.round(W*dpr); fxCv.height=Math.round(H*dpr); }
     fctx.setTransform(dpr,0,0,dpr,0,0); fctx.clearRect(0,0,W,H);
     fctx.globalCompositeOperation='lighter';
     for (var i=parts.length-1;i>=0;i--){ var p=parts[i];
-      if (p.sp){ p.x+=p.vx; p.y+=p.vy; p.vy+=.012; p.vx*=.99; p.l-=p.d; if (p.l<=0){ parts.splice(i,1); continue; }
+      if (p.sp){ p.x+=p.vx*f; p.y+=p.vy*f; p.vy+=.012*f; p.vx*=Math.pow(.99,f); p.l-=p.d*f; if (p.l<=0){ parts.splice(i,1); continue; }
         fctx.fillStyle='rgba(255,'+Math.round(190+50*p.l)+','+Math.round(90+80*p.l)+','+(p.l*.9).toFixed(3)+')'; fctx.beginPath(); fctx.arc(p.x,p.y,p.r*(.6+p.l*.6),0,6.283); fctx.fill();
         fctx.fillStyle='rgba(255,180,80,'+(p.l*.15).toFixed(3)+')'; fctx.beginPath(); fctx.arc(p.x,p.y,p.r*4,0,6.283); fctx.fill(); }
       else { p.ph+=.01; p.x+=p.vx+Math.sin(p.ph)*.05; p.y+=p.vy; if (p.y<0) p.y=H; var tw=.18*p.l*(.6+.4*Math.sin(t*.8+p.ph*3));
@@ -1997,6 +1998,7 @@ Midnight Praises</span>
       FX.refl.setAttribute('cx',(40+sway*3).toFixed(2)); FX.refl.setAttribute('opacity',(life*(.7+.3*fl)*WAX.liq).toFixed(3));
       FX.sss.setAttribute('opacity',(life*(.55+.35*fl)*(.6+.4*WAX.liq)).toFixed(3)); FX.rim.setAttribute('opacity',(life*(.5+.3*fl)).toFixed(3));
       if (WAX.drip!==WAX._dd){ WAX._dd=WAX.drip; FX.drip.setAttribute('d', dripPath(WAX.drip)); }
+      FX.dish.setAttribute('opacity',(.55*Lv).toFixed(3)); FX.dish.setAttribute('cx',(40-sway*4).toFixed(2));
       FX.cdark.setAttribute('opacity',(.55*(1-life)).toFixed(3));
     }
     var emb = st.lit ? life*.85 : (root._out ? Math.max(0, 1-(t-root._out)*0.5) : 0);
@@ -2009,7 +2011,7 @@ Midnight Praises</span>
       if (p.a<0.01||p.h>318){ smoke.splice(i,1); continue; }
       var curl=Math.max(0,p.h-40)/120, x=100+Math.sin(p.h*.045-p.ph*2.2+p.s*.15)*curl*14+Math.sin(p.h*.11+p.s)*curl*curl*6, y=318-p.h, r=1.6+p.h*.04;
       var gg=sctx.createRadialGradient(x,y,0,x,y,r); gg.addColorStop(0,'rgba(215,205,192,'+p.a.toFixed(3)+')'); gg.addColorStop(1,'rgba(215,205,192,0)'); sctx.fillStyle=gg; sctx.beginPath(); sctx.arc(x,y,r,0,6.283); sctx.fill(); }
-    drawFx(t);
+    drawFx(t,dt);
     root._t=t;
   }
   // light falls off roughly with the square of the distance from the flame, plus a little light bounced off the walls
