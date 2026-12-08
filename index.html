@@ -1151,6 +1151,32 @@ Midnight Praises</span>
   // brass chandeliers: [x, z, hang-from y, ring y, radius]
   var lamps = [[0, 0, 13.5, 7.6, 2.4], [-9, 0, 11, 7.8, 1.3], [5, 0, 11, 7.8, 1.1]];
 
+  // ---- Surroundings (Dec 8, from the aerial view): trees and parked cars. Group 'site' hides when you step inside.
+  G = 'site';
+  function tree(x, z, h, r, col) {
+    box(x - 0.25, x + 0.25, 0, h * 0.4, z - 0.25, z + 0.25, '#5A4030');
+    C0 = [x, h * 0.62, z];
+    var ring = [], n = 6, ym = h * 0.5;
+    for (var i = 0; i < n; i++) { var a = i / n * 2 * PI + x; ring.push([x + r * Math.cos(a), ym, z + r * Math.sin(a)]); }
+    for (var k = 0; k < n; k++) {
+      var p = ring[k], q = ring[(k + 1) % n];
+      add([p, q, [x, h, z]], col);
+      add([q, p, [x, h * 0.3, z]], col);
+    }
+  }
+  // tree belt along Route 34 east of the church, a clump south of the hall and the edge of the west field
+  [[41, -8], [46, 2], [42, 12], [47, 22], [43, 33], [47, 45], [42, 58], [46, 68], [24, 64], [10, 67], [-6, 66], [-22, 63],
+   [-44, 18], [-46, 34], [-43, 50], [-30, 66]].forEach(function (t, i) {
+    tree(t[0], t[1], 9 + (i * 7 % 5), 3 + (i * 3 % 4) * 0.4, ['#4E6B45', '#6F7550', '#5C6E48', '#7C7552'][i % 4]);
+  });
+  // parked cars: [x, z, colour]; north lot along Route 34 and the west lot
+  [[16, -24.5, '#E8E6E0'], [16, -33.5, '#3B4A63'], [16, -45.5, '#9A9EA3'], [40, -27.5, '#7A2E2A'], [40, -36.5, '#2E2E30'], [40, -48.5, '#E8E6E0'],
+   [16, -60.5, '#5B6E7E'], [-34.5, -0.5, '#9A9EA3'], [-34.5, 8.5, '#2E2E30'], [-23.5, 2.5, '#E8E6E0'], [-23.5, 20.5, '#3B4A63'], [-34.5, 26.5, '#8C2F2A']].forEach(function (c) {
+    var hx = 2.4, hz = 1;   // nose-in across each lot
+    box(c[0] - hx, c[0] + hx, 0.25, 1.05, c[1] - hz, c[1] + hz, c[2]);
+    box(c[0] - hx * 0.55, c[0] + hx * 0.45, 1.05, 1.6, c[1] - hz * 0.8, c[1] + hz * 0.8, '#3A4350');
+  });
+
   // ---- normals (outward from each part's centre)
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
   function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
@@ -1172,7 +1198,7 @@ Midnight Praises</span>
   function resetView() { turning = { yaw: YAW0 + Math.round((yaw - YAW0) / (2 * PI)) * 2 * PI, pitch: inside ? Math.max(PITCH0, 0.7) : PITCH0 }; tgt.uz = 1; kick(); }
   var rbtn = null, pin = null;
   var L = norm([-0.45, 0.85, -0.3]);
-  var btn = null;
+  var btn = null, gcv = null, gx = null;
 
   function decorate(f, pts, S, k, back) {
     var o = f.o; if (pts.length < 3) return;
@@ -1256,19 +1282,39 @@ Midnight Praises</span>
       return [x1, y * cp + z1 * sp, -y * sp + z1 * cp];
     }
     function proj(v) { var k = D / (D + v[2]); return [W / 2 + v[0] * S * k, H * 0.55 - v[1] * S * k, k]; }
-    // ground and parking lot
-    ctx.beginPath();
-    for (var i = 0; i <= 48; i++) { var a = i / 48 * 2 * PI; var g = proj(view([2 + 46 * Math.cos(a), 0, 21 + 52 * Math.sin(a)])); i ? ctx.lineTo(g[0], g[1]) : ctx.moveTo(g[0], g[1]); }
-    var gc = proj(view([0, 0, 21])), grd = ctx.createRadialGradient(gc[0], gc[1], 4, gc[0], gc[1], W * 0.6 * cur.zoom);
-    grd.addColorStop(0, 'rgba(126,150,92,.92)'); grd.addColorStop(0.7, 'rgba(110,136,80,.6)'); grd.addColorStop(1, 'rgba(110,136,80,0)');
-    ctx.fillStyle = grd; ctx.fill();
-    ctx.beginPath(); [[-36, -16], [-20, -16], [-20, 40], [-36, 40]].forEach(function (p, i) { var q = proj(view([p[0], 0, p[1]])); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
-    ctx.closePath(); ctx.fillStyle = 'rgba(120,124,128,.55)'; ctx.fill();
+    // ground (Dec 8, from the aerial view, Route 34 taken as running north-south): grass, the mown field west, the L-shaped
+    // north lot along Route 34 with its drive, the west lot, the walk at the west doors and the highway. Drawn on a layer
+    // that fades out toward the edges.
+    if (!gcv) { gcv = document.createElement('canvas'); gx = gcv.getContext('2d'); }
+    if (gcv.width !== canvas.width || gcv.height !== canvas.height) { gcv.width = canvas.width; gcv.height = canvas.height; }
+    gx.setTransform(dpr, 0, 0, dpr, 0, 0); gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, W, H);
+    function gp(list, fill) { gx.beginPath(); list.forEach(function (p, i) { var q = proj(view([p[0], 0, p[1]])); i ? gx.lineTo(q[0], q[1]) : gx.moveTo(q[0], q[1]); }); gx.closePath(); gx.fillStyle = fill; gx.fill(); }
+    function gr(x0, x1, z0, z1, fill) { gp([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], fill); }
+    function gl(segs, col, w) { gx.strokeStyle = col; gx.lineWidth = Math.max(0.4, S * w); gx.beginPath(); segs.forEach(function (sg) { var a = proj(view([sg[0], 0, sg[1]])), b = proj(view([sg[2], 0, sg[3]])); gx.moveTo(a[0], a[1]); gx.lineTo(b[0], b[1]); }); gx.stroke(); }
+    gr(-90, 80, -100, 110, '#7E965C');
+    gr(-90, -48, -40, 70, '#90A468');
+    for (var fs = -88; fs < -48; fs += 8) gr(fs, fs + 4, -40, 70, 'rgba(160,178,112,.55)');
+    gr(12, 44, -100, -17, '#878A8D');                          // north lot along Route 34 (its west arm runs off beyond the frame)
+    gr(44, 50, -25, -18, '#878A8D');                           // drive out to Route 34 (to confirm)
+    gr(-30, 14, -24, -18, '#878A8D');                          // drive linking the west lot (to confirm)
+    gr(-38, -20, -18, 40, '#878A8D');                          // west lot
+    gr(-21, -15, -9, 9, '#D2CCBF');                            // walk at the west doors
+    gr(50, 62, -110, 120, '#626568');                          // Route 34
+    var st = []; for (var sz = -98; sz < -20; sz += 3) { st.push([12, sz, 20, sz]); st.push([36, sz, 44, sz]); }
+    for (var sz2 = -16; sz2 < 38; sz2 += 3) { st.push([-38, sz2, -31, sz2]); st.push([-27, sz2, -20, sz2]); }
+    gl(st, 'rgba(240,238,230,.55)', 0.12);
+    gl([[50.7, -110, 50.7, 120], [61.3, -110, 61.3, 120]], 'rgba(240,238,230,.8)', 0.18);
+    gl([[55.8, -110, 55.8, 120], [56.2, -110, 56.2, 120]], 'rgba(226,190,70,.9)', 0.14);
+    var gc = proj(view([4, 0, 18])), fade = gx.createRadialGradient(gc[0], gc[1], W * 0.14 * cur.zoom * cur.uz, gc[0], gc[1], W * 0.5 * cur.zoom * cur.uz);
+    fade.addColorStop(0, 'rgba(0,0,0,.95)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    gx.globalCompositeOperation = 'destination-in'; gx.setTransform(1, 0, 0, 1, 0, 0); gx.scale(dpr, dpr); gx.fillStyle = fade; gx.fillRect(0, 0, W, H);
+    gx.globalCompositeOperation = 'source-over';
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gcv, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var list = [];
     for (var j = 0; j < faces.length; j++) {
       var f = faces[j];
-      if (inside ? (f.g === 'roof' || f.g === 'tower') : f.g === 'int') continue;
+      if (inside ? (f.g === 'roof' || f.g === 'tower' || f.g === 'site') : f.g === 'int') continue;
       var nz1 = f.n[0] * sy + f.n[2] * cy, nzz = -f.n[1] * sp + nz1 * cp, back = false;
       if (nzz > 0.02) {
         if (inside && f.g === 'shell') back = true;          // see the inner face of the far walls
@@ -1349,7 +1395,7 @@ Midnight Praises</span>
     if (v) { tgt.cx = 0.5; tgt.cz = 0; tgt.cy = 2; tgt.zoom = 1.75; pin = pitch; turning = { yaw: yaw, pitch: Math.max(pitch, 0.7) }; }
     else { tgt.cx = 0; tgt.cz = 21; tgt.cy = 6; tgt.zoom = 1; if (pin !== null && Math.abs(pitch - Math.max(pin, 0.7)) < 0.03) turning = { yaw: yaw, pitch: pin }; pin = null; }
     canvas.setAttribute('aria-label', v ? 'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar canopy, brass chandeliers and the blue dome ceiling ringed with saints. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside.'
-      : 'Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.');
+      : 'Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.');
     kick();
   }
   function gap() { var k = Object.keys(pts); return k.length < 2 ? 0 : Math.hypot(pts[k[0]][0] - pts[k[1]][0], pts[k[0]][1] - pts[k[1]][1]); }
