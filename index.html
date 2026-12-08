@@ -291,6 +291,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 <!-- Worship schedule + live -->
 <section id="worship" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:40px">
 <div style="flex:1 1 420px;min-width:0">
+<div id="week-range" style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">This week</div>
 <h2 style="margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Weekly schedule</h2>
 <p style="margin:0 0 20px;color:#5B4A2E">Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar; feasts and fasts can change them.</p>
 <div style="border-top:2px solid #B8862B">
@@ -424,6 +425,11 @@ Midnight Praises</span>
 
 <!-- Library -->
 <section id="faith" style="max-width:1200px;margin:0 auto;padding:56px 24px">
+<figure id="week-verse" style="margin:0 auto 48px;max-width:760px;text-align:center">
+<div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">A word for this week</div>
+<blockquote id="verse-text" style="margin:10px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;line-height:1.25;color:#1E3A6E">Be thou faithful unto death, and I will give thee a crown of life.</blockquote>
+<figcaption id="verse-ref" style="margin-top:10px;padding-top:10px;border-top:1px solid #B8862B;display:inline-block;font-weight:600;color:#8E2A22">Revelation 2:10</figcaption>
+</figure>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:24px">
 <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">From our library</h2>
 <a href="https://www.saintmina-holmdel.org/index.php/coptic-orthodox/monasticism/monasticism-articles" style="font-weight:700">All articles on saints and the faith →</a>
@@ -454,6 +460,15 @@ Midnight Praises</span>
 </a>
 
 </div>
+<details id="creed" style="margin-top:40px;border-top:3px solid #B8862B;padding-top:14px">
+<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px"><span><span style="display:block;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#1E3A6E">The Orthodox Creed</span><span style="display:block;margin-top:4px;font-size:16px;color:#5B4A2E">What we confess together at every Liturgy, as the Church has since Nicaea in 325.</span></span><span aria-hidden="true" style="font-weight:700;color:#8E2A22;white-space:nowrap">Read ↓</span></summary>
+<div style="margin-top:18px;max-width:760px;font-size:18px;line-height:1.7;color:#3D3426">
+<p style="margin:0 0 12px">We believe in one God, God the Father, the Pantocrator, who created heaven and earth, and all things seen and unseen.</p>
+<p style="margin:0 0 12px">We believe in one Lord Jesus Christ, the only-begotten Son of God, begotten of the Father before all ages; Light of Light, true God of true God, begotten not created, of one essence with the Father, by whom all things were made; who for us men and for our salvation came down from heaven, and was incarnate of the Holy Spirit and of the Virgin Mary, and became man. And He was crucified for us under Pontius Pilate, suffered and was buried. And on the third day He rose from the dead according to the Scriptures, ascended into the heavens, and sat at the right hand of His Father. And He is coming again in His glory to judge the living and the dead, whose kingdom shall have no end.</p>
+<p style="margin:0 0 12px">Yes, we believe in the Holy Spirit, the Lord, the Giver of life, who proceeds from the Father, who with the Father and the Son is worshipped and glorified, who spoke by the prophets. And in one, holy, catholic and apostolic Church. We confess one baptism for the remission of sins. We look for the resurrection of the dead and the life of the age to come. Amen.</p>
+<p style="margin:0;font-size:14px;color:#6B5A3E">English text<span class="tag">Wording to match the parish service book</span></p>
+</div>
+</details>
 </section>
 
 <!-- Saint Mina story -->
@@ -665,6 +680,8 @@ Midnight Praises</span>
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#F3D58A">Stay close to the parish</div>
 <h2 id="text-join-h" style="margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;line-height:1.1;color:#F6EFE2">Parish news, by text</h2>
 <p style="margin:8px 0 0;max-width:560px;color:#D9CFBD;border-top:1px solid #B8862B;padding-top:10px">Liturgy changes, snow closings and reminders of the feasts, sent to your phone.</p>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:14px;color:#D9CFBD;margin-right:4px">Choose what you hear about:</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Parish news</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Sunday School</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Youth</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Servants</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Deacons</span></div>
+<p style="margin:10px 0 0;font-size:13px;color:#B9C3D6">Message and data rates may apply. Reply STOP to stop, HELP for help. Your number is used only for parish messages.<span class="tag" style="color:#F3D58A;border-color:#F3D58A;background:transparent">SMS privacy policy to write</span></p>
 </div>
 <div style="text-align:center">
 <a href="sms:+10000000000?&amp;body=STMINA" style="display:inline-block;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px">Text STMINA to (000) 000-0000</a>
@@ -1204,6 +1221,33 @@ Midnight Praises</span>
   else if(dow===3||dow===5){rule=strict;name=dow===3?'Wednesday':'Friday';}
   var el=document.getElementById('fast-rule'); if(!el) return;
   el.textContent = rule ? rule+' ('+name+').' : (name ? 'none, in '+name+'.' : 'none.');
+})();
+(function(){
+  // "This week" dates over the schedule, and a weekly verse (KJV) that changes every Sunday, Holmdel time.
+  var now=new Date(), y=now.getFullYear(), mo=now.getMonth(), d=now.getDate();
+  try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+    var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return parseInt(p[i].value,10);return NaN;}; y=g('year'); mo=g('month')-1; d=g('day');}catch(e){}
+  var DAY=86400000, t=Date.UTC(y,mo,d), sun=t-new Date(t).getUTCDay()*DAY, sat=sun+6*DAY;
+  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var a=new Date(sun), b=new Date(sat);
+  var range=M[a.getUTCMonth()]+' '+a.getUTCDate()+' to '+(a.getUTCMonth()===b.getUTCMonth()?'':M[b.getUTCMonth()]+' ')+b.getUTCDate();
+  var w=document.getElementById('week-range'); if(w) w.textContent='This week · '+range;
+  var V=[
+    ['Be thou faithful unto death, and I will give thee a crown of life.','Revelation 2:10'],
+    ['Come unto me, all ye that labour and are heavy laden, and I will give you rest.','Matthew 11:28'],
+    ['I was glad when they said unto me, Let us go into the house of the Lord.','Psalm 122:1'],
+    ['Be still, and know that I am God.','Psalm 46:10'],
+    ['Thy word is a lamp unto my feet, and a light unto my path.','Psalm 119:105'],
+    ['Blessed are the pure in heart: for they shall see God.','Matthew 5:8'],
+    ['God is love; and he that dwelleth in love dwelleth in God, and God in him.','1 John 4:16'],
+    ['Pray without ceasing.','1 Thessalonians 5:17'],
+    ['Rejoice in the Lord alway: and again I say, Rejoice.','Philippians 4:4'],
+    ['Trust in the Lord with all thine heart; and lean not unto thine own understanding.','Proverbs 3:5'],
+    ['The Lord is my shepherd; I shall not want.','Psalm 23:1'],
+    ['I can do all things through Christ which strengtheneth me.','Philippians 4:13']
+  ];
+  var v=V[Math.floor(sun/DAY/7)%V.length], vt=document.getElementById('verse-text'), vr=document.getElementById('verse-ref');
+  if(vt&&vr){vt.textContent=v[0]; vr.textContent=v[1]+' (KJV)';}
 })();
 
 (function(){
