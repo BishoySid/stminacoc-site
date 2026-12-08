@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://www.stminacoc.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E3A6E">
-<title>TEST PREVIEW · Saint Mina homepage: The Pilgrim's Way</title>
+<title>Saint Mina Coptic Orthodox Church · Holmdel, NJ (test preview)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Ccircle cx='29' cy='29' r='27' fill='%23F6EFE2' stroke='%23B8862B' stroke-width='3'/%3E%3Cpath d='M29 14v30M14 29h30' stroke='%231E3A6E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,6 +208,16 @@ h1,h2,h3{line-height:1.12}
 /* footer: name, site links and parish links side by side from tablet width up */
 footer>div>div:first-child{flex-basis:240px!important}
 footer>div{gap:24px 32px!important}
+/* easier reading for older eyes: the smallest captions up a step */
+.ftitle{font-size:15px}
+.gallery figcaption{font-size:15px}
+.church3d-card figcaption{font-size:14px!important}
+/* the "Pray the Agpeya" button in the date card is a full finger-size target on touch screens */
+@media (pointer:coarse){.agp-open-btn{min-height:44px}}
+/* phone menu: its three-line icon was squeezed to nothing; show it, and say "Close" while the menu is open */
+.mnav summary svg{flex:none;max-width:none;width:22px;height:22px}
+.mnav[open] summary span{font-size:0}
+.mnav[open] summary span::after{content:"Close";font-size:18px}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -384,7 +394,7 @@ footer>div{gap:24px 32px!important}
 </section>
 
 <!-- Worship schedule + live -->
-<section id="worship" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:40px">
+<section id="worship" aria-label="Worship and livestream" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-wrap:wrap;gap:40px">
 <div style="flex:1 1 420px;min-width:0">
 <div id="week-range" style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">This week</div>
 <h2 style="margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Weekly schedule</h2>
@@ -474,7 +484,7 @@ Midnight Praises</span>
 </section>
 
 <!-- Ministries -->
-<section id="ministries" style="background:#FBF7EF;border-top:1px solid #E4D6BC;border-bottom:1px solid #E4D6BC">
+<section id="ministries" aria-label="Ministries" style="background:#FBF7EF;border-top:1px solid #E4D6BC;border-bottom:1px solid #E4D6BC">
 <div style="max-width:1200px;margin:0 auto;padding:56px 24px">
 <h2 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">Grow with us</h2>
 <p style="margin:0 0 28px;color:#5B4A2E;max-width:640px">Meetings for every age, every week, from the parish calendar.</p>
@@ -520,7 +530,7 @@ Midnight Praises</span>
 </section>
 
 <!-- Library -->
-<section id="faith" style="max-width:1200px;margin:0 auto;padding:56px 24px">
+<section id="faith" aria-label="Our faith" style="max-width:1200px;margin:0 auto;padding:56px 24px">
 <figure id="week-verse" style="margin:0 auto 48px;max-width:760px;text-align:center">
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">A word for this week</div>
 <blockquote id="verse-text" style="margin:10px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;line-height:1.25;color:#1E3A6E">Be thou faithful unto death, and I will give thee a crown of life.</blockquote>
@@ -568,7 +578,7 @@ Midnight Praises</span>
 </section>
 
 <!-- Saint Mina story -->
-<section id="mina" style="background:#1E3A6E;color:#F6EFE2">
+<section id="mina" aria-label="Saint Mina, our patron" style="background:#1E3A6E;color:#F6EFE2">
 <div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 300px;min-width:0;display:flex;justify-content:center">
 <figure style="margin:0;text-align:center">
@@ -605,7 +615,7 @@ Midnight Praises</span>
 </div>
 
 </div>
-<a href="https://www.saintmina-holmdel.org/index.php/saint-mina-article-archive/archive-62-martyrdom-of-st-mina-menas-the-wonder-worker?Itemid=798" style="display:inline-block;margin-top:28px;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px">Read the full story of Saint Mina</a>
+<a href="https://www.saintmina-holmdel.org/index.php/saint-mina-article-archive/archive-62-martyrdom-of-st-mina-menas-the-wonder-worker?Itemid=798" style="display:inline-block;margin-top:28px;background:#F3D58A;color:#1F1A14;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px">Read the full story of Saint Mina</a>
 <p style="margin:16px 0 0;font-size:16px;color:#D8DEEA">His feasts: <strong style="color:#F6EFE2">15 Hatour</strong> (November 24), his martyrdom · <strong style="color:#F6EFE2">15 Paona</strong> (June 22), the consecration of his church at Mariout</p>
 <p id="mariout" style="margin:16px 0 0;padding-top:14px;border-top:1px solid #B8862B;font-size:16px;color:#D8DEEA;max-width:640px">The pilgrim's way still leads to Mariout. His monastery west of Alexandria, rebuilt by Pope Kyrillos VI, welcomes pilgrims and receives prayer requests from around the world. <a href="https://www.stmina-monastery.org" style="color:#F3D58A;font-weight:700;white-space:nowrap">Visit the monastery's site →</a></p>
 </div>
@@ -628,7 +638,7 @@ Midnight Praises</span>
 </section>
 
 <!-- Parish -->
-<section id="visit" style="max-width:1200px;margin:0 auto;padding:64px 24px">
+<section id="visit" aria-label="Visit us" style="max-width:1200px;margin:0 auto;padding:64px 24px">
 <h2 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">A parish family in Monmouth County<span class="tag">Figures from 2021, to confirm</span></h2>
 <p style="margin:0 0 32px;color:#5B4A2E;max-width:680px">Two churches and a chapel on one campus, with a bookstore, a cafeteria, and a room where the Qorban is baked for every Liturgy.</p>
 <div class="stats" style="display:flex;flex-wrap:wrap;gap:20px">
