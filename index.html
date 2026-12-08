@@ -269,6 +269,10 @@ section{break-inside:auto}h2,h3{break-after:avoid}
 section[id],main [id]{scroll-margin-top:18px}
 /* buttons answer a press with a slight push, so a tap feels received */
 main a[style*="border-radius:999px"]:active,header a[style*="border-radius:999px"]:active,.agp-open-btn:active,.mnav summary:active{transform:translateY(1px);filter:brightness(.93)}
+/* date card: the Coptic date sits level with "Today in the Coptic Church", like a page of a church calendar */
+@media (min-width:481px){.today{align-items:flex-start!important}.today>div:first-child{margin-top:2px}}
+/* figures in even, lining numerals (Cormorant's old-style "4" dropped below the line) */
+.stats>div>div:first-child,#copt-day,#feast-count{font-variant-numeric:lining-nums}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
