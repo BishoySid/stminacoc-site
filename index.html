@@ -276,6 +276,13 @@ main a[style*="border-radius:999px"]:active,header a[style*="border-radius:999px
 .stats>div>div:first-child,#copt-day,#feast-count{font-variant-numeric:lining-nums}
 /* colour panel: a deeper blue veil over the hero's blurred backdrop, so the olive-brown cast reads as one night-blue field, the gold icon and medallions stand out more, and the small white captions gain contrast */
 #top>div:first-child>div{background:rgba(18,32,64,.58)!important}
+/* back-to-top button: navy disc with a gold rim, like the medallions; only after scrolling far */
+.to-top{position:fixed;right:16px;bottom:16px;z-index:30;width:48px;height:48px;border-radius:50%;background:#1E3A6E;border:2px solid #C9A04A;color:#F3D58A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.on{opacity:.92;visibility:visible;transform:none}
+.to-top:hover,.to-top:focus-visible{opacity:1;color:#fff}
+.to-top:focus-visible{outline:3px solid #B8862B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+@media print{.to-top{display:none!important}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -2335,6 +2342,13 @@ Midnight Praises</span>
   var sk=document.querySelector('a.skip'); if(sk&&document.body.firstElementChild!==sk) document.body.insertBefore(sk,document.body.firstChild);
   // the 3D church's caption: mouse users can't pinch, so tell them about the wheel
   if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){ var cap=document.querySelector('.church3d-card figcaption'); if(cap){ var tw=document.createTreeWalker(cap,4),z; while((z=tw.nextNode())) if(/pinch to zoom/.test(z.nodeValue)) z.nodeValue=z.nodeValue.replace('pinch to zoom','scroll to zoom'); } }
+  // a quiet "back to the top" button once the visitor is far down the long page (the menu lives at the top)
+  var tt=document.createElement('a'); tt.href='#top'; tt.className='to-top'; tt.setAttribute('aria-label','Back to the top');
+  tt.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  tt.addEventListener('click',function(e){ e.preventDefault(); var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top:0,behavior:rm?'auto':'smooth'}); var br=document.querySelector('a.brand'); if(br) br.focus({preventScroll:true}); });
+  document.body.appendChild(tt);
+  var shown=false; function chk(){ var s=(window.scrollY||0)>1400; if(s!==shown){ shown=s; tt.classList.toggle('on',s); } }
+  window.addEventListener('scroll',chk,{passive:true}); chk();
 })();
 
 </script>
