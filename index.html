@@ -1500,8 +1500,9 @@ Midnight Praises</span>
 /* candle */
 '.agp-candlewrap{position:absolute;left:var(--cx);top:var(--cy);width:120px;height:400px;transform:translate(-50%,-100%) scale(var(--cs));transform-origin:50% 100%;cursor:pointer;z-index:3}',
 '.agp-csvg{position:absolute;left:50%;bottom:0;width:92px;height:230px;transform:translateX(-50%);overflow:visible}',
-'.agp-wick{position:absolute;left:50%;bottom:180px;width:3px;height:15px;transform:translateX(-50%) rotate(5deg);transform-origin:bottom;border-radius:2px;background:linear-gradient(#0d0805,#2e2014 70%,#5a4128)}',
-'.agp-wick:after{content:"";position:absolute;left:-1.5px;top:-2px;width:6px;height:5px;border-radius:50%;background:#ff7a2a;opacity:var(--ember,0);box-shadow:0 0 6px #ff6a1a}',
+'.agp-wick{position:absolute;left:50%;bottom:180px;width:2.6px;height:13px;transform:translateX(-50%) rotate(4deg);transform-origin:bottom;border-radius:1.5px;background:linear-gradient(#0a0604,#241810 70%,#4a3420)}',
+'.agp-wick:before{content:"";position:absolute;left:.2px;top:-4.5px;width:2.4px;height:5.5px;border-radius:1.5px;background:#0a0604;transform:rotate(28deg);transform-origin:bottom center}',
+'.agp-wick:after{content:"";position:absolute;left:1.6px;top:-5.5px;width:3.2px;height:3.2px;border-radius:50%;background:#e2501c;opacity:var(--ember,0);box-shadow:0 0 4px 1px rgba(255,90,20,.8)}',
 '.agp-flame{position:absolute;left:50%;bottom:173px;width:200px;height:300px;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen}',
 '.agp-smoke{position:absolute;left:50%;bottom:190px;width:200px;height:320px;transform:translateX(-50%);pointer-events:none}',
 '.agp-hint{position:absolute;left:var(--cx);top:calc(var(--cy) + 8px);transform:translateX(-50%);font:600 12px/1.2 "Source Sans 3",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E9C77B;opacity:0;white-space:nowrap;transition:opacity .8s;text-shadow:0 1px 8px #000;z-index:3;pointer-events:none}',
@@ -1856,7 +1857,7 @@ Midnight Praises</span>
       '<linearGradient id="agpDr" x1="0" x2="1"><stop offset="0" stop-color="#9c7440"/><stop offset=".45" stop-color="#ead09a"/><stop offset=".7" stop-color="#d1ad70"/><stop offset="1" stop-color="#86602f"/></linearGradient>'+
       '<clipPath id="agpClip"><path d="'+BODY+'"/></clipPath>'+
       '<linearGradient id="agpCS" x1="0" y1="0" x2="0" y2="1"><stop offset=".14" stop-color="#120a04" stop-opacity="0"/><stop offset=".5" stop-color="#120a04" stop-opacity=".38"/><stop offset="1" stop-color="#120a04" stop-opacity=".68"/></linearGradient>'+
-      '<radialGradient id="agpP" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff0c4"/><stop offset=".7" stop-color="#e5c486"/><stop offset="1" stop-color="#b88f55"/></radialGradient>'+
+      '<radialGradient id="agpP" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#ecc27e"/><stop offset=".72" stop-color="#f8dca2"/><stop offset="1" stop-color="#e9b86c"/></radialGradient>'+
       '<linearGradient id="agpB" x1="0" x2="1"><stop offset="0" stop-color="#3a2410"/><stop offset=".3" stop-color="#b8863f"/><stop offset=".45" stop-color="#f3d38a"/><stop offset=".6" stop-color="#a9772f"/><stop offset="1" stop-color="#2e1c0b"/></linearGradient>'+
       '<radialGradient id="agpSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
       '<pattern id="agpTex" width="80" height="200" patternUnits="userSpaceOnUse"><image width="80" height="200" preserveAspectRatio="none" href="data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='80' height='200'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.07 .012' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .9 -.25'/></filter><rect width='80' height='200' filter='url(#w)'/></svg>")+'"/></pattern>'+
@@ -1874,7 +1875,7 @@ Midnight Praises</span>
       '<ellipse class="agp-pool" cx="40" cy="42" rx="6" ry="1.3" fill="url(#agpL)" opacity=".25"/>'+
       '<ellipse class="agp-refl" cx="40" cy="42.6" rx="1.6" ry="1.1" fill="#fff6d8" opacity="0" style="filter:blur(.4px)"/>'+
       '<rect class="agp-sss" x="17" y="36" width="46" height="80" fill="url(#agpS)" opacity="0" clip-path="url(#agpClip)" style="mix-blend-mode:screen"/>'+
-      '<ellipse class="agp-rim" cx="40" cy="42" rx="18.6" ry="4.8" fill="none" stroke="#ffd896" stroke-width="1.3" opacity="0" style="mix-blend-mode:screen"/>'+
+      '<ellipse class="agp-rim" cx="40" cy="42" rx="18.6" ry="4.8" fill="none" stroke="#ffb45e" stroke-width="1.4" opacity="0" style="mix-blend-mode:screen"/>'+
       '<g class="agp-cdark" opacity=".55" fill="#0b0703"><path d="'+BODY+'"/><path d="M2 190 Q40 176 78 190 Q78 197 40 199 Q2 197 2 190Z"/></g>'+
       '</svg>';
   }
@@ -1896,29 +1897,29 @@ Midnight Praises</span>
 ' vec2 uv=vec2((v.x-.5)*2.,v.y*3.);',            // 1 unit = 100 css px
 ' float y=uv.y-.15;',                              // the wick top is at y=0
 ' float H=(.74+.05*fl+.24*gust)*life;',            // about 80px tall
-' float ys=(y+.07)/(H+.07+1e-4);',                 // 0 at the rounded base just under the wick top, 1 at the tip
+' float ys=(y+.11)/(H+.11+1e-4);',                 // 0 at the rounded base just under the wick top, 1 at the tip
 ' float k=clamp(ys,0.,1.);',
 ' float lean=sway*.32*k*k+gust*.09*sin(t*69.)*k*k*k;',
 ' float x=uv.x-lean-(n(vec2(y*7.-t*10.,t*2.))-.5)*.016*k*(1.+2.*gust);',
 ' float W=(.155+.006*fl)*life*(1.-.22*gust);',
-' float w=W*2.54*pow(k,.45)*pow(1.-k,1.1)+1e-4;',
+' float w=W*2.75*pow(k,.38)*pow(1.-k,1.15)+1e-4;',
 ' float e=abs(x)/w;',
 ' float inside=(1.-smoothstep(.7,1.,e))*step(0.,ys)*step(ys,1.);',
-' float lum=smoothstep(.13,.34,ys)*(1.-smoothstep(.88,1.,ys));',
-' float darkZ=(1.-smoothstep(.12,.42,ys))*(1.-smoothstep(.05,.8,e));',
-' float blueZ=(1.-smoothstep(.06,.36,ys))*smoothstep(.3,.85,e)*inside;',
-' vec3 wht=vec3(1.,.96,.84), yel=vec3(1.,.77,.34), org=vec3(1.,.46,.12), tip=vec3(.92,.27,.06), blu=vec3(.25,.42,1.);',
+' float lum=smoothstep(.16,.38,ys)*(1.-smoothstep(.88,1.,ys));',
+' float darkZ=(1.-smoothstep(.16,.44,ys))*(1.-smoothstep(.05,.8,e));',
+' float blueZ=(1.-smoothstep(.05,.3,ys))*smoothstep(.2,.85,e)*inside;',
+' vec3 wht=vec3(1.,.96,.84), yel=vec3(1.,.77,.34), org=vec3(1.,.48,.13), tip=vec3(1.,.40,.09), blu=vec3(.2,.42,1.);',
 ' float hot=(1.-e*e)*smoothstep(.2,.42,ys)*(1.-smoothstep(.5,.86,ys));',
 ' vec3 col=mix(yel,wht,clamp(hot*1.35,0.,1.));',
 ' col=mix(col,org,smoothstep(.55,1.,e)*.85);',
-' col=mix(col,tip,smoothstep(.7,1.,ys));',
+' col=mix(col,tip,smoothstep(.8,1.,ys));',
 ' float a=inside*lum*(1.-.5*smoothstep(.74,1.,ys));',
-' float da=inside*darkZ*.32;',
+' float da=inside*darkZ*.5;',
 ' float veil=(1.-smoothstep(1.,1.4,e))*(1.-inside)*step(.05,ys)*step(ys,1.04)*.10;',
 ' float gr=length(vec2(uv.x-lean*.5,(y-.45*H)*.8));',
 ' float glow=(exp(-gr*3.2)*.30+exp(-gr*7.)*.30+exp(-gr*18.)*.30)*life*(.9+.1*fl);',
 ' vec3 g=vec3(1.,.6,.26)*glow;',
-' vec3 o=col*a+vec3(.55,.30,.12)*da*(1.-a)+blu*blueZ*.7+org*veil+g;',
+' vec3 o=col*a+vec3(.62,.34,.16)*da*(1.-a)+blu*blueZ*.55+org*veil+g;',
 ' gl_FragColor=vec4(o,clamp(a+da*(1.-a)+blueZ*.55+veil+glow,0.,1.));}'].join('\n');
   function initGL(){
     flameCv=root.querySelector('.agp-flame'); smokeCv=root.querySelector('.agp-smoke'); sctx=smokeCv.getContext('2d');
@@ -2005,7 +2006,7 @@ Midnight Praises</span>
       FX.dish.setAttribute('opacity',(.55*Lv).toFixed(3)); FX.dish.setAttribute('cx',(40-sway*4).toFixed(2));
       FX.cdark.setAttribute('opacity',(.55*(1-life)).toFixed(3));
     }
-    var emb = st.lit ? life*.85 : (root._out ? Math.max(0, 1-(t-root._out)*0.5) : 0);
+    var emb = st.lit ? life*.6 : (root._out ? Math.max(0, 1-(t-root._out)*0.5) : 0);
     if (FX.wick) FX.wick.style.setProperty('--ember', emb.toFixed(2));
     sctx.clearRect(0,0,200,320);
     // after snuffing: a thin ribbon of smoke rises straight from the wick, then begins to curl and spread
