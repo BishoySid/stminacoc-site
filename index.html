@@ -2555,7 +2555,7 @@ Midnight Praises</span>
 "Baptism certificate":"شهادة معمودية","Marriage recommendation letter":"خطاب تزكية للزواج","Membership letter for another parish":"خطاب عضوية لكنيسة أخرى",
 "Commemoration of the departed: 3rd, 40th day and yearly":"تذكار الراقدين: اليوم الثالث والأربعين والسنوي","House blessing":"تبريك المنزل",
 "Request a certificate, letter or prayer":"اطلب شهادة أو خطابًا أو صلاة",
-"→":"←","~800":"نحو 800","ROUTE 34":"طريق 34","MAIN PARKING":"الموقف الرئيسي","service road":"طريق الخدمة"
+"See the whole week ↓":"المواعيد كاملة ↓","More for newcomers ↓":"المزيد للزوار الجدد ↓","Show less ↑":"عرض أقل ↑","Explore the parish":"تعرّف على الكنيسة","Life at Saint Mina":"الحياة في كنيسة مارمينا","Inside the church":"داخل الكنيسة","Getting here":"الوصول","All pages":"كل الصفحات","→":"←","~800":"نحو 800","ROUTE 34":"طريق 34","MAIN PARKING":"الموقف الرئيسي","service road":"طريق الخدمة"
   };
   var MON={Tout:'توت',Baba:'بابة',Hatour:'هاتور',Kiahk:'كيهك',Toba:'طوبة',Amshir:'أمشير',Baramhat:'برمهات',Baramouda:'برمودة',Bashans:'بشنس',Paona:'بؤونة',Epep:'أبيب',Mesra:'مسرى',Nasie:'النسيء'};
   var GM=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -2637,6 +2637,102 @@ Midnight Praises</span>
   // texts added later (the Agpeya entry, live status) follow the chosen language
   var pend=null; new MutationObserver(function(ms){ if(cur()!=='ar') return; for(var i=0;i<ms.length;i++) if(ms[i].addedNodes.length){ clearTimeout(pend); pend=setTimeout(function(){ if(cur()==='ar') apply('ar'); },60); return; } }).observe(document.body,{childList:true,subtree:true});
   window.siteLang=apply;
+})();
+
+</script>
+<script>
+(function(){
+  // Shorter homepage (Dec 8, Bishop: "too much scrolling"): the secondary sections share one tabbed "Explore the parish" panel.
+  // Without JavaScript every section still shows in full. Visit moves up beside the schedule; the text band follows the panel.
+  if (window.__explore) return; window.__explore = true;
+  var main = document.querySelector('main'), worship = document.getElementById('worship');
+  if (!main || !worship) return;
+  function sec(sel){ var e=document.querySelector(sel); return e && e.closest('section'); }
+  var P = [
+    ['ministries','Ministries', sec('#ministries')],
+    ['faith','Our Faith', sec('#faith')],
+    ['mina','Saint Mina', sec('#mina')],
+    ['inside','Inside the church', sec('#inside-h')],
+    ['getting-here','Getting here', sec('#getting-here')],
+    ['pages','All pages', sec('#links-h')]
+  ].filter(function(p){ return p[2]; });
+  if (P.length < 3) return;
+  var css = '#explore{border-top:1px solid #E4D6BC}'+
+    '.xp-bar{max-width:1200px;margin:0 auto;padding:40px 24px 0;text-align:center}'+
+    '.xp-eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214}'+
+    '.xp-h{margin:6px 0 18px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:40px;line-height:1.1;color:#1E3A6E}'+
+    '.xp-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;border-bottom:1px solid #B8862B;padding-bottom:0}'+
+    '.xp-tab{font:inherit;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;color:#1E3A6E;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 14px 10px;cursor:pointer;min-height:44px}'+
+    '.xp-tab:hover{color:#8E2A22}.xp-tab[aria-selected="true"]{color:#8E2A22;border-bottom-color:#8E2A22}'+
+    '.xp-tab:focus-visible{outline:3px solid #B8862B;outline-offset:2px;border-radius:4px}'+
+    '.xp-panel[hidden]{display:none!important}'+
+    '@media (max-width:700px){.xp-bar{padding:28px 0 0}.xp-eyebrow,.xp-h{padding:0 20px}.xp-h{font-size:32px}'+
+      '.xp-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 16px;-webkit-overflow-scrolling:touch}.xp-tabs::-webkit-scrollbar{display:none}'+
+      '.xp-tab{flex:none;font-size:19px;padding:8px 10px 10px}}'+
+    '@media print{.xp-bar{display:none}.xp-panel[hidden]{display:block!important}}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  // Visit (plan your first visit, new here) comes right after the schedule
+  var visit=document.getElementById('visit'); if (visit) { var vs=visit.closest('section')||visit; worship.parentNode.insertBefore(vs, worship.nextSibling); }
+  var after = (visit && (visit.closest('section')||visit)) || worship;
+  var wrap=document.createElement('section'); wrap.id='explore'; wrap.setAttribute('aria-labelledby','xp-h');
+  wrap.innerHTML='<div class="xp-bar"><div class="xp-eyebrow">Explore the parish</div><h2 class="xp-h" id="xp-h">Life at Saint Mina</h2><div class="xp-tabs" role="tablist" aria-labelledby="xp-h"></div></div>';
+  after.parentNode.insertBefore(wrap, after.nextSibling);
+  var bar=wrap.querySelector('.xp-tabs'), tabs=[];
+  P.forEach(function(p,i){
+    var b=document.createElement('button'); b.type='button'; b.className='xp-tab'; b.id='xp-tab-'+p[0]; b.setAttribute('role','tab');
+    b.setAttribute('aria-controls','xp-panel-'+p[0]); b.textContent=p[1]; bar.appendChild(b); tabs.push(b);
+    var box=document.createElement('div'); box.className='xp-panel'; box.id='xp-panel-'+p[0]; box.setAttribute('role','tabpanel'); box.setAttribute('aria-labelledby',b.id);
+    wrap.appendChild(box); box.appendChild(p[2]); p.push(box);
+    b.addEventListener('click',function(){ show(i,false); });
+    b.addEventListener('keydown',function(e){ var k=e.key, j=null;
+      if(k==='ArrowRight'||k==='ArrowLeft'){ var fwd=(k==='ArrowRight')!==(getComputedStyle(bar).direction==='rtl'); j=(i+(fwd?1:-1)+P.length)%P.length; }
+      if(k==='Home') j=0; if(k==='End') j=P.length-1;
+      if(j!==null){ e.preventDefault(); show(j,false); tabs[j].focus(); } });
+  });
+  // the text band follows the panel
+  var tj=document.getElementById('text-join'); if (tj) wrap.parentNode.insertBefore(tj, wrap.nextSibling);
+  var curI=-1;
+  function show(i, scroll){
+    if (i===curI && !scroll) return; curI=i;
+    P.forEach(function(p,k){ var on=k===i; p[3].hidden=!on; tabs[k].setAttribute('aria-selected',on?'true':'false'); tabs[k].tabIndex=on?0:-1; });
+    var t=tabs[i]; if (t.scrollIntoView && bar.scrollWidth>bar.clientWidth) { bar.scrollLeft = t.offsetLeft - (bar.clientWidth - t.offsetWidth)/2; }
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+    if (scroll) { var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; wrap.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }
+  }
+  function forTarget(id){ if(!id) return -1; var el=document.getElementById(id); if(!el) return -1; for(var k=0;k<P.length;k++) if(P[k][3].contains(el)) return k; return -1; }
+  // in-page links (header menu, hero medals, footer) open the right tab first
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)), k=forTarget(id); if(k<0) return;
+    e.preventDefault(); show(k,false);
+    var el=document.getElementById(id), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var target = (el===P[k][2]||el.closest('section')===P[k][2]&&P[k][2].querySelector('h2')===el) ? wrap : el;
+    target.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+    if (history.replaceState) history.replaceState(null,'','#'+id);
+  }, true);
+
+  // Phones: the week's schedule shows today and the next service day, and the newcomer extras fold away, each behind one button.
+  var css2='.xp-more{display:none}'+
+    '@media (max-width:700px){.xp-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:inherit;font-weight:700;color:#1E3A6E;background:#FBF7EF;border:1.5px solid #B8862B;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}'+
+    '.xp-fold .svc.xp-rest{display:none!important}.xp-fold #responses,.xp-fold #belong{display:none!important}}';
+  var st2=document.createElement('style'); st2.textContent=css2; document.head.appendChild(st2);
+  function foldBtn(host, label, before){
+    host.classList.add('xp-fold');
+    var b=document.createElement('button'); b.type='button'; b.className='xp-more'; b.setAttribute('aria-expanded','false'); b.textContent=label+' ↓';
+    b.addEventListener('click',function(){ var open=host.classList.toggle('xp-fold'); open=!open; b.setAttribute('aria-expanded',open?'true':'false'); b.textContent=(open?'Show less':label)+(open?' ↑':' ↓'); });
+    before.parentNode.insertBefore(b, before.nextSibling); return b;
+  }
+  var rows=[].slice.call(worship.querySelectorAll('.svc'));
+  if (rows.length>2){
+    var ti=-1; rows.forEach(function(r,k){ if(r.classList.contains('today')) ti=k; });
+    var keep = ti<0 ? [0,1] : [ti,(ti+1)%rows.length];
+    rows.forEach(function(r,k){ if(keep.indexOf(k)<0) r.classList.add('xp-rest'); });
+    foldBtn(worship, 'See the whole week', rows[rows.length-1].parentNode);
+  }
+  var resp=document.getElementById('responses'), belong=document.getElementById('belong'), vbox=resp&&resp.closest('#visit > div, #visit div[style*="border-radius:16px"]');
+  if (resp && belong && visit) { var holder=resp.parentNode; foldBtn(visit, 'More for newcomers', holder.querySelector('a[href="#first-visit"]')||resp.previousElementSibling||holder.firstChild); }
+  var start=forTarget(location.hash.slice(1)); show(start<0?0:start, start>=0);
+  window.exploreShow=function(name){ for(var k=0;k<P.length;k++) if(P[k][0]===name) show(k,true); };
 })();
 
 </script>
