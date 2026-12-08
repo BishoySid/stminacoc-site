@@ -1987,7 +1987,9 @@ Midnight Praises</span>
     else flame2d();
     // the light it gives: steady, with a small shimmer, dipping when the flame is disturbed
     var Lv = life*Math.max(0,(.92+.08*fl-.16*gust*(.5+.5*Math.sin(t*69.))));
-    op(FX.dark0, 1-life); op(FX.dark1, life); op(FX.light, Lv); op(FX.desk, Lv);
+    // by day the window lights the room too, so the candle matters less; at night it is the only light
+    var amb=(SKY[st.hour]||SKY.compline)[3]||0;
+    op(FX.dark0, (1-life)*(1-amb*.75)); op(FX.dark1, life*(1-amb*.55)); op(FX.light, Lv*(1-amb*.45)); op(FX.desk, Lv*(1-amb*.3));
     opAll(FX.sh0, 1-life); opAll(FX.sh1, life); opAll(FX.warm, Lv);
     if (FX.litc) FX.litc.style.transform='translate3d('+(sway*7).toFixed(1)+'px,'+(-gust*4).toFixed(1)+'px,0)';
     // soft shadows thrown away from the flame
