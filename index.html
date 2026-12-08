@@ -218,6 +218,11 @@ footer>div{gap:24px 32px!important}
 .mnav summary svg{flex:none;max-width:none;width:22px;height:22px}
 .mnav[open] summary span{font-size:0}
 .mnav[open] summary span::after{content:"Close";font-size:18px}
+/* typesetting: balanced headings and medallion lines, no lone last words in paragraphs */
+h1,h2,h3,.ms,.fname,blockquote{text-wrap:balance}
+p,dd,li{text-wrap:pretty}
+/* Saint Mina section: the gold rule above the Mariout line runs the full width, like the rules above the story */
+#mariout{max-width:none!important}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
