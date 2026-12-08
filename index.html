@@ -182,6 +182,32 @@ h1,h2,h3{line-height:1.12}
 @media (max-width:560px){.cta-row{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}.cta-row a{text-align:center}}
 /* campus map is a scrollable region on phones: show its keyboard focus */
 .campus-map:focus-visible{outline:3px solid #B8862B;outline-offset:3px}
+/* tablets in portrait (701-900px): the phone header with its Menu button, and the medallions in tidy rows of three under Saint Mina */
+@media (min-width:701px) and (max-width:900px){
+.dnav{display:none!important}
+.mnav{display:block}
+.hdr{flex-wrap:nowrap!important}
+.ring{display:grid!important;grid-template-columns:repeat(3,1fr);gap:26px 12px!important;padding-bottom:22px!important;flex-basis:100%!important;align-items:start!important}
+.ring a.medal{flex-direction:column!important;text-align:center!important;gap:8px!important}
+.ring .medal .ms{max-width:200px}
+.ring .agp-entry{grid-column:1/-1;flex-direction:row;text-align:left;justify-content:center;margin:6px auto 4px!important}
+}
+/* phones held sideways: Saint Mina on the left, the medallions in two rows of three on the right */
+@media (orientation:landscape) and (max-height:520px) and (max-width:950px){
+.hero-wrap{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:28px;row-gap:14px;align-items:center;padding-top:16px!important}
+.hero-icon{grid-column:1;grid-row:1 / span 2;order:0!important;margin:0!important;width:min(34vw,calc((100vh - 60px) * .643))!important;width:min(34vw,calc((100svh - 60px) * .643))!important}
+.ring{grid-column:2;display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px 8px!important;padding-bottom:0!important;align-items:start!important}
+.ring a.medal{flex-direction:column!important;text-align:center!important;gap:4px!important;margin:0!important}
+.ring .medal .ms{display:none!important}
+.ring .medal .mt{font-size:21px!important}
+.ring .agp-entry{grid-column:1/-1;flex-direction:row;text-align:left;justify-content:center;margin:0 auto!important;gap:12px}
+.ring .agp-entry .bk{width:40px;height:52px}
+.ring .agp-entry .mt{font-size:22px}
+.church3d-card{grid-column:1 / -1;margin:8px auto 22px!important}
+}
+/* footer: name, site links and parish links side by side from tablet width up */
+footer>div>div:first-child{flex-basis:240px!important}
+footer>div{gap:24px 32px!important}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
