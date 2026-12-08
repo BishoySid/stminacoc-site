@@ -1629,7 +1629,7 @@ Midnight Praises</span>
 '.agp-btn[aria-pressed=true]{background:#B8862B;color:#1b130b;border-color:#B8862B}',
 '.agp-seg{display:inline-flex;border:1px solid rgba(201,154,59,.55);border-radius:999px;overflow:hidden}.agp-seg .agp-btn{border:0;border-radius:0}',
 '.agp-x{font-size:22px;padding:6px 12px}',
-'.agp-hours{display:flex;gap:6px;padding:4px 18px 12px;overflow-x:auto;scrollbar-width:none}.agp-hours::-webkit-scrollbar{display:none}',
+'.agp-hours{display:flex;gap:6px;padding:4px 18px 12px;overflow-x:auto;scrollbar-width:none;scroll-padding:0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}.agp-hours::-webkit-scrollbar{display:none}',
 '.agp-hours .agp-btn{font-size:13px;padding:7px 12px}',
 '.agp-hours .agp-btn .now{display:inline-block;width:6px;height:6px;border-radius:50%;background:#F0B54A;margin-left:6px;vertical-align:middle;box-shadow:0 0 6px #F0B54A}',
 '.agp-turns{position:absolute;left:calc(var(--bx) + var(--bw)/2);bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .8s;max-width:96vw}',
@@ -2152,13 +2152,23 @@ Midnight Praises</span>
     root.querySelector('.agp-prev').onclick=function(){ step(-1); };
     root.querySelector('.agp-next').onclick=function(){ step(1); };
     root.querySelector('.agp-turns select').onchange=function(e){ goto(e.target.value, true); };
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && root.classList.contains('open')) close(); });
+    document.addEventListener('keydown',function(e){
+      if (!root.classList.contains('open')) return;
+      if (e.key==='Escape') { close(); return; }
+      if (e.key==='Tab'){ // keep keyboard focus inside the room while it is open
+        var f=[].filter.call(root.querySelectorAll('button,select,[tabindex="0"],a[data-go],svg[tabindex]'),function(x){ return x.offsetParent!==null || x.tagName==='svg'; });
+        f=f.filter(function(x){ var r=x.getBoundingClientRect(); return r.width>0 && getComputedStyle(x).visibility!=='hidden'; });
+        if (!f.length) return; var i=f.indexOf(document.activeElement);
+        if (e.shiftKey && (i<=0)){ e.preventDefault(); f[f.length-1].focus(); }
+        else if (!e.shiftKey && (i===-1 || i===f.length-1)){ e.preventDefault(); f[0].focus(); }
+      }
+    });
     window.addEventListener('resize', layout);
     initGL(); dust();
   }
   function hoursNav(){
     var nav=root.querySelector('.agp-hours'), now=currentHour(); nav.innerHTML='';
-    D.order.forEach(function(k){ var H=D.hours[k], b=el('button','agp-btn'); b.dataset.h=k; b.innerHTML=esc(H.name.en)+' <span lang="ar" style="font-family:Amiri,serif;opacity:.8">'+esc(H.name.ar.replace('صلاة ',''))+'</span>'+(k===now?'<span class="now" title="Now in Holmdel"></span>':''); b.onclick=function(){ if(st.hour===k) return; st.hour=k; if(st.open) turn(1,function(){ render(true); }); }; nav.appendChild(b); });
+    D.order.forEach(function(k){ var H=D.hours[k], b=el('button','agp-btn'); b.dataset.h=k; b.innerHTML=esc(k==='none'?'Ninth hour':H.name.en)+' <span lang="ar" style="font-family:Amiri,serif;opacity:.8">'+esc(H.name.ar.replace('صلاة ',''))+'</span>'+(k===now?'<span class="now" title="Now in Holmdel"></span>':''); b.onclick=function(){ if(st.hour===k) return; st.hour=k; if(st.open) turn(1,function(){ render(true); }); }; nav.appendChild(b); });
   }
   function loadData(cb){
     if (window.AGPEYA){ D=window.AGPEYA; return cb(); }
