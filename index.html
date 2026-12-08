@@ -283,6 +283,14 @@ main a[style*="border-radius:999px"]:active,header a[style*="border-radius:999px
 .to-top:focus-visible{outline:3px solid #B8862B;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 @media print{.to-top{display:none!important}}
+/* laptops (1200px+ wide): the whole of Saint Mina, camels included, fits on the first screen under the header; only the right-hand ring needs room for the 3D church card */
+@media (min-width:1200px){.hero-icon{width:min(500px,calc((100vh - 200px) * .643))!important;width:min(500px,calc((100svh - 200px) * .643))!important}
+nav.ring[aria-label="Explore, left"]{padding-bottom:40px!important}
+nav.ring[aria-label="Explore, right"]{padding-bottom:230px!important}}
+/* large screens scale the page (body zoom 1.2/1.4/1.8), so the icon's height budget is divided by the same zoom */
+@media (min-width:1800px){.hero-icon{width:min(500px,calc((100vh / 1.2 - 200px) * .643))!important}}
+@media (min-width:2300px){.hero-icon{width:min(500px,calc((100vh / 1.4 - 200px) * .643))!important}}
+@media (min-width:3200px){.hero-icon{width:min(500px,calc((100vh / 1.8 - 200px) * .643))!important}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
