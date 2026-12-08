@@ -889,9 +889,12 @@ Midnight Praises</span>
     el.shadow.style.opacity=f(0.5-0.12*p);
     el.sheen.style.background='radial-gradient(circle at '+f(32-mx*22)+'% '+f(18-my*16)+'%, rgba(255,244,214,.55), rgba(255,244,214,0) 48%)';
   }
-  function queue(){ if(!raf) raf=requestAnimationFrame(draw); }
+  // only repaint while the hero is on screen: the shadow's blur filter is costly on slow phones
+  var heroOn=true;
+  function queue(){ if(!raf&&heroOn) raf=requestAnimationFrame(draw); }
+  if(window.IntersectionObserver) new IntersectionObserver(function(es){ heroOn=es[0].isIntersecting; if(heroOn) queue(); }).observe(el.panelbox);
   window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;queue();},{passive:true});
-  window.addEventListener('scroll',function(){sy=window.scrollY||0;queue();},{passive:true});
+  window.addEventListener('scroll',function(){var n=window.scrollY||0; if(n>600&&sy>600){sy=n;return;} sy=n;queue();},{passive:true});
   // phones and tablets: tilt the device to move the layers (where the browser allows it without asking)
   var tilt=null, inView=true;
   if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission!=='function' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches){
