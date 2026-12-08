@@ -1441,15 +1441,17 @@ Midnight Praises</span>
 '.agp-desk:before{content:"";position:absolute;inset:0;opacity:.8;mix-blend-mode:overlay;background-image:'+TX.wood+'}',
 /* icon corner: Christ Pantocrator with Saint Mina beside Him */
 '.agp-corner{position:absolute;left:var(--ix);top:var(--iy);width:var(--iw);height:calc(var(--iw)*.92)}',
-'.agp-ic{position:absolute;background:#1a120b center/cover no-repeat;border-radius:2px;filter:brightness(var(--iconb)) saturate(.95) sepia(.12);box-shadow:0 0 0 3px #8a6526,0 0 0 4px #3a2612,0 0 0 8px #24170c,0 14px 24px rgba(0,0,0,.75)}',
+'.agp-ic{position:absolute;background:#1a120b center/cover no-repeat;border-radius:2px;filter:saturate(.95) sepia(.12);box-shadow:0 0 0 3px #8a6526,0 0 0 4px #3a2612,0 0 0 8px #24170c,0 14px 24px rgba(0,0,0,.75)}',
 '.agp-ic:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,235,190,.18),rgba(255,235,190,0) 40%);mix-blend-mode:screen}',
 '.agp-ichrist{left:0;top:0;width:64%;aspect-ratio:400/537;background-image:url(assets/icon-christ.webp)}',
 '.agp-imina{right:0;top:24%;width:30%;aspect-ratio:560/695;background-image:url(assets/mina-icon.webp)}',
 '.agp-ishelf{position:absolute;left:-6%;right:-4%;top:calc(64% * 537 / 400 * 1.087 + 6px);height:12px;background:linear-gradient(#5a3b20,#2a1a0d);border-radius:2px;box-shadow:0 10px 16px rgba(0,0,0,.6)}',
 '.agp-lamp{position:absolute;left:32%;top:-46px;width:2px;height:40px;background:linear-gradient(#000,#5a3e1f)}',
 /* light from the candle */
-'.agp-dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--fx) var(--fy),rgba(4,2,1,calc(.62 - var(--L)*.6)) 0,rgba(4,2,1,calc(.70 - var(--L)*.52)) calc(var(--R)*.22),rgba(4,2,1,calc(.80 - var(--L)*.38)) calc(var(--R)*.48),rgba(4,2,1,calc(.9 - var(--L)*.2)) calc(var(--R)*.8),rgba(4,2,1,.95) calc(var(--R)*1.25))}',
-'.agp-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--fx) var(--fy),rgba(255,190,110,calc(var(--L)*.40)) 0,rgba(255,150,70,calc(var(--L)*.18)) calc(var(--R)*.16),rgba(200,100,40,calc(var(--L)*.06)) calc(var(--R)*.5),rgba(0,0,0,0) var(--R))}',
+'.agp-dark0{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 88% 18%,rgba(5,3,1,.78),rgba(5,3,1,.93) 60%);will-change:opacity}',
+'.agp-litc{position:absolute;inset:-40px;pointer-events:none;will-change:transform}.agp-dark1,.agp-light{position:absolute;inset:0;opacity:0;will-change:opacity}',
+'.agp-deskglow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;will-change:opacity}',
+'.agp-light{mix-blend-mode:screen}',
 /* candle */
 '.agp-candlewrap{position:absolute;left:var(--cx);top:var(--cy);width:120px;height:400px;transform:translate(-50%,-100%) scale(var(--cs));transform-origin:50% 100%;cursor:pointer;z-index:3}',
 '.agp-csvg{position:absolute;left:50%;bottom:0;width:92px;height:230px;transform:translateX(-50%);overflow:visible}',
@@ -1462,9 +1464,9 @@ Midnight Praises</span>
 /* the book */
 '.agp-book{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);perspective:2600px;z-index:4;transition:transform 1.1s cubic-bezier(.6,.05,.25,1)}',
 '.agp-book.closed{transform:translateX(-25%)}',
-'.agp-boards{position:absolute;inset:-12px -14px -14px -14px;border-radius:8px;background-color:#4a1712;background-image:'+TX.leather2+','+TX.leather+';box-shadow:0 30px 50px rgba(0,0,0,.75),0 8px 14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.5);transition:clip-path 1.1s cubic-bezier(.6,.05,.25,1);clip-path:inset(0 0 0 0 round 8px)}',
+'.agp-boards{position:absolute;inset:-12px -14px -14px -14px;border-radius:8px;background-color:#4a1712;background-image:'+TX.leather2+','+TX.leather+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 18px rgba(0,0,0,.45);transition:clip-path 1.1s cubic-bezier(.6,.05,.25,1);clip-path:inset(0 0 0 0 round 8px)}',
 '.agp-book.closed .agp-boards{clip-path:inset(0 0 0 50% round 8px)}',
-'.agp-pg{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background-color:#ecdcb8;background-image:'+TX.parch+','+TX.fib+';color:#2a1c10}',
+'.agp-pg{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background-color:#ecdcb8;background-image:'+TX.parch+','+TX.fib+';background-size:100% 100%,240px 240px;color:#2a1c10}',
 '.agp-pgL{left:0;border-radius:4px 0 0 4px;box-shadow:inset -30px 0 40px -18px rgba(70,40,15,.55),inset 0 0 50px rgba(110,70,30,.35),-2px 2px 0 #d6c39a,-4px 4px 0 #c8b388,-6px 6px 0 #b9a379;opacity:0;transition:opacity .7s}',
 '.agp-pgR{right:0;border-radius:0 4px 4px 0;box-shadow:inset 30px 0 40px -18px rgba(70,40,15,.55),inset 0 0 50px rgba(110,70,30,.35),2px 2px 0 #d6c39a,4px 4px 0 #c8b388,6px 6px 0 #b9a379}',
 '.agp.isopen .agp-pgL,.agp-book.half .agp-pgL{opacity:1}',
@@ -1472,8 +1474,12 @@ Midnight Praises</span>
 '.agp.isopen .agp-gut,.agp-book.half .agp-gut{opacity:1}',
 '.agp-in{position:absolute;inset:0;overflow-y:auto;padding:34px 44px 60px;scrollbar-width:thin;scrollbar-color:#a8875a transparent;overscroll-behavior:contain}',
 '.agp-pgL .agp-in{padding-right:48px}.agp-pgR .agp-in{padding-left:48px}',
-'.agp-shade{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at var(--px,0) var(--py,50%),rgba(40,20,5,calc(.18 - var(--L)*.18)) 0,rgba(40,20,5,calc(.34 - var(--L)*.22)) 55%,rgba(25,12,3,calc(.55 - var(--L)*.28)) 120%);mix-blend-mode:multiply}',
-'.agp-warm{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at var(--px,0) var(--py,50%),rgba(255,170,80,calc(var(--L)*.16)),rgba(255,170,80,0) 70%);mix-blend-mode:soft-light}',
+'.agp-shade0{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(130% 100% at 50% 40%,rgba(40,20,5,.28),rgba(25,12,3,.48));mix-blend-mode:multiply;will-change:opacity}',
+'.agp-shade{position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:multiply;opacity:0;will-change:opacity}',
+'.agp-warm{position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:soft-light;opacity:0;will-change:opacity}',
+'.agp-bsh{position:absolute;left:-8px;right:-12px;top:-4px;bottom:-14px;background:#000;border-radius:12px;filter:blur(20px);opacity:.4;will-change:transform,opacity;transition:left 1.1s cubic-bezier(.6,.05,.25,1)}',
+'.agp-book.closed .agp-bsh{left:50%}.agp.single .agp-bsh{left:-8px}',
+'.agp-icsh{position:absolute;background:#000;border-radius:3px;filter:blur(8px);opacity:0;will-change:transform,opacity}.agp-icsh1{left:-4px;top:-4px;width:calc(64% + 8px);aspect-ratio:408/545}.agp-icsh2{right:-4px;top:calc(24% - 4px);width:calc(30% + 8px);aspect-ratio:568/703}',
 /* cover */
 '.agp-cover{position:absolute;right:0;top:0;bottom:0;width:50%;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.5s cubic-bezier(.45,.05,.2,1);z-index:5;cursor:pointer}',
 '.agp-cover.opened{transform:rotateY(-178deg)}',
@@ -1795,11 +1801,16 @@ Midnight Praises</span>
     }
     return h;
   }
+  var BODY='M17 44 C19 40 24 41 27 39 C31 36 35 40 40 39 C45 38 49 35 53 39 C56 41 61 40 63 44 L63 186 Q40 192 17 186Z';
   function candleSVG(){
     return '<svg class="agp-csvg" viewBox="0 0 80 200" aria-hidden="true"><defs>'+
-      '<linearGradient id="agpW" x1="0" x2="1"><stop offset="0" stop-color="#4a3014"/><stop offset=".12" stop-color="#8a6232"/><stop offset=".32" stop-color="#c99f60"/><stop offset=".48" stop-color="#e2c48c"/><stop offset=".62" stop-color="#c89e60"/><stop offset=".84" stop-color="#7d5728"/><stop offset="1" stop-color="#3e270f"/></linearGradient>'+
+      '<linearGradient id="agpW" x1="0" x2="1"><stop offset="0" stop-color="#4f2f10"/><stop offset=".12" stop-color="#946530"/><stop offset=".32" stop-color="#d3a25a"/><stop offset=".48" stop-color="#e8c486"/><stop offset=".62" stop-color="#d0a15c"/><stop offset=".84" stop-color="#85592a"/><stop offset="1" stop-color="#43280e"/></linearGradient>'+
       '<linearGradient id="agpD" x1="0" x2="1"><stop offset="0" stop-color="#b48c52"/><stop offset=".5" stop-color="#f4e0b2"/><stop offset="1" stop-color="#b8915a"/></linearGradient>'+
-      '<radialGradient id="agpS" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffc878" stop-opacity=".95"/><stop offset=".45" stop-color="#ffa850" stop-opacity=".35"/><stop offset="1" stop-color="#ff9040" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="agpS" cx=".5" cy="0" fx=".5" fy="0" r=".75" gradientTransform="translate(0 0) scale(1 1)"><stop offset="0" stop-color="#ffd48a" stop-opacity="1"/><stop offset=".3" stop-color="#ffab4e" stop-opacity=".75"/><stop offset=".65" stop-color="#e8782a" stop-opacity=".22"/><stop offset="1" stop-color="#c85a18" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="agpL" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff1c6"/><stop offset=".6" stop-color="#f0cd86"/><stop offset="1" stop-color="#c99a55"/></radialGradient>'+
+      '<linearGradient id="agpDr" x1="0" x2="1"><stop offset="0" stop-color="#9c7440"/><stop offset=".45" stop-color="#ead09a"/><stop offset=".7" stop-color="#d1ad70"/><stop offset="1" stop-color="#86602f"/></linearGradient>'+
+      '<clipPath id="agpClip"><path d="'+BODY+'"/></clipPath>'+
+      '<linearGradient id="agpCS" x1="0" y1="0" x2="0" y2="1"><stop offset=".18" stop-color="#120a04" stop-opacity="0"/><stop offset=".55" stop-color="#120a04" stop-opacity=".28"/><stop offset="1" stop-color="#120a04" stop-opacity=".55"/></linearGradient>'+
       '<radialGradient id="agpP" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff0c4"/><stop offset=".7" stop-color="#e5c486"/><stop offset="1" stop-color="#b88f55"/></radialGradient>'+
       '<linearGradient id="agpB" x1="0" x2="1"><stop offset="0" stop-color="#3a2410"/><stop offset=".3" stop-color="#b8863f"/><stop offset=".45" stop-color="#f3d38a"/><stop offset=".6" stop-color="#a9772f"/><stop offset="1" stop-color="#2e1c0b"/></linearGradient>'+
       '<radialGradient id="agpSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
@@ -1811,49 +1822,66 @@ Midnight Praises</span>
       '<path d="M17 44 C19 40 24 41 27 39 C31 36 35 40 40 39 C45 38 49 35 53 39 C56 41 61 40 63 44 L63 186 Q40 192 17 186Z" fill="url(#agpW)"/>'+
       '<path d="M17 44 C19 40 24 41 27 39 C31 36 35 40 40 39 C45 38 49 35 53 39 C56 41 61 40 63 44 L63 186 Q40 192 17 186Z" fill="url(#agpTex)" opacity=".8"/>'+
       '<path d="M22 42 q-3 10 -1 20 q1 6 3 2 q2 -8 1 -20z M52 40 q2 16 0 34 q-1 7 2 7 q3 -2 2 -12 q-1 -16 -2 -29z M33 41 q-1 6 0 11 q1 3 2 0 q0 -6 0 -11z" fill="url(#agpD)" opacity=".95"/>'+
-      '<ellipse cx="40" cy="42" rx="19" ry="4.2" fill="url(#agpP)"/>'+
-      '<ellipse class="agp-pool" cx="40" cy="42" rx="13" ry="2.6" fill="#fff4d0" opacity="0"/>'+
-      '<rect class="agp-sss" x="17" y="38" width="46" height="70" fill="url(#agpS)" opacity="0" style="mix-blend-mode:screen"/>'+
+      '<ellipse cx="40" cy="42" rx="19" ry="5" fill="url(#agpP)"/>'+
+      '<path d="'+BODY+'" fill="url(#agpCS)"/>'+
+      '<path class="agp-drip" d="" fill="url(#agpDr)"/>'+
+      '<ellipse class="agp-pool" cx="40" cy="42" rx="6" ry="1.3" fill="url(#agpL)" opacity=".25"/>'+
+      '<ellipse class="agp-refl" cx="40" cy="41.6" rx="3.2" ry=".7" fill="#fffbe8" opacity="0"/>'+
+      '<rect class="agp-sss" x="17" y="36" width="46" height="80" fill="url(#agpS)" opacity="0" clip-path="url(#agpClip)" style="mix-blend-mode:screen"/>'+
+      '<ellipse class="agp-rim" cx="40" cy="42" rx="18.6" ry="4.8" fill="none" stroke="#ffd896" stroke-width="1.3" opacity="0" style="mix-blend-mode:screen"/>'+
+      '<g class="agp-cdark" opacity=".55" fill="#0b0703"><path d="'+BODY+'"/><path d="M2 190 Q40 176 78 190 Q78 197 40 199 Q2 197 2 190Z"/></g>'+
       '</svg>';
   }
 
-  // ---- candle: WebGL flame + light that flickers the room ----
-  var gl=null, prog=null, flameCv=null, smokeCv=null, sctx=null, fxCv=null, fctx=null, raf=0, t0=0, life=0, smoke=[], parts=[], uT,uLife,uFl,uSway, fl=1, flv=0, sway=0, swv=0;
+  // ---- candle ----
+  // Modelled on a real candle flame: a dark zone of unburnt wax vapour around the wick, a thin blue base where
+  // the vapour meets the air, a yellow-white zone of glowing soot, and an orange tip where the soot cools.
+  // In still air the flame is steady, with only a small fast shimmer. Now and then a draught leans it and it
+  // flickers near 11 Hz, the natural flicker frequency of a candle. The room light is drawn once per layout;
+  // each frame only changes opacities and transforms, so it stays cheap on phones.
+  var gl=null, prog=null, flameCv=null, smokeCv=null, sctx=null, fxCv=null, fctx=null, raf=0, t0=0, life=0, smoke=[], parts=[], U={}, fl=1, flv=0, sway=0, swv=0, gust=0, gustDir=1, nextGust=7;
+  var WAX={pool:0, liq:0, drip:0}; // the melt pool and the drip, kept for the visit
+  var FX=null, SH={b:[0,0],i:[0,0]};
   var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  var FS=['precision highp float;varying vec2 v;uniform float t,life,fl,sway;',
+  var FS=['precision highp float;varying vec2 v;uniform float t,life,fl,sway,gust;',
 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}',
 'void main(){',
-' vec2 uv=vec2((v.x-.5)*2.0,v.y*3.);',
-' float y=uv.y-.15;',
-' float H=(1.2+.22*fl)*life;',
-' float yn=clamp(y/max(H,.001),0.,1.2);',
-' float bend=sway*yn*yn*.5+(fbm(vec2(y*2.5-t*2.4,t*.7))-.5)*.09*yn*yn;',
-' float x=uv.x-bend;',
-' float w=.27*pow(max(yn,0.),.42)*pow(max(1.-yn,0.),.85)*(.92+.1*fl)*life+.0001;',
-' float edge=abs(x)/w;',
-' float d=max(edge,(y<0.?-y*16.:0.));',
-' float body=1.-smoothstep(.5,1.,d);',
-' float core=1.-smoothstep(.0,.65,length(vec2(x/(w*.6),(yn-.32)/.32)));',
-' core*=step(0.,y);',
-' float dark=smoothstep(.22,.02,yn)*(1.-smoothstep(.0,.55,edge));',
-' float blue=smoothstep(.18,.0,yn)*smoothstep(.25,.85,edge)*(1.-smoothstep(.85,1.1,edge))*step(-.02,y);',
-' vec3 orange=vec3(1.,.45,.10), yel=vec3(1.,.80,.42), wht=vec3(1.,.97,.88), blu=vec3(.22,.42,1.);',
-' vec3 col=mix(orange,yel,smoothstep(.95,.35,d));',
-' col=mix(col,wht,core*.95);',
-' col=mix(col,vec3(.55,.32,.14),dark*.55);',
-' float topfade=1.-smoothstep(.6,1.0,yn);',
-' float a=body*mix(.6,1.,1.-yn)*topfade+core*.9;',
-' a*=1.-dark*.35;',
-' col=mix(col,blu,blue*.8); a=max(a,blue*.6);',
-' float gr=length(vec2(uv.x*.85,(y-.35*H)*1.05));',
-' float glow=exp(-gr*2.8)*.5*life*(.85+.25*fl)+exp(-gr*10.)*.32*life;',
-' vec3 g=vec3(1.,.62,.28)*glow;',
-' gl_FragColor=vec4(col*a+g,clamp(a+glow,0.,1.));}'].join('\n');
+' vec2 uv=vec2((v.x-.5)*2.,v.y*3.);',            // 1 unit = 100 css px
+' float y=uv.y-.15;',                              // the wick top is at y=0
+' float H=(.74+.05*fl+.24*gust)*life;',            // about 80px tall
+' float ys=(y+.07)/(H+.07+1e-4);',                 // 0 at the rounded base just under the wick top, 1 at the tip
+' float k=clamp(ys,0.,1.);',
+' float lean=sway*.32*k*k+gust*.09*sin(t*69.)*k*k*k;',
+' float x=uv.x-lean-(n(vec2(y*7.-t*10.,t*2.))-.5)*.016*k*(1.+2.*gust);',
+' float W=(.155+.006*fl)*life*(1.-.22*gust);',
+' float w=W*2.54*pow(k,.45)*pow(1.-k,1.1)+1e-4;',
+' float e=abs(x)/w;',
+' float inside=(1.-smoothstep(.7,1.,e))*step(0.,ys)*step(ys,1.);',
+' float lum=smoothstep(.13,.34,ys)*(1.-smoothstep(.88,1.,ys));',
+' float darkZ=(1.-smoothstep(.12,.42,ys))*(1.-smoothstep(.05,.8,e));',
+' float blueZ=(1.-smoothstep(.06,.36,ys))*smoothstep(.3,.85,e)*inside;',
+' vec3 wht=vec3(1.,.96,.84), yel=vec3(1.,.77,.34), org=vec3(1.,.46,.12), tip=vec3(.92,.27,.06), blu=vec3(.25,.42,1.);',
+' float hot=(1.-e*e)*smoothstep(.2,.42,ys)*(1.-smoothstep(.5,.86,ys));',
+' vec3 col=mix(yel,wht,clamp(hot*1.35,0.,1.));',
+' col=mix(col,org,smoothstep(.55,1.,e)*.85);',
+' col=mix(col,tip,smoothstep(.7,1.,ys));',
+' float a=inside*lum*(1.-.5*smoothstep(.74,1.,ys));',
+' float da=inside*darkZ*.32;',
+' float veil=(1.-smoothstep(1.,1.4,e))*(1.-inside)*step(.05,ys)*step(ys,1.04)*.10;',
+' float gr=length(vec2(uv.x-lean*.5,(y-.45*H)*.8));',
+' float glow=(exp(-gr*3.2)*.30+exp(-gr*7.)*.30+exp(-gr*18.)*.30)*life*(.9+.1*fl);',
+' vec3 g=vec3(1.,.6,.26)*glow;',
+' vec3 o=col*a+vec3(.55,.30,.12)*da*(1.-a)+blu*blueZ*.7+org*veil+g;',
+' gl_FragColor=vec4(o,clamp(a+da*(1.-a)+blueZ*.55+veil+glow,0.,1.));}'].join('\n');
   function initGL(){
     flameCv=root.querySelector('.agp-flame'); smokeCv=root.querySelector('.agp-smoke'); sctx=smokeCv.getContext('2d');
     fxCv=root.querySelector('.agp-fx'); fctx=fxCv.getContext('2d');
+    var q=function(c){ return root.querySelector(c); };
+    FX={dark0:q('.agp-dark0'), dark1:q('.agp-dark1'), light:q('.agp-light'), litc:q('.agp-litc'), desk:q('.agp-deskglow'), wick:q('.agp-wick'),
+        sh0:root.querySelectorAll('.agp-shade0'), sh1:root.querySelectorAll('.agp-shade'), warm:root.querySelectorAll('.agp-warm'),
+        bsh:q('.agp-bsh'), icsh:root.querySelectorAll('.agp-icsh'),
+        sss:q('.agp-sss'), rim:q('.agp-rim'), pool:q('.agp-pool'), refl:q('.agp-refl'), drip:q('.agp-drip'), cdark:q('.agp-cdark')};
     var dpr=Math.min(2,window.devicePixelRatio||1); flameCv.width=200*dpr; flameCv.height=300*dpr; smokeCv.width=200*dpr; smokeCv.height=320*dpr; sctx.scale(dpr,dpr);
     try { gl=flameCv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:true}); } catch(e){ gl=null; }
     if (!gl) return;
@@ -1862,15 +1890,15 @@ Midnight Praises</span>
     if (!gl.getProgramParameter(prog,gl.LINK_STATUS)) { gl=null; return; }
     gl.useProgram(prog); var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var lp=gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-    uT=gl.getUniformLocation(prog,'t'); uLife=gl.getUniformLocation(prog,'life'); uFl=gl.getUniformLocation(prog,'fl'); uSway=gl.getUniformLocation(prog,'sway');
+    ['t','life','fl','sway','gust'].forEach(function(k){ U[k]=gl.getUniformLocation(prog,k); });
     gl.viewport(0,0,flameCv.width,flameCv.height);
   }
   function flame2d(){ // fallback without WebGL
     var c=flameCv.getContext('2d'), W=200, Hh=300; c.setTransform(flameCv.width/W,0,0,flameCv.height/Hh,0,0); c.clearRect(0,0,W,Hh); if (life<=0.01) return;
-    var cx=100+sway*10, by=Hh*0.95, hgt=88*life*(0.95+0.2*fl);
-    var g=c.createRadialGradient(cx,by-hgt*0.45,2,cx,by-hgt*0.45,110); g.addColorStop(0,'rgba(255,170,80,'+(0.45*life)+')'); g.addColorStop(1,'rgba(255,120,40,0)'); c.fillStyle=g; c.fillRect(0,0,W,Hh);
-    c.beginPath(); c.moveTo(cx,by-hgt); c.bezierCurveTo(cx+16,by-hgt*0.55,cx+13,by-6,cx,by); c.bezierCurveTo(cx-13,by-6,cx-16,by-hgt*0.55,cx,by-hgt);
-    var f=c.createLinearGradient(0,by,0,by-hgt); f.addColorStop(0,'rgba(80,120,255,.7)'); f.addColorStop(.15,'#fff6dc'); f.addColorStop(.6,'#ffc45a'); f.addColorStop(1,'rgba(255,110,30,0)'); c.fillStyle=f; c.fill();
+    var cx=100+sway*10, by=Hh*0.95, hgt=78*life*(0.96+0.06*fl+.2*gust);
+    var g=c.createRadialGradient(cx,by-hgt*0.45,2,cx,by-hgt*0.45,100); g.addColorStop(0,'rgba(255,165,75,'+(0.42*life)+')'); g.addColorStop(1,'rgba(255,120,40,0)'); c.fillStyle=g; c.fillRect(0,0,W,Hh);
+    c.beginPath(); c.moveTo(cx,by-hgt); c.bezierCurveTo(cx+15,by-hgt*0.55,cx+12,by-4,cx,by); c.bezierCurveTo(cx-12,by-4,cx-15,by-hgt*0.55,cx,by-hgt);
+    var f=c.createLinearGradient(0,by,0,by-hgt); f.addColorStop(0,'rgba(70,110,255,.65)'); f.addColorStop(.18,'rgba(140,80,40,.5)'); f.addColorStop(.35,'#fff4d6'); f.addColorStop(.7,'#ffc254'); f.addColorStop(1,'rgba(240,90,20,0)'); c.fillStyle=f; c.fill();
   }
   // gold sparks (when the book opens and the candle catches) and dust in the window light
   function burst(x,y,n,spread,up){ if (RM) return; for (var i=0;i<n;i++){ var a=Math.random()*Math.PI*2, s=Math.random()*spread; parts.push({x:x+Math.cos(a)*s*.3,y:y+Math.sin(a)*s*.15,vx:Math.cos(a)*(.4+Math.random()*1.6),vy:-(up||1)*(.4+Math.random()*1.8),l:1,d:.006+Math.random()*.012,r:.6+Math.random()*1.8,sp:1}); } }
@@ -1889,21 +1917,49 @@ Midnight Praises</span>
     }
     fctx.globalCompositeOperation='source-over';
   }
-  var sssEl=null, poolEl=null;
+  // a drip of melted wax: it spills over the rim, clings to the side of the candle, and gathers in a bead
+  function dripPath(k){
+    if (k<=0) return '';
+    var L=4+k*40, y0=41, b=1.8+k*1.6, x=61.4;
+    return 'M55.5 '+y0+' C58 '+(y0-1)+' 63.4 '+(y0-.4)+' 63.6 '+(y0+3)+' L63.7 '+(y0+L*.55).toFixed(1)+' C63.8 '+(y0+L*.8).toFixed(1)+' '+(x+b+.6).toFixed(1)+' '+(y0+L-b).toFixed(1)+' '+(x+.2).toFixed(1)+' '+(y0+L+b*.6).toFixed(1)+' C'+(x-b).toFixed(1)+' '+(y0+L+b*.6).toFixed(1)+' '+(x-b-.2).toFixed(1)+' '+(y0+L-b*1.4).toFixed(1)+' '+(x-.6).toFixed(1)+' '+(y0+L*.7).toFixed(1)+' C'+(x-.4).toFixed(1)+' '+(y0+L*.4).toFixed(1)+' 60 '+(y0+5)+' 57 '+(y0+2.4)+'Z';
+  }
+  function op(el,v){ if(el) el.style.opacity=v.toFixed(3); }
+  function opAll(list,v){ for (var i=0;i<list.length;i++) list[i].style.opacity=v.toFixed(3); }
   function frame(ts){
-    raf=requestAnimationFrame(frame); if(!t0) t0=ts; var t=(ts-t0)/1000;
-    var target = st.lit ? 1 : 0; life += (target-life)*(st.lit? 0.045 : 0.18); if (Math.abs(target-life)<0.002) life=target;
-    var amp = RM ? 0.25 : 1;
-    var tf = 1 + amp*(0.06*Math.sin(t*7.3)+0.05*Math.sin(t*12.9+1.3)+0.04*Math.sin(t*3.1+0.4)) + (Math.random()<0.012*amp ? -0.22*Math.random() : 0);
-    flv += (tf-fl)*0.25; flv*=0.72; fl+=flv;
-    var ts2 = amp*(0.16*Math.sin(t*0.9)+0.1*Math.sin(t*2.3+2.)+ (Math.random()<0.006*amp ? (Math.random()-.5)*1.1 : 0));
-    swv += (ts2-sway)*0.06; swv*=0.88; sway+=swv;
-    if (gl){ gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT,t); gl.uniform1f(uLife,life); gl.uniform1f(uFl,fl); gl.uniform1f(uSway,sway); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    raf=requestAnimationFrame(frame); if(!t0){ t0=ts; root._ts=ts; } var t=(ts-t0)/1000, dt=Math.min(.05,Math.max(0,(ts-root._ts)/1000)); root._ts=ts;
+    var target = st.lit ? 1 : 0; life += (target-life)*(st.lit? 0.04 : 0.2); if (Math.abs(target-life)<0.002) life=target;
+    var amp = RM ? 0.3 : 1;
+    // a draught now and then: the flame leans, stretches and flickers, then settles
+    if (st.lit && life>.9 && t>nextGust){ gust=Math.max(gust,(.3+Math.random()*.7)*amp); gustDir=Math.random()<.5?-1:1; nextGust=t+6+Math.random()*14; }
+    gust*=Math.pow(.3,dt);
+    var tf = 1 + amp*(.025*Math.sin(t*9.7)+.02*Math.sin(t*15.3+1.3)+.015*Math.sin(t*4.1+.4)+.01*(Math.random()-.5)) + gust*.14*Math.sin(t*69.);
+    flv += (tf-fl)*0.3; flv*=0.7; fl+=flv;
+    var ts2 = amp*(.07*Math.sin(t*.7)+.04*Math.sin(t*1.9+2.)) + gust*gustDir*.8;
+    swv += (ts2-sway)*0.05; swv*=0.86; sway+=swv;
+    if (gl){ gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.t,t); gl.uniform1f(U.life,life); gl.uniform1f(U.fl,fl); gl.uniform1f(U.sway,sway); gl.uniform1f(U.gust,gust); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
     else flame2d();
-    var Lv = life*(0.8+0.2*fl), r=root.style;
-    r.setProperty('--L', Lv.toFixed(3)); r.setProperty('--iconb', (0.3+0.62*Lv).toFixed(3));
-    if (sssEl){ sssEl.setAttribute('opacity', (life*(0.55+0.35*fl)).toFixed(3)); poolEl.setAttribute('opacity', (life*.75).toFixed(3)); }
-    r.setProperty('--ember', (st.lit||!root._out?0:Math.max(0, 1-(t-root._out)*0.5)).toFixed(2));
+    // the light it gives: steady, with a small shimmer, dipping when the flame is disturbed
+    var Lv = life*Math.max(0,(.92+.08*fl-.16*gust*(.5+.5*Math.sin(t*69.))));
+    op(FX.dark0, 1-life); op(FX.dark1, life); op(FX.light, Lv); op(FX.desk, Lv);
+    opAll(FX.sh0, 1-life); opAll(FX.sh1, life); opAll(FX.warm, Lv);
+    if (FX.litc) FX.litc.style.transform='translate3d('+(sway*7).toFixed(1)+'px,'+(-gust*4).toFixed(1)+'px,0)';
+    // soft shadows thrown away from the flame
+    var j=-sway*3;
+    if (FX.bsh){ FX.bsh.style.transform='translate3d('+(SH.b[0]*life+j).toFixed(1)+'px,'+(SH.b[1]*life).toFixed(1)+'px,0)'; op(FX.bsh, .35+.35*Lv); }
+    for (var q=0;q<FX.icsh.length;q++){ FX.icsh[q].style.transform='translate3d('+(SH.i[0]*life+j).toFixed(1)+'px,'+(SH.i[1]*life).toFixed(1)+'px,0)'; op(FX.icsh[q], .55*Lv); }
+    // the wax: a pool melts around the wick, the rim glows through the wax, and in time a drip runs down
+    if (st.lit && life>.5){ WAX.liq=Math.min(1,WAX.liq+dt/6); WAX.pool=Math.min(1,WAX.pool+dt/45); if (WAX.pool>.55) WAX.drip=Math.min(1,WAX.drip+dt/40); }
+    else WAX.liq=Math.max(0,WAX.liq-dt/25);
+    if ((++root._fc)%2===0 && FX.sss){
+      var pr=6+WAX.pool*11;
+      FX.pool.setAttribute('rx',pr.toFixed(2)); FX.pool.setAttribute('ry',(pr*.26).toFixed(2)); FX.pool.setAttribute('opacity',(.25+.75*WAX.liq).toFixed(3));
+      FX.refl.setAttribute('cx',(40+sway*3).toFixed(2)); FX.refl.setAttribute('opacity',(life*(.7+.3*fl)*WAX.liq).toFixed(3));
+      FX.sss.setAttribute('opacity',(life*(.55+.35*fl)*(.6+.4*WAX.liq)).toFixed(3)); FX.rim.setAttribute('opacity',(life*(.5+.3*fl)).toFixed(3));
+      if (WAX.drip!==WAX._dd){ WAX._dd=WAX.drip; FX.drip.setAttribute('d', dripPath(WAX.drip)); }
+      FX.cdark.setAttribute('opacity',(.55*(1-life)).toFixed(3));
+    }
+    var emb = st.lit ? life*.85 : (root._out ? Math.max(0, 1-(t-root._out)*0.5) : 0);
+    if (FX.wick) FX.wick.style.setProperty('--ember', emb.toFixed(2));
     sctx.clearRect(0,0,200,320);
     if (!st.lit && root._out && life<0.05 && t-root._out<2.2 && smoke.length<160) for (var k=0;k<3;k++) smoke.push({x:100+(Math.random()-.5)*2,y:318,vx:(Math.random()-.5)*.2,vy:-(0.7+Math.random()*.6),a:.22,r:3+Math.random()*2,ph:Math.random()*6});
     for (var i=smoke.length-1;i>=0;i--){ var p=smoke[i]; p.ph+=0.05; p.x+=p.vx+Math.sin(p.ph+p.y*0.03)*0.35; p.y+=p.vy; p.r+=0.06; p.a*=0.985;
@@ -1911,20 +1967,31 @@ Midnight Praises</span>
       var gg=sctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r); gg.addColorStop(0,'rgba(200,190,175,'+p.a+')'); gg.addColorStop(1,'rgba(200,190,175,0)'); sctx.fillStyle=gg; sctx.beginPath(); sctx.arc(p.x,p.y,p.r,0,6.283); sctx.fill(); }
     drawFx(t);
     root._t=t;
-    if ((++root._fc)%3===0) placeLight();
   }
-  // where the flame is, for the room light and the candle-lit shading on each page
+  // light falls off roughly with the square of the distance from the flame, plus a little light bounced off the walls
+  function I(f){ return 1/(1+Math.pow(f/.2,2)); }
+  function grad(x,y,R,fn){ var F=[0,.03,.06,.1,.15,.22,.3,.4,.52,.66,.82,1,1.25,1.6], s=[]; F.forEach(function(f){ s.push(fn(f)+' '+Math.round(f*R)+'px'); }); return 'radial-gradient(circle at '+Math.round(x)+'px '+Math.round(y)+'px,'+s.join(',')+')'; }
+  // where the flame is: draw the light, the page shading and the shadows for this layout
   function placeLight(){
-    var w=root.querySelector('.agp-wick'); if(!w) return; var b=w.getBoundingClientRect(), s=root.getBoundingClientRect();
-    var fx=b.left+b.width/2-s.left, fy=b.top-20-s.top;
-    root.style.setProperty('--fx', fx+'px'); root.style.setProperty('--fy', fy+'px');
-    root.style.setProperty('--R', Math.max(s.width,s.height)*(s.width<821?0.95:0.7)+'px');
-    root.querySelectorAll('.agp-pg').forEach(function(p){ var q=p.getBoundingClientRect(); p.style.setProperty('--px',(fx-q.left)+'px'); p.style.setProperty('--py',(fy-q.top)+'px'); });
+    var w=root.querySelector('.agp-wick'); if(!w||!FX) return; var b=w.getBoundingClientRect(), s=root.getBoundingClientRect();
+    var cs=parseFloat(getComputedStyle(root).getPropertyValue('--cs'))||1;
+    var fx=b.left+b.width/2-s.left, fy=b.top-s.top-30*cs, R=Math.max(s.width,s.height)*(s.width<821?1.05:.85);
+    FX.dark1.style.background=grad(fx+40,fy+40,R,function(f){ return 'rgba(5,3,1,'+Math.min(.93,.97*Math.pow(1-I(f),1.15)).toFixed(3)+')'; });
+    FX.light.style.background=grad(fx+40,fy+40,R,function(f){ return 'rgba(255,150,62,'+(.55*Math.pow(I(f),1.5)).toFixed(3)+')'; });
+    var dy=b.bottom-s.top+170*cs; // the desk surface around the candle's foot
+    FX.desk.style.background='radial-gradient(ellipse '+Math.round(260*cs)+'px '+Math.round(60*cs)+'px at '+Math.round(fx)+'px '+Math.round(dy)+'px,rgba(255,160,70,.22),rgba(255,140,60,.08) 55%,rgba(255,140,60,0))';
+    root.querySelectorAll('.agp-pg').forEach(function(p){
+      var q=p.getBoundingClientRect(), px=fx-q.left, py=fy-q.top;
+      p.querySelector('.agp-shade').style.background=grad(px,py,R,function(f){ return 'rgba(45,22,6,'+(.42*Math.pow(1-I(f*1.1),1.4)).toFixed(3)+')'; });
+      p.querySelector('.agp-warm').style.background=grad(px,py,R,function(f){ return 'rgba(255,170,80,'+(.26*I(f)).toFixed(3)+')'; });
+    });
+    function away(el,k,max){ if(!el) return [0,0]; var r=el.getBoundingClientRect(); if(!r.width) return [0,0]; var dx=r.left+r.width/2-s.left-fx, dy2=r.top+r.height/2-s.top-fy, d=Math.sqrt(dx*dx+dy2*dy2)||1; var m=Math.min(max,k*d); return [dx/d*m, dy2/d*m]; }
+    SH.b=away(root.querySelector('.agp-boards'),.04,34); SH.i=away(root.querySelector('.agp-ichrist'),.05,22);
   }
   function setLit(v, quiet){
     var was=st.lit; st.lit=v; root.classList.toggle('lit', v);
     if(!v && was){ root._out=root._t||0; smoke=[]; } if(!v && !was) root._out=0;
-    if (v && !was && !quiet){ var w=root.querySelector('.agp-wick').getBoundingClientRect(); burst(w.left+2, w.top, 26, 6, 1.4); }
+    if (v && !was){ gust=.6; gustDir=1; nextGust=(root._t||0)+8; if (!quiet){ var w=root.querySelector('.agp-wick').getBoundingClientRect(); burst(w.left+2, w.top, 26, 6, 1.4); } }
     var b=root.querySelector('.agp-light-btn'); b.setAttribute('aria-pressed', v?'true':'false'); b.textContent = ui(v?'snuff':'light');
   }
 
@@ -1973,13 +2040,13 @@ Midnight Praises</span>
     root.innerHTML=
       '<div class="agp-scene" aria-hidden="true"><div class="agp-wall"></div><div class="agp-shelves">'+shelves()+'</div><div class="agp-libfog"></div>'+
       '<div class="agp-window"></div><div class="agp-shaft"></div><div class="agp-desk"></div>'+
-      '<div class="agp-corner"><div class="agp-ishelf"></div><div class="agp-ic agp-ichrist" title="Christ Pantocrator, Saint Mina Church, Holmdel"></div><div class="agp-ic agp-imina" title="Saint Mina"></div></div>'+
-      '<div class="agp-dark"></div><div class="agp-light"></div></div>'+
+      '<div class="agp-corner"><div class="agp-ishelf"></div><div class="agp-icsh agp-icsh1"></div><div class="agp-icsh agp-icsh2"></div><div class="agp-ic agp-ichrist" title="Christ Pantocrator, Saint Mina Church, Holmdel"></div><div class="agp-ic agp-imina" title="Saint Mina"></div></div>'+
+      '<div class="agp-dark0"></div><div class="agp-litc"><div class="agp-dark1"></div><div class="agp-light"></div></div><div class="agp-deskglow"></div></div>'+
       '<div class="agp-candlewrap" role="button" tabindex="0" aria-label="Light or snuff the candle"><canvas class="agp-smoke"></canvas>'+candleSVG()+'<canvas class="agp-flame"></canvas><div class="agp-wick"></div></div>'+
       '<div class="agp-hint">Tap the candle</div>'+
-      '<div class="agp-book closed"><div class="agp-boards"></div>'+
-        '<div class="agp-pg agp-pgL"><div class="agp-in" tabindex="0"></div><div class="agp-shade"></div><div class="agp-warm"></div></div>'+
-        '<div class="agp-pg agp-pgR"><div class="agp-in" tabindex="0"></div><div class="agp-shade"></div><div class="agp-warm"></div></div>'+
+      '<div class="agp-book closed"><div class="agp-bsh"></div><div class="agp-boards"></div>'+
+        '<div class="agp-pg agp-pgL"><div class="agp-in" tabindex="0"></div><div class="agp-shade0"></div><div class="agp-shade"></div><div class="agp-warm"></div></div>'+
+        '<div class="agp-pg agp-pgR"><div class="agp-in" tabindex="0"></div><div class="agp-shade0"></div><div class="agp-shade"></div><div class="agp-warm"></div></div>'+
         '<div class="agp-gut"></div><div class="agp-leaf"></div><div class="agp-leaf"></div><div class="agp-leaf"></div><div class="agp-flip"></div>'+
         '<div class="agp-cover" role="button" tabindex="0" aria-label="Open the Agpeya"><div class="agp-cf"><div class="agp-cross">'+CROSS+'</div><div class="agp-ctitle">The Agpeya</div><div class="agp-car" lang="ar">الأجبية</div><div class="agp-csub">The Book of Hours</div><div class="agp-ctap">Tap to open</div></div>'+
         '<div class="agp-cb"><div class="agp-plate"><b>Ex libris</b>Saint Mina<br>Coptic Orthodox Church<br><span style="font-size:14px;letter-spacing:.12em;text-transform:uppercase">Holmdel, New Jersey</span></div></div></div>'+
@@ -1994,7 +2061,6 @@ Midnight Praises</span>
       '<div class="agp-loading">Preparing the prayers…</div>'+
       '<div class="agp-turns"><button class="agp-btn agp-prev">‹ Turn back</button><select aria-label="Go to a part of the hour"></select><button class="agp-btn agp-next">Turn the page ›</button></div>';
     document.body.appendChild(root);
-    sssEl=root.querySelector('.agp-sss'); poolEl=root.querySelector('.agp-pool');
     root.querySelector('.agp-x').onclick=close;
     root.querySelector('.agp-light-btn').onclick=function(){ setLit(!st.lit); };
     var cw=root.querySelector('.agp-candlewrap'); cw.onclick=function(){ setLit(!st.lit); }; cw.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setLit(!st.lit); } };
@@ -2068,6 +2134,7 @@ Midnight Praises</span>
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   window.openAgpeya = open;
+  open._dbg = {wax: WAX, gust: function(g){ gust=g; }};
 
   // ---- entry points: the old book beside Saint Mina's icon, and the date card's "Pray the hour" line ----
   function hook(){
