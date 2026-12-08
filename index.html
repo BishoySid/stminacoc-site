@@ -236,6 +236,20 @@ p,dd,li{text-wrap:pretty}
 @media (max-width:480px){main h2:not(.agp *){font-size:clamp(30px,9.4vw,36px)!important}}
 /* pill buttons with long labels wrap into two even, centred lines on narrow phones */
 main a[style*="border-radius:999px"]{text-wrap:balance;text-align:center}
+/* printing (e.g. the schedule for the fridge): plain ink on white, no hero, video box, 3D model or menus */
+@media print{
+@page{margin:14mm}
+body,body *{background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body{zoom:1!important;color:#000}
+.testbar,.mnav,.dnav,.skip,#top>div:first-child,.hero-wrap,.church3d-card,#text-join,.cta-row,#live>a.card-link,.agp-open-btn,.map-hint,.gallery,.agp{display:none!important}
+.fathers{border:0}.fathers *{color:#000!important}.niche{border-color:#999!important}
+#mina,#mina *{color:#000!important}
+footer,footer *{color:#000!important}
+a{color:#000!important;text-decoration:underline}
+.svc,.svc-items{break-inside:avoid}
+.father{flex:0 0 22%!important}.fathers-row{flex-wrap:nowrap!important}
+section{break-inside:auto}h2,h3{break-after:avoid}
+}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
