@@ -291,6 +291,13 @@ nav.ring[aria-label="Explore, right"]{padding-bottom:230px!important}}
 @media (min-width:1800px){.hero-icon{width:min(500px,calc((100vh / 1.2 - 200px) * .643))!important}}
 @media (min-width:2300px){.hero-icon{width:min(500px,calc((100vh / 1.4 - 200px) * .643))!important}}
 @media (min-width:3200px){.hero-icon{width:min(500px,calc((100vh / 1.8 - 200px) * .643))!important}}
+/* Arabic: footer "Contact the office" is words, not an address, so it reads right to left like its neighbours */
+html.ar footer div[style*="flex-direction:column"]>a[href^="mailto:"]{direction:rtl;align-self:flex-start}
+/* Phones: the header was four lines tall once the Arabic button joined it. Menu stacks its label under the icon so the church's name fits in two lines */
+@media (max-width:480px){header>div:first-child{gap:10px 10px!important;padding-left:16px!important;padding-right:16px!important}.mnav summary{flex-direction:column;justify-content:center;gap:1px;min-height:50px;min-width:52px;padding:4px 8px;border-radius:14px;font-size:12px;line-height:1.1}.brand-name{font-size:20px!important}.mnav[open] summary span::after{font-size:12px}}
+@media (max-width:400px){.brand-name{font-size:18px!important;line-height:1.1}.langbtn-m{padding:8px 9px!important}.brand svg{width:38px!important;height:38px!important}.mnav summary{min-width:48px;padding:4px 6px}}
+/* Arabic: the open menu says Close in Arabic too */
+html.ar .mnav[open] summary span::after{content:"إغلاق"}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -2421,6 +2428,24 @@ Midnight Praises</span>
   window.addEventListener('scroll',chk,{passive:true}); chk();
 })();
 
+(function(){
+  // Explore tabs on phones scroll sideways: fade whichever edge still has tabs hidden behind it, so people know to swipe.
+  var xt=document.querySelector('.xp-tabs'); if(!xt){ if(!window.__xpw){ window.__xpw=1; window.addEventListener('load',arguments.callee); } return; }
+  var st=document.createElement('style');
+  st.textContent='.xp-tabs.xh-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}'+
+    '.xp-tabs.xh-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 48px),transparent)}'+
+    '.xp-tabs.xh-l.xh-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent)}';
+  document.head.appendChild(st);
+  var raf=0;
+  function upd(){ raf=0; var b=xt.getBoundingClientRect(), t=xt.querySelectorAll('.xp-tab'); if(!t.length) return;
+    var l=Infinity, r=-Infinity; for(var i=0;i<t.length;i++){ var q=t[i].getBoundingClientRect(); if(q.left<l) l=q.left; if(q.right>r) r=q.right; }
+    xt.classList.toggle('xh-l', l < b.left-2); xt.classList.toggle('xh-r', r > b.right+2); }
+  function q(){ if(!raf) raf=requestAnimationFrame(upd); }
+  xt.addEventListener('scroll',q,{passive:true}); window.addEventListener('resize',q);
+  new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  setTimeout(upd,300);
+})();
+
 </script>
 <script>
 (function(){
@@ -2447,6 +2472,7 @@ Midnight Praises</span>
 "Watch":"شاهد","Livestream of every Liturgy":"بث مباشر لكل قداس",
 "Our church on Route 34":"كنيستنا على طريق 34",
 "· drag to turn, scroll to zoom, or step inside":"· اسحب للتدوير، ومرّر للتكبير، أو ادخل إلى الداخل",
+"· drag to turn, pinch to zoom, or step inside":"· اسحب للتدوير، وقرّب بإصبعين للتكبير، أو ادخل إلى الداخل",
 "Shepherds of Saint Mina’s flock":"رعاة رعية مارمينا","Our fathers":"آباؤنا الكهنة",
 "Fr. Abraam Georgy":"القمص أبرآم جورجي","Hegumen":"قمص","Fr. Abraham Wassef":"القس أبراهام واصف","Presbyter":"قس",
 "Fr. Mina Gerges":"القس مينا جرجس","Fr. Anastasi Ibrahim":"القس أنسطاسي إبراهيم",
