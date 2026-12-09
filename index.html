@@ -308,6 +308,8 @@ html.ar .today-tag{font-size:13px!important;margin-left:0;margin-right:8px}
 /* Church office list: on wide screens it lines up with the four page columns above it (title under Worship, requests under the other three) */
 @media (min-width:901px){#office{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px!important}#office>div{grid-column:1}#office>ul{grid-column:2/-1;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-self:start}#office>ul>li:last-child{grid-column:span 2!important}}
 #feast-count{text-wrap:balance}
+/* touch screens: the language switch is a full-size target like Menu beside it */
+@media (pointer:coarse){.langbtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
