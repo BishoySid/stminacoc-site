@@ -298,6 +298,10 @@ html.ar footer div[style*="flex-direction:column"]>a[href^="mailto:"]{direction:
 @media (max-width:400px){.brand-name{font-size:18px!important;line-height:1.1}.langbtn-m{padding:8px 9px!important}.brand svg{width:38px!important;height:38px!important}.mnav summary{min-width:48px;padding:4px 6px}}
 /* Arabic: the open menu says Close in Arabic too */
 html.ar .mnav[open] summary span::after{content:"إغلاق"}
+/* Arabic: eyebrows lose their capitals and letter-spacing in Arabic script, so at 13px they read as fine print. One step up */
+html.ar main [style*="text-transform:uppercase"][style*="font-size:13px"]:not(.tag),html.ar .xp-eyebrow,html.ar .fathers [style*="text-transform:uppercase"]{font-size:15px!important}
+html.ar #text-join p[style*="font-size:13px"]{font-size:14px!important}
+html.ar .today-tag{font-size:13px!important;margin-left:0;margin-right:8px}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
