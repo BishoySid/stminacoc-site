@@ -307,6 +307,7 @@ html.ar .today-tag{font-size:13px!important;margin-left:0;margin-right:8px}
 @media (min-width:701px) and (max-width:767px){#explore .xp-tab{font-size:18px;padding:8px 6px 10px}}
 /* Church office list: on wide screens it lines up with the four page columns above it (title under Worship, requests under the other three) */
 @media (min-width:901px){#office{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px!important}#office>div{grid-column:1}#office>ul{grid-column:2/-1;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-self:start}#office>ul>li:last-child{grid-column:span 2!important}}
+#feast-count{text-wrap:balance}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -2781,6 +2782,8 @@ Midnight Praises</span>
   if (rows.length>2){
     var ti=-1; rows.forEach(function(r,k){ if(r.classList.contains('today')) ti=k; });
     var keep = ti<0 ? [0,1] : [ti,(ti+1)%rows.length];
+    // Sunday's Liturgies are what most visitors look for, so Sunday stays in view too
+    var sun=-1; rows.forEach(function(r,k){ if(r.id==='svc-sun' || /^\s*Sunday/.test(r.textContent)) { if(sun<0) sun=k; } }); if (sun>=0 && keep.indexOf(sun)<0) keep.unshift(sun);
     rows.forEach(function(r,k){ if(keep.indexOf(k)<0) r.classList.add('xp-rest'); });
     foldBtn(worship, 'See the whole week', rows[rows.length-1].parentNode);
   }
