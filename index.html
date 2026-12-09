@@ -312,6 +312,8 @@ html.ar .today-tag{font-size:13px!important;margin-left:0;margin-right:8px}
 @media (pointer:coarse){.langbtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 /* keyboard focus: the language switch gets the same gold ring as every other control, not only a colour change */
 .langbtn:focus-visible,.agp-open-btn:focus-visible{outline:3px solid #B8862B!important;outline-offset:3px}
+/* print: no on-screen-only buttons; keep the weekly verse with its heading */
+@media print{.langbtn,.to-top,.xp-more{display:none!important}#week-verse,#office{break-inside:avoid}h2,h3{break-after:avoid}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
