@@ -1573,8 +1573,8 @@ Midnight Praises</span>
   // Texts load lazily from assets/agpeya-data.js (built by agpeya/tools/build_data.py).
   if (window.__agpeyaRoom) return; window.__agpeyaRoom = true;
   var D = null, root = null, st = {hour: null, lang: 'en', size: 1, lit: false, open: false};
-  try { var sv = JSON.parse(localStorage.getItem('agpeya-prefs') || '{}'); if (sv.lang) st.lang = sv.lang; if (sv.size) st.size = sv.size; } catch(e) {}
-  function save(){ try { localStorage.setItem('agpeya-prefs', JSON.stringify({lang: st.lang, size: st.size})); } catch(e) {} }
+  try { var sv = JSON.parse(localStorage.getItem('agpeya-prefs') || '{}'); if (sv.lang) { st.lang = sv.lang; st.chosen = true; } if (sv.size) st.size = sv.size; } catch(e) {}
+  function save(){ try { localStorage.setItem('agpeya-prefs', JSON.stringify({lang: st.chosen ? st.lang : undefined, size: st.size})); } catch(e) {} }
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- current hour in Holmdel ----
@@ -1933,6 +1933,8 @@ Midnight Praises</span>
     root.querySelectorAll('.agp-hours .agp-btn').forEach(function(b){ var on=b.dataset.h===st.hour; b.setAttribute('aria-pressed', on?'true':'false'); if(on && b.scrollIntoView) try{ b.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} });
     root.querySelectorAll('.agp-seg [data-l]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l===st.lang?'true':'false'); });
     var sh=isSingle(); root.querySelector('.agp-prev').textContent=sh?'‹':ui('prev'); root.querySelector('.agp-next').textContent=sh?'›':ui('next');
+    // on phones the buttons show only an arrow: give them their words for screen readers
+    ['prev','next'].forEach(function(k){ var e=root.querySelector('.agp-'+k); if(sh) e.setAttribute('aria-label', ui(k).replace(/[‹›]/g,'').trim()); else e.removeAttribute('aria-label'); });
     setLit(st.lit, true); applySky(); track();
     try { history.replaceState(null,'','#agpeya-'+st.hour); } catch(e) {}
   }
@@ -2247,7 +2249,7 @@ Midnight Praises</span>
       '<div class="agp-head"><div class="agp-top"><div class="agp-brand"><span class="agp-eyebrow sub"></span><span class="agp-title">The Agpeya</span></div>'+
       '<button class="agp-btn agp-light-btn" aria-pressed="false">Light the candle</button>'+
       '<span class="agp-seg" role="group" aria-label="Language"><button class="agp-btn" data-l="en">English</button><button class="agp-btn" data-l="ar" lang="ar">العربية</button><button class="agp-btn" data-l="both">Both</button></span>'+
-      '<span class="agp-seg" role="group" aria-label="Text size"><button class="agp-btn agp-sm" aria-label="Smaller text">A−</button><button class="agp-btn agp-lg" aria-label="Larger text">A+</button></span>'+
+      '<span class="agp-seg" role="group" aria-label="Text size"><button class="agp-btn agp-sm" aria-label="A−, smaller text">A−</button><button class="agp-btn agp-lg" aria-label="A+, larger text">A+</button></span>'+
       '<button class="agp-btn agp-x" aria-label="Close the Agpeya">×</button></div>'+
       '<nav class="agp-hours" aria-label="Hours"></nav></div>'+
       '<div class="agp-loading">Preparing the prayers…</div>'+
@@ -2257,7 +2259,7 @@ Midnight Praises</span>
     root.querySelector('.agp-light-btn').onclick=function(){ setLit(!st.lit); };
     var cw=root.querySelector('.agp-candlewrap'); cw.onclick=function(){ setLit(!st.lit); }; cw.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); setLit(!st.lit); } };
     var cv=root.querySelector('.agp-cover'); cv.onclick=openBook; cv.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openBook(); } };
-    root.querySelectorAll('.agp-seg [data-l]').forEach(function(b){ b.onclick=function(){ st.lang=b.dataset.l; save(); if(D && st.open) render(true); else root.querySelectorAll('.agp-seg [data-l]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.l===st.lang?'true':'false'); }); }; });
+    root.querySelectorAll('.agp-seg [data-l]').forEach(function(b){ b.onclick=function(){ st.lang=b.dataset.l; st.chosen=true; save(); if(D && st.open) render(true); else root.querySelectorAll('.agp-seg [data-l]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.l===st.lang?'true':'false'); }); }; });
     root.querySelector('.agp-sm').onclick=function(){ st.size=Math.max(.8,+(st.size-.1).toFixed(2)); root.style.setProperty('--fs',st.size); save(); };
     root.querySelector('.agp-lg').onclick=function(){ st.size=Math.min(1.6,+(st.size+.1).toFixed(2)); root.style.setProperty('--fs',st.size); save(); };
     root.querySelector('.agp-prev').onclick=function(){ step(-1); };
@@ -2318,7 +2320,10 @@ Midnight Praises</span>
   function open(hour){
     fonts(); if(!root) build();
     lastFocus=document.activeElement; root.classList.add('open'); document.documentElement.style.overflow='hidden';
-    st.hour = hour || currentHour(); resetBook(); st.lit=true; setLit(false, true); life=0; t0=0; if(!raf) raf=requestAnimationFrame(frame);
+    st.hour = hour || currentHour();
+    // until someone picks a language in the room, it follows the homepage: Arabic page, Arabic prayers
+    if (!st.chosen) st.lang = document.documentElement.lang==='ar' ? 'ar' : 'en';
+    resetBook(); st.lit=true; setLit(false, true); life=0; t0=0; if(!raf) raf=requestAnimationFrame(frame);
     layout(); applySky();
     root.querySelectorAll('.agp-seg [data-l]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.l===st.lang?'true':'false'); });
     loadData(function(){
