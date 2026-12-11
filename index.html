@@ -285,8 +285,8 @@ main a[style*="border-radius:999px"]:active,header a[style*="border-radius:999px
 @media print{.to-top{display:none!important}}
 /* laptops (1200px+ wide): the whole of Saint Mina, camels included, fits on the first screen under the header; only the right-hand ring needs room for the 3D church card */
 @media (min-width:1200px){.hero-icon{width:min(500px,calc((100vh - 200px) * .643))!important;width:min(500px,calc((100svh - 200px) * .643))!important}
-nav.ring[aria-label="Explore, left"]{padding-bottom:40px!important}
-nav.ring[aria-label="Explore, right"]{padding-bottom:230px!important}}
+nav.ring{padding-bottom:40px!important}
+nav.ring~nav.ring{padding-bottom:230px!important}}
 /* large screens scale the page (body zoom 1.2/1.4/1.8), so the icon's height budget is divided by the same zoom */
 @media (min-width:1800px){.hero-icon{width:min(500px,calc((100vh / 1.2 - 200px) * .643))!important}}
 @media (min-width:2300px){.hero-icon{width:min(500px,calc((100vh / 1.4 - 200px) * .643))!important}}
@@ -314,6 +314,13 @@ html.ar .today-tag{font-size:13px!important;margin-left:0;margin-right:8px}
 .langbtn:focus-visible,.agp-open-btn:focus-visible{outline:3px solid #B8862B!important;outline-offset:3px}
 /* print: no on-screen-only buttons; keep the weekly verse with its heading */
 @media print{.langbtn,.to-top,.xp-more{display:none!important}#week-verse,#office{break-inside:avoid}h2,h3{break-after:avoid}}
+/* no jump while the web fonts arrive: until Cormorant and Source Sans load, the stand-in fonts are scaled to the same widths, so the header no longer starts on two rows and then snaps to one (laptops measured 0.32 layout shift, now near 0) */
+@font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times'),local('Liberation Serif'),local('Tinos');size-adjust:93%;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026}
+@font-face{font-family:'Source Sans Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Arimo');size-adjust:92%;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026}
+html:not(.ar) [style*="Cormorant Garamond"]{font-family:'Cormorant Garamond','Cormorant Fallback',serif!important}
+html:not(.ar) [style*="'Source Sans 3'"],.testbar{font-family:'Source Sans 3','Source Sans Fallback',sans-serif!important}
+/* short laptop screens (720-820px tall): the right-hand medals sit a little closer so the last one's line never slides under the 3D church card (1280x720, and 1366x768 in Arabic, overlapped) */
+@media (min-width:1200px) and (max-height:820px){nav.ring~nav.ring{gap:22px!important}html.ar nav.ring~nav.ring{padding-bottom:270px!important}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -1879,7 +1886,9 @@ Midnight Praises</span>
 '.agp-turns{position:absolute;left:calc(var(--bx) + var(--bw)/2);bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .8s;max-width:96vw}',
 '.agp.isopen .agp-turns{opacity:1}',
 '.agp-turns select{appearance:none;background:rgba(20,14,9,.85);color:#F3E2BC;border:1px solid rgba(201,154,59,.55);border-radius:999px;font:600 14px/1 "Source Sans 3",sans-serif;padding:10px 16px;max-width:42vw;min-width:0}',
-'.agp-loading{position:absolute;left:0;right:0;bottom:30%;text-align:center;color:#C9A866;font-size:20px;z-index:8;pointer-events:none}',
+'.agp-loading{position:absolute;left:0;right:0;bottom:30%;text-align:center;color:#C9A866;font-size:20px;z-index:8;pointer-events:none;padding:0 20px}',
+'.agp-retry{pointer-events:auto;font:inherit;font-size:17px;font-weight:600;color:#1F1A14;background:#F3D58A;border:0;border-radius:999px;padding:10px 20px;min-height:44px;margin-top:10px;cursor:pointer}',
+'.agp-retry:focus-visible{outline:3px solid #F3D58A;outline-offset:3px}',
 /* phones: one page, icons and candle on a strip above */
 '.agp.single .agp-book.closed{transform:none}',
 '.agp.single .agp-boards,.agp.single .agp-book.closed .agp-boards{inset:-8px -8px -10px -8px;clip-path:none}',
@@ -1945,7 +1954,10 @@ Midnight Praises</span>
   var UI = {
     prev:{en:'‹ Turn back',ar:'‹ السابق'}, next:{en:'Turn the page ›',ar:'التالي ›'},
     light:{en:'Light the candle',ar:'أشعل الشمعة'}, snuff:{en:'Snuff the candle',ar:'إطفاء الشمعة'},
-    toc:{en:'In this hour',ar:'في هذه الساعة'}
+    toc:{en:'In this hour',ar:'في هذه الساعة'},
+    loading:{en:'Preparing the prayers…',ar:'جارٍ تحضير الصلوات…'},
+    failed:{en:'The prayers could not load. Please check your connection.',ar:'تعذّر تحميل الصلوات. يُرجى التحقق من الاتصال.'},
+    retry:{en:'Try again',ar:'حاول مرة أخرى'}
   };
   function ui(k){ return UI[k][st.lang==='ar'?'ar':'en']; }
 
@@ -2070,7 +2082,7 @@ Midnight Praises</span>
     // on phones the buttons show only an arrow: give them their words for screen readers
     ['prev','next'].forEach(function(k){ var e=root.querySelector('.agp-'+k); if(sh) e.setAttribute('aria-label', ui(k).replace(/[‹›]/g,'').trim()); else e.removeAttribute('aria-label'); });
     setLit(st.lit, true); applySky(); track();
-    try { history.replaceState(null,'','#agpeya-'+st.hour); } catch(e) {}
+    try { history.replaceState(history.state,'','#agpeya-'+st.hour); } catch(e) {}
   }
   function applySky(){
     var s=SKY[st.hour]||SKY.compline, r=root.style;
@@ -2417,9 +2429,23 @@ Midnight Praises</span>
     var nav=root.querySelector('.agp-hours'), now=currentHour(); nav.innerHTML='';
     D.order.forEach(function(k){ var H=D.hours[k], b=el('button','agp-btn'); b.dataset.h=k; b.innerHTML=esc(k==='none'?'Ninth hour':H.name.en)+' <span lang="ar" style="font-family:Amiri,serif;opacity:.8">'+esc(H.name.ar.replace('صلاة ',''))+'</span>'+(k===now?'<span class="now" title="Now in Holmdel"></span>':''); b.onclick=function(){ if(st.hour===k) return; st.hour=k; if(st.open) turn(1,function(){ render(true); }); }; nav.appendChild(b); });
   }
+  // the prayers load once, on first opening; a slow or failed load never runs a stale callback, and offers a retry
+  var loading=false, pendingCb=null;
   function loadData(cb){
     if (window.AGPEYA){ D=window.AGPEYA; return cb(); }
-    var s=document.createElement('script'); s.src='assets/agpeya-data.js?v=2'; s.onload=function(){ D=window.AGPEYA; cb(); }; s.onerror=function(){ root.querySelector('.agp-loading').textContent='The prayers could not load. Please check your connection and try again.'; }; document.head.appendChild(s);
+    pendingCb=cb;
+    var msg=root.querySelector('.agp-loading'); msg.textContent=ui('loading'); msg.style.display='';
+    if (loading) return; loading=true;
+    var s=document.createElement('script'); s.src='assets/agpeya-data.js?v=2';
+    s.onload=function(){ loading=false; D=window.AGPEYA; var f=pendingCb; pendingCb=null; if (f && root.classList.contains('open')) f(); };
+    s.onerror=function(){
+      loading=false; s.remove();
+      msg.textContent=ui('failed')+' ';
+      var b=el('button','agp-retry'); b.type='button'; b.textContent=ui('retry');
+      b.onclick=function(){ var f=pendingCb; if (f) loadData(f); };
+      msg.appendChild(b); b.focus({preventScroll:true});
+    };
+    document.head.appendChild(s);
   }
   function fonts(){ if (document.getElementById('agp-amiri')) return; var l=document.createElement('link'); l.id='agp-amiri'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap'; document.head.appendChild(l); }
 
@@ -2453,6 +2479,9 @@ Midnight Praises</span>
   var lastFocus=null;
   function open(hour){
     fonts(); if(!root) build();
+    if (root.classList.contains('open')) return; // a double tap opens the room once
+    // the phone's Back button closes the room instead of leaving the site
+    try { if (!(history.state && history.state.agp)) history.pushState({agp:1},'',location.href); } catch(e) {}
     lastFocus=document.activeElement; root.classList.add('open'); document.documentElement.style.overflow='hidden';
     st.hour = hour || currentHour();
     // until someone picks a language in the room, it follows the homepage: Arabic page, Arabic prayers
@@ -2467,23 +2496,29 @@ Midnight Praises</span>
       layout();
       if (st.wantOpen) openBook(); else later(openBook, RM?200:1600);
     });
-    setTimeout(function(){ var c=root.querySelector('.agp-cover'); if(c) c.focus({preventScroll:true}); layout(); }, 60);
+    setTimeout(function(){ var c=root.querySelector('.agp-cover'); if(c && !root.querySelector('.agp-retry')) c.focus({preventScroll:true}); layout(); }, 60);
   }
-  function close(){
+  function close(fromHistory){
+    if (!root || !root.classList.contains('open')) return;
     root.classList.remove('open'); document.documentElement.style.overflow=''; cancelAnimationFrame(raf); raf=0; timers.forEach(clearTimeout); timers=[];
-    try { if (/^#agpeya/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); } catch(e) {}
+    try {
+      if (fromHistory!==true && history.state && history.state.agp) history.back(); // drop the entry the room added
+      else if (/^#agpeya/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search);
+    } catch(e) {}
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  window.addEventListener('popstate', function(e){ if (!(e.state && e.state.agp)) close(true); });
   window.openAgpeya = open;
   open._dbg = {wax: WAX, gust: function(g){ gust=g; }, smoke: function(){ return [smoke.length, life, root._out, root._t]; }};
 
   // ---- entry points: the old book beside Saint Mina's icon, and the date card's "Pray the hour" line ----
   function hook(){
     var s=document.createElement('style'); s.textContent=CSS_ENTRY; document.head.appendChild(s);
-    var ring=document.querySelector('nav.ring[aria-label="Explore, left"]');
+    // the first ring is the left one; its label may already be in Arabic when the visitor arrives on the Arabic page
+    var ring=document.querySelector('nav.ring');
     if (ring && !ring.querySelector('.agp-entry')){
       var e=el('button','agp-entry medal','<span class="bk" aria-hidden="true">'+CROSS.replace(/agpG/g,'agpG3')+'</span><span><span class="mt">The Agpeya</span><span class="ms">Pray the hour with us now</span></span>');
-      e.type='button'; e.setAttribute('aria-label','Open the Agpeya and pray the hour'); e.style.marginRight='96px';
+      e.type='button'; e.style.marginRight='96px';
       e.onclick=function(){ open(currentHour()); };
       ring.insertBefore(e, ring.firstChild);
     }
@@ -2563,7 +2598,11 @@ Midnight Praises</span>
   tt.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   tt.addEventListener('click',function(e){ e.preventDefault(); var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top:0,behavior:rm?'auto':'smooth'}); var br=document.querySelector('a.brand'); if(br) br.focus({preventScroll:true}); });
   document.body.appendChild(tt);
-  var shown=false; function chk(){ var s=(window.scrollY||0)>1400; if(s!==shown){ shown=s; tt.classList.toggle('on',s); } }
+  // on phones it would sit on top of the text being read, so there it appears only when the visitor scrolls back up
+  var shown=false, lastY=window.scrollY||0, narrow=window.matchMedia&&matchMedia('(max-width:900px)');
+  function chk(){ var y=window.scrollY||0, s=y>1400;
+    if (s && narrow && narrow.matches && document.activeElement!==tt){ if (Math.abs(y-lastY)<8) return; s = y<lastY; }
+    lastY=y; if(s!==shown){ shown=s; tt.classList.toggle('on',s); } }
   window.addEventListener('scroll',chk,{passive:true}); chk();
 })();
 
@@ -2799,7 +2838,7 @@ Midnight Praises</span>
   }
 
   // labels that only screen readers hear (aria-label), image descriptions (alt) and tooltips (title) follow the language too
-  var A = {"Services today": "مواعيد اليوم", "Main": "القائمة الرئيسية", "Main, mobile": "القائمة الرئيسية", "Menu": "القائمة", "Explore the parish": "تعرّف على الكنيسة", "Explore, left": "تعرّف على الكنيسة، الجهة اليسرى", "Explore, right": "تعرّف على الكنيسة، الجهة اليمنى", "Open the Agpeya and pray the hour": "افتح الأجبية وصلِّ صلاة الساعة", "Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.": "نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة.", "Worship and livestream": "العبادة والبث المباشر", "Visit us": "زُرنا", "Ministries": "الخدمات", "Our Faith": "إيماننا", "Saint Mina, our patron": "مارمينا شفيعنا", "Campus map": "خريطة أرض الكنيسة", "Parish pages": "صفحات الكنيسة", "Back to the top": "العودة إلى أعلى الصفحة", "Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him": "مارمينا يخرج من أيقونته مع جمليه الراكعين: قديس جندي شاب بهالة ذهبية ورداء أحمر، يحمل صليبًا ويرفع يده مرحّبًا، وكنيسته في الصحراء خلفه", "Portrait of Fr. Abraam Georgy": "صورة القمص أبرآم جورجي", "Portrait of Fr. Abraham Wassef": "صورة القس أبراهام واصف", "Portrait of Fr. Mina Gerges": "صورة القس مينا جرجس", "Portrait of Fr. Anastasi Ibrahim": "صورة القس أنسطاسي إبراهيم", "Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him": "أيقونة مارمينا واقفًا بين جملين راكعين، وكنيسته في الصحراء خلفه", "Wall painting of Christ enthroned in glory inside a red and gold mandorla, surrounded by the four living creatures, on a blue sanctuary wall": "رسم جداري للسيد المسيح جالسًا في المجد داخل هالة حمراء وذهبية، تحيط به الأربعة الحيوانات غير المتجسدين، على حائط الهيكل الأزرق", "Icon of the Last Supper above the carved wooden iconostasis, with Psalm 5:7 carved beneath it": "أيقونة العشاء الأخير فوق حامل الأيقونات الخشبي المنحوت، ومنقوش تحتها المزمور 5: 7", "Icon of Saint Barbara holding a cross, a palm and a chalice, with Saint Juliana beside her, in a carved wooden frame": "أيقونة القديسة بربارة تحمل صليبًا وسعفة وكأسًا، وبجانبها القديسة يوليانة، في إطار خشبي منحوت", "Wall painting of the twenty-four elders in white and gold, each holding a censer, on a blue background": "رسم جداري للأربعة والعشرين قسيسًا بثياب بيضاء وذهبية، يحمل كلٌّ منهم مجمرة، على خلفية زرقاء", "Saint Mina, in Coptic": "مارمينا بالقبطية"};
+  var A = {"Services today": "مواعيد اليوم", "Main": "القائمة الرئيسية", "Main, mobile": "القائمة الرئيسية", "Menu": "القائمة", "Explore the parish": "تعرّف على الكنيسة", "Explore, left": "تعرّف على الكنيسة، الجهة اليسرى", "Explore, right": "تعرّف على الكنيسة، الجهة اليمنى", "Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.": "نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة.", "Worship and livestream": "العبادة والبث المباشر", "Visit us": "زُرنا", "Ministries": "الخدمات", "Our Faith": "إيماننا", "Saint Mina, our patron": "مارمينا شفيعنا", "Campus map": "خريطة أرض الكنيسة", "Parish pages": "صفحات الكنيسة", "Back to the top": "العودة إلى أعلى الصفحة", "Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him": "مارمينا يخرج من أيقونته مع جمليه الراكعين: قديس جندي شاب بهالة ذهبية ورداء أحمر، يحمل صليبًا ويرفع يده مرحّبًا، وكنيسته في الصحراء خلفه", "Portrait of Fr. Abraam Georgy": "صورة القمص أبرآم جورجي", "Portrait of Fr. Abraham Wassef": "صورة القس أبراهام واصف", "Portrait of Fr. Mina Gerges": "صورة القس مينا جرجس", "Portrait of Fr. Anastasi Ibrahim": "صورة القس أنسطاسي إبراهيم", "Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him": "أيقونة مارمينا واقفًا بين جملين راكعين، وكنيسته في الصحراء خلفه", "Wall painting of Christ enthroned in glory inside a red and gold mandorla, surrounded by the four living creatures, on a blue sanctuary wall": "رسم جداري للسيد المسيح جالسًا في المجد داخل هالة حمراء وذهبية، تحيط به الأربعة الحيوانات غير المتجسدين، على حائط الهيكل الأزرق", "Icon of the Last Supper above the carved wooden iconostasis, with Psalm 5:7 carved beneath it": "أيقونة العشاء الأخير فوق حامل الأيقونات الخشبي المنحوت، ومنقوش تحتها المزمور 5: 7", "Icon of Saint Barbara holding a cross, a palm and a chalice, with Saint Juliana beside her, in a carved wooden frame": "أيقونة القديسة بربارة تحمل صليبًا وسعفة وكأسًا، وبجانبها القديسة يوليانة، في إطار خشبي منحوت", "Wall painting of the twenty-four elders in white and gold, each holding a censer, on a blue background": "رسم جداري للأربعة والعشرين قسيسًا بثياب بيضاء وذهبية، يحمل كلٌّ منهم مجمرة، على خلفية زرقاء", "Saint Mina, in Coptic": "مارمينا بالقبطية"};
   function attrs(ar){
     var els=document.querySelectorAll('[aria-label],[alt],[title]');
     for (var i=0;i<els.length;i++){ var e=els[i]; if (e.closest('.agp,#agpeya-room,[data-agpeya-room],.langbtn,.testbar')) continue;
@@ -2884,13 +2923,19 @@ Midnight Praises</span>
   // in-page links (header menu, hero medals, footer) open the right tab first
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
-    var id=decodeURIComponent(a.getAttribute('href').slice(1)), k=forTarget(id); if(k<0) return;
-    e.preventDefault(); show(k,false);
-    var el=document.getElementById(id), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var target = (el===P[k][2]||el.closest('section')===P[k][2]&&P[k][2].querySelector('h2')===el) ? wrap : el;
-    target.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+    var id=idOf(a.getAttribute('href')), k=forTarget(id); if(k<0) return;
+    e.preventDefault(); go(id,k,true);
     if (history.replaceState) history.replaceState(null,'','#'+id);
   }, true);
+  function idOf(h){ try { return decodeURIComponent(h.replace(/^#/,'')); } catch(err) { return ''; } }
+  function go(id,k,smooth){
+    show(k,false);
+    var el=document.getElementById(id), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var target = (el===P[k][2]||el.closest('section')===P[k][2]&&P[k][2].querySelector('h2')===el) ? wrap : el;
+    target.scrollIntoView({behavior:(RM||!smooth)?'auto':'smooth',block:'start'});
+  }
+  // a typed or shared address (…#ministries), or Back/Forward between sections, also opens the right tab
+  window.addEventListener('hashchange',function(){ var id=idOf(location.hash), k=forTarget(id); if(k>=0) go(id,k,false); });
 
   // Phones: the week's schedule shows today and the next service day, and the newcomer extras fold away, each behind one button.
   var css2='.xp-more{display:none}'+
@@ -2914,7 +2959,7 @@ Midnight Praises</span>
   }
   var resp=document.getElementById('responses'), belong=document.getElementById('belong'), vbox=resp&&resp.closest('#visit > div, #visit div[style*="border-radius:16px"]');
   if (resp && belong && visit) { var holder=resp.parentNode; foldBtn(visit, 'More for newcomers', holder.querySelector('a[href="#first-visit"]')||resp.previousElementSibling||holder.firstChild); }
-  var start=forTarget(location.hash.slice(1)); show(start<0?0:start, start>=0);
+  var start=forTarget(idOf(location.hash)); show(start<0?0:start, start>=0);
   window.exploreShow=function(name){ for(var k=0;k<P.length;k++) if(P[k][0]===name) show(k,true); };
 })();
 
