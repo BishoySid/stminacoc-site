@@ -1158,8 +1158,12 @@ Midnight Praises</span>
   });
   // ---- South wing: two storeys, gable roof running south
   G = 'ext'; T = 'wing';
-  box(-12, 3, 0, 9, 13, 36, BRICK, function (i) { return i === 0 ? {} : { band: 1, win: i === 2 ? 4 : 7, rows: 2 }; }, ROOF);
+  box(-12, 3, 0, 9, 13, 36, BRICK, function (i) { return i === 0 ? {} : { band: 1, win: i === 2 ? 4 : 7, rows: 2, lowsq: 1 }; }, ROOF);
   gable(-12.5, 3.5, 13, 36.5, 9, 3.6, ROOF, BRICK);
+  // small white roof vents on both slopes (drone banner, Dec 12): ground floor windows square, upper floor arched (lowsq)
+  G = 'roof';
+  [[-8.6, 19], [-8.6, 25], [-0.4, 19], [-0.4, 25]].forEach(function (v) { box(v[0] - 0.35, v[0] + 0.35, 10.4, 11.5, v[1] - 0.35, v[1] + 0.35, '#F1EEE8'); });
+  G = 'ext';
   box(-6, -4.5, 12.6, 13.8, 30, 31.5, '#D98A72');
   dome(-5.25, 13.8, 30.75, 0.9, COPPER, 8, 2, { cross: false });
   // glass-domed rotunda in the east courtyard
@@ -1271,7 +1275,8 @@ Midnight Praises</span>
     icons: ['Icon stands', 'Before the iconostasis, north and south'],
     altar: ['Altar', 'Under a canopy on four columns'],
     sanctuary: ['Sanctuary apse', 'Christ enthroned, the 24 elders in white'],
-    ceiling: ['Dome ceiling', 'Painted blue, ringed with saints']
+    ceiling: ['Dome ceiling', 'Painted blue, ringed with saints'],
+    panto: ['Christ Pantocrator', 'At the top of the dome (details to confirm)']
   };
   // Arabic names, used when the page is switched to Arabic (html.ar / lang="ar")
   var PARTS_AR = {
@@ -1290,30 +1295,31 @@ Midnight Praises</span>
     icons: ['أيقونات أمام حامل الأيقونات', 'شمالًا وجنوبًا'],
     altar: ['المذبح', 'تحت قبة على أربعة أعمدة'],
     sanctuary: ['حنية الهيكل', 'المسيح على العرش والأربعة والعشرون قسيسًا بالأبيض'],
-    ceiling: ['سقف القبة', 'مرسوم بالأزرق وتحيط به صور القديسين']
+    ceiling: ['سقف القبة', 'مرسوم بالأزرق وتحيط به صور القديسين'],
+    panto: ['المسيح ضابط الكل', 'في قمة القبة (التفاصيل للتأكيد)']
   };
   var root = document.documentElement;
   function isAr() { return root.classList.contains('ar') || /^ar\b/i.test(root.lang || ''); }
   function nm(t) { return (isAr() ? PARTS_AR : PARTS)[t]; }
   var ORDER_OUT = ['doors', 'towers', 'dome', 'church', 'altars', 'wing', 'rotunda', 'hall', 'parking'];
-  var ORDER_IN = ['nave', 'rail', 'icono', 'icons', 'altar', 'sanctuary', 'ceiling'];
+  var ORDER_IN = ['nave', 'rail', 'icono', 'icons', 'altar', 'sanctuary', 'ceiling'], ORDER_UP = ['panto', 'ceiling'];
   var sel = null, hover = null, drawn = [], baseLabel = '';
   function partOf(f, back) { return inside && f.g === 'shell' ? (f.t === 'dome' && back ? 'ceiling' : null) : f.t; }
   function inPoly(x, y, P) { var c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) { if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; } return c; }
   function pick(x, y) { for (var i = drawn.length - 1; i >= 0; i--) if (inPoly(x, y, drawn[i].p)) return drawn[i].t; return null; }
   var LBL = {
     en: ['Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside, N to name the parts, L to change the light.',
-      'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar canopy, brass chandeliers and the blue dome ceiling ringed with saints. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside, N to name the parts, L to change the light.', ' Selected: ', ' Light: '],
+      'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar canopy, brass chandeliers and the blue dome ceiling ringed with saints. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside, N to name the parts, L to change the light.', ' Selected: ', ' Light: ', ' Looking up at the dome: Christ Pantocrator in the centre, a ring of saints around him, and the round drum windows. Press U to look down.'],
     ar: ['نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة، وN لتسمية الأجزاء، وL لتغيير الإضاءة.',
-      'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، وقبة المذبح والثريات النحاسية وسقف القبة الأزرق المحاط بالقديسين. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ']
+      'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، وقبة المذبح والثريات النحاسية وسقف القبة الأزرق المحاط بالقديسين. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في الوسط، وحوله دائرة من القديسين، ونوافذ الرقبة المستديرة. اضغط U للنظر إلى أسفل.']
   };
-  function announce() { var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0]; canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + '.'); }
+  function announce() { var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : ''); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + '.'); }
   function select(t) { sel = t; announce(); frame(); }
   function local(e) { var z = canvas.currentCSSZoom || 1, rc = canvas.getBoundingClientRect(); return [(e.clientX - rc.left) / z, (e.clientY - rc.top) / z]; }
 
   // ---- view state (eased toward targets)
   var yaw = 0.95, pitch = 0.5, inside = false, drag = null, raf = null, visible = true;
-  var cur = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1 }, tgt = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1 };
+  var cur = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1, look: 0 }, tgt = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1, look: 0 }, look = false, ubtn = null;
   var YAW0 = 0.95, PITCH0 = 0.5, PMIN = 0.12, PMAX = 1.3, UZMIN = 0.7, UZMAX = 2.6, turning = null, pinch = null, pts = {}, armed = false;
   function clampP(v) { return Math.max(PMIN, Math.min(PMAX, v)); }
   function setZoom(v) { tgt.uz = Math.max(UZMIN, Math.min(UZMAX, v)); kick(); }
@@ -1394,7 +1400,7 @@ Midnight Praises</span>
         var s0 = (w + (o.big ? 0.3 : 0.34)) / n, s1 = (w + (o.big ? 0.7 : 0.66)) / n;
         var t0 = o.big ? 0.2 : 0.18 + r / rows, t1 = o.big ? 0.82 : t0 + 0.55 / rows;
         if (!o.big && rows === 1) { t0 = 0.3; t1 = 0.78; }
-        arch(s0, s1, t0, t1, fill);
+        if (o.lowsq && r === 0) poly([[s0, t0], [s1, t0], [s1, t1 - 0.06], [s0, t1 - 0.06]], fill); else arch(s0, s1, t0, t1, fill);
       }
     }
     if (back && o.saint) { var sc = at(0.5, 0.5), sr = Math.max(0.9, S * k * 0.42); ctx.fillStyle = '#D9B04E'; ctx.beginPath(); ctx.arc(sc[0], sc[1], sr, 0, 2 * PI); ctx.fill(); ctx.fillStyle = '#E5C9A6'; ctx.beginPath(); ctx.arc(sc[0], sc[1], sr * 0.5, 0, 2 * PI); ctx.fill(); }
@@ -1575,6 +1581,55 @@ Midnight Praises</span>
       ctx.lineWidth = Math.max(1, S * 0.3);
       ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke();
     }
+    // "Look up" (Dec 12): inside, a view straight up into the dome: the drum's round windows, the blue ceiling with a ring
+    // of saints and Christ Pantocrator at the top (photos show this; the saints' names and the exact image are to confirm).
+    // Dragging turns the ceiling; zoom works as usual. It fades in and out (instantly with reduced motion).
+    if (cur.look > 0.01) {
+      var la = cur.look, ccx = W / 2, ccy = H * 0.5, R = Math.min(W * 0.46, H * 0.47) * cur.uz * (0.92 + 0.08 * la), rot = -(yaw - YAW0);
+      ctx.save(); ctx.globalAlpha = la;
+      ctx.fillStyle = 'rgb(14,22,44)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(0, 0, W, H, 8); else ctx.rect(0, 0, W, H); ctx.fill();
+      ctx.translate(ccx, ccy); ctx.rotate(rot);
+      ctx.fillStyle = '#D8C7A6'; ctx.beginPath(); ctx.arc(0, 0, R, 0, 2 * PI); ctx.fill();                         // drum wall
+      for (var oc = 0; oc < 20; oc++) { var oa = oc / 20 * 2 * PI, orr = R * 0.93; ctx.fillStyle = lit.n > 0.5 ? 'rgba(40,52,92,.95)' : 'rgba(205,226,246,.95)'; ctx.beginPath(); ctx.arc(orr * Math.cos(oa), orr * Math.sin(oa), Math.max(1, R * 0.045), 0, 2 * PI); ctx.fill(); }
+      ctx.strokeStyle = '#C9A04A'; ctx.lineWidth = Math.max(1, R * 0.025); ctx.beginPath(); ctx.arc(0, 0, R * 0.86, 0, 2 * PI); ctx.stroke();   // gilded cornice
+      var dg = ctx.createRadialGradient(0, 0, R * 0.1, 0, 0, R * 0.85); dg.addColorStop(0, '#3C6BB8'); dg.addColorStop(1, '#1E3B78');
+      ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(0, 0, R * 0.85, 0, 2 * PI); ctx.fill();
+      ctx.strokeStyle = 'rgba(232,198,106,.22)'; ctx.lineWidth = 0.7; ctx.beginPath();
+      for (var rb = 0; rb < 22; rb++) { var ra2 = rb / 22 * 2 * PI; ctx.moveTo(R * 0.34 * Math.cos(ra2), R * 0.34 * Math.sin(ra2)); ctx.lineTo(R * 0.85 * Math.cos(ra2), R * 0.85 * Math.sin(ra2)); }
+      ctx.stroke();
+      for (var sn = 0; sn < 12; sn++) {                                                                            // ring of saints in gold medallions, feet toward the rim
+        var sa2 = sn / 12 * 2 * PI, sr2 = R * 0.6, mr = R * 0.105;
+        ctx.save(); ctx.translate(sr2 * Math.cos(sa2), sr2 * Math.sin(sa2)); ctx.rotate(sa2 - PI / 2);
+        ctx.fillStyle = '#B8913E'; ctx.beginPath(); ctx.arc(0, 0, mr, 0, 2 * PI); ctx.fill();
+        ctx.fillStyle = '#E2BE5E'; ctx.beginPath(); ctx.arc(0, 0, mr * 0.86, 0, 2 * PI); ctx.fill();
+        ctx.fillStyle = ['#8E2A2A', '#2E4E8C', '#3F6B4A', '#F2EEE4'][sn % 4]; ctx.beginPath(); ctx.moveTo(-mr * 0.5, mr * 0.75); ctx.lineTo(mr * 0.5, mr * 0.75); ctx.lineTo(mr * 0.3, -mr * 0.05); ctx.lineTo(-mr * 0.3, -mr * 0.05); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#F3D58A'; ctx.beginPath(); ctx.arc(0, -mr * 0.32, mr * 0.34, 0, 2 * PI); ctx.fill();         // halo
+        ctx.fillStyle = '#D9B48C'; ctx.beginPath(); ctx.arc(0, -mr * 0.32, mr * 0.2, 0, 2 * PI); ctx.fill();          // face
+        ctx.restore();
+      }
+      var pr = R * 0.33;                                                                                           // Christ Pantocrator at the crown
+      ctx.fillStyle = '#9C2E2A'; ctx.beginPath(); ctx.arc(0, 0, pr, 0, 2 * PI); ctx.fill();
+      ctx.fillStyle = '#D9B04E'; ctx.beginPath(); ctx.arc(0, 0, pr * 0.92, 0, 2 * PI); ctx.fill();
+      ctx.fillStyle = '#2E4E8C'; ctx.beginPath(); ctx.moveTo(-pr * 0.78, pr * 0.55); ctx.quadraticCurveTo(-pr * 0.6, -pr * 0.02, -pr * 0.2, -pr * 0.02); ctx.lineTo(pr * 0.2, -pr * 0.02); ctx.quadraticCurveTo(pr * 0.6, -pr * 0.02, pr * 0.78, pr * 0.55); ctx.arc(0, 0, pr * 0.92, PI * 0.19, PI * 0.81); ctx.closePath(); ctx.fill();   // blue mantle
+      ctx.fillStyle = '#A82A2A'; ctx.beginPath(); ctx.moveTo(-pr * 0.2, -pr * 0.02); ctx.lineTo(pr * 0.2, -pr * 0.02); ctx.lineTo(pr * 0.12, pr * 0.9); ctx.lineTo(-pr * 0.16, pr * 0.9); ctx.closePath(); ctx.fill();   // red tunic
+      ctx.fillStyle = '#F3D58A'; ctx.beginPath(); ctx.arc(0, -pr * 0.35, pr * 0.36, 0, 2 * PI); ctx.fill();       // halo
+      ctx.strokeStyle = '#9C2E2A'; ctx.lineWidth = Math.max(0.8, pr * 0.07); ctx.beginPath(); ctx.moveTo(0, -pr * 0.71); ctx.lineTo(0, -pr * 0.58); ctx.moveTo(-pr * 0.36, -pr * 0.35); ctx.lineTo(-pr * 0.23, -pr * 0.35); ctx.moveTo(pr * 0.36, -pr * 0.35); ctx.lineTo(pr * 0.23, -pr * 0.35); ctx.stroke();   // cross in the halo
+      ctx.fillStyle = '#5A3A24'; ctx.beginPath(); ctx.ellipse(0, -pr * 0.3, pr * 0.2, pr * 0.25, 0, 0, 2 * PI); ctx.fill();   // hair and beard
+      ctx.fillStyle = '#D9B48C'; ctx.beginPath(); ctx.ellipse(0, -pr * 0.36, pr * 0.13, pr * 0.17, 0, 0, 2 * PI); ctx.fill();   // face
+      ctx.fillStyle = '#8E2A2A'; ctx.fillRect(pr * 0.22, pr * 0.12, pr * 0.24, pr * 0.3); ctx.fillStyle = '#E2BE5E'; ctx.fillRect(pr * 0.25, pr * 0.15, pr * 0.18, pr * 0.24);   // Gospel book
+      ctx.fillStyle = '#D9B48C'; ctx.beginPath(); ctx.arc(-pr * 0.3, pr * 0.15, pr * 0.07, 0, 2 * PI); ctx.fill();   // blessing hand
+      if (pr > 22) { ctx.fillStyle = '#6E2A22'; ctx.font = '600 ' + Math.round(pr * 0.17) + 'px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('IC', -pr * 0.58, -pr * 0.4); ctx.fillText('XC', pr * 0.58, -pr * 0.4); ctx.textAlign = 'left'; }
+      ctx.restore();
+      // hotspots for the ceiling view: the whole dome, then Christ on top (picked first)
+      if (la > 0.5) {
+        drawn = []; box2 = null;
+        function circ(r0, t) { var pp = []; for (var ci = 0; ci < 16; ci++) pp.push([ccx + r0 * Math.cos(ci / 16 * 2 * PI), ccy + r0 * Math.sin(ci / 16 * 2 * PI)]); drawn.push({ p: pp, t: t }); if (active === t) box2 = [ccx - r0, ccy - r0, ccx + r0, ccy + r0]; }
+        circ(R, 'ceiling'); circ(pr, 'panto');
+        if (active === 'ceiling') box2 = [ccx - R * 0.6, ccy + R * 0.45, ccx + R * 0.6, ccy + R * 0.75];
+        if (active && active !== 'ceiling' && active !== 'panto') box2 = null;
+        if (active && box2) { ctx.strokeStyle = 'rgba(243,213,138,.9)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ccx, ccy, active === 'panto' ? pr : R * 0.86, 0, 2 * PI); ctx.stroke(); }
+      }
+    } else if (look === false && (active === 'panto')) box2 = null;
     // hotspot label: a small navy tag above the named part, kept inside the card
     var ar = isAr(), FF = ar ? "'Noto Naskh Arabic', 'Amiri', system-ui, sans-serif" : 'system-ui, -apple-system, Segoe UI, sans-serif';
     if (active && box2 && nm(active)) {
@@ -1602,6 +1657,15 @@ Midnight Praises</span>
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 8.5); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#F3D58A'; ctx.textBaseline = 'middle'; if (ar) { ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText(label, bx + bw - 7, by + bh / 2 + 0.5); ctx.direction = 'ltr'; ctx.textAlign = 'left'; } else ctx.fillText(label, bx + 7, by + bh / 2 + 0.5);
     btn = [bx, by, bw, bh];
+    ubtn = null;
+    if (inside) {
+      var ul = ar ? (look ? 'انظر لأسفل' : 'انظر لأعلى') : (look ? '↓ Look down' : 'Look up ↑');
+      var uw = ctx.measureText(ul).width + 14, ux = bx - uw - 5;
+      ctx.fillStyle = 'rgba(14,28,60,.82)'; ctx.strokeStyle = 'rgba(243,213,138,.9)'; ctx.lineWidth = 1;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(ux, by, uw, bh, 8.5); else ctx.rect(ux, by, uw, bh); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#F3D58A'; ctx.textBaseline = 'middle'; if (ar) { ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText(ul, ux + uw - 7, by + bh / 2 + 0.5); ctx.direction = 'ltr'; ctx.textAlign = 'left'; } else ctx.fillText(ul, ux + 7, by + bh / 2 + 0.5);
+      ubtn = [ux, by, uw, bh];
+    }
     // light chip (top left): sun or moon and the Holmdel time, or the chosen light; tap or press L to change
     var ltx = lightText(), night = lit.n > 0.5;
     ctx.font = '600 ' + (ar ? 10.5 : 9.5) + 'px ' + FF;
@@ -1629,7 +1693,7 @@ Midnight Praises</span>
   function step() {
     raf = null;
     var done = true;
-    ['cx', 'cz', 'cy', 'zoom', 'uz'].forEach(function (k) { var d = tgt[k] - cur[k]; if (Math.abs(d) > 0.002) { cur[k] += reduce ? d : d * 0.18; done = false; } else cur[k] = tgt[k]; });
+    ['cx', 'cz', 'cy', 'zoom', 'uz', 'look'].forEach(function (k) { var d = tgt[k] - cur[k]; if (Math.abs(d) > 0.002) { cur[k] += reduce ? d : d * 0.18; done = false; } else cur[k] = tgt[k]; });
     if (turning) {
       var dy = turning.yaw - yaw, dp = turning.pitch - pitch;
       if (Math.abs(dy) + Math.abs(dp) > 0.003 && !reduce) { yaw += dy * 0.18; pitch += dp * 0.18; done = false; } else { yaw = turning.yaw; pitch = turning.pitch; turning = null; }
@@ -1640,8 +1704,9 @@ Midnight Praises</span>
   function kick() { if (!raf) raf = requestAnimationFrame(step); }
   // pointer moves can fire faster than the screen refreshes; draw at most once per frame
   var fr = null; function frame() { if (!fr) fr = requestAnimationFrame(function () { fr = null; draw(); }); }
+  function setLook(v) { look = v && inside; tgt.look = look ? 1 : 0; sel = null; hover = null; announce(); kick(); }
   function setInside(v) {
-    inside = v; sel = null; hover = null;
+    inside = v; sel = null; hover = null; if (!v) { look = false; tgt.look = 0; }
     if (v) { tgt.cx = 0.5; tgt.cz = 0; tgt.cy = 2; tgt.zoom = 1.75; pin = pitch; turning = { yaw: yaw, pitch: Math.max(pitch, 0.7) }; }
     else { tgt.cx = 0; tgt.cz = 21; tgt.cy = 6; tgt.zoom = 1; if (pin !== null && Math.abs(pitch - Math.max(pin, 0.7)) < 0.03) turning = { yaw: yaw, pitch: pin }; pin = null; }
     // aria-label text lives in LBL (English and Arabic)
@@ -1672,6 +1737,7 @@ Midnight Praises</span>
     if (!moved && btn && e && e.clientX !== undefined) {
       var lp = local(e), x = lp[0], y = lp[1], m = e.pointerType === 'touch' ? 12 : 4;
       if (x >= btn[0] - m && x <= btn[0] + btn[2] + m && y >= btn[1] - m && y <= btn[1] + btn[3] + m) setInside(!inside);
+      else if (ubtn && x >= ubtn[0] - m && x <= ubtn[0] + ubtn[2] + m && y >= ubtn[1] - m && y <= ubtn[1] + ubtn[3] + m) setLook(!look);
       else if (lbtn && x >= lbtn[0] - m && x <= lbtn[0] + lbtn[2] + m && y >= lbtn[1] - m && y <= lbtn[1] + lbtn[3] + m) cycleLight();
       else if (rbtn && x >= rbtn[0] - m && x <= rbtn[0] + rbtn[2] + m && y >= rbtn[1] - m && y <= rbtn[1] + rbtn[3] + m) resetView();
       else { var hp = pick(x, y); sel = hp === sel && e.pointerType !== 'mouse' ? null : hp; announce(); }
@@ -1693,11 +1759,13 @@ Midnight Praises</span>
     else if (k === '0' || k === 'r' || k === 'R') { resetView(); e.preventDefault(); return; }
     else if (k === 'i' || k === 'I' || k === 'Enter' || k === ' ') { setInside(!inside); e.preventDefault(); return; }
     else if (k === 'n' || k === 'N') {
-      var ord = inside ? ORDER_IN : ORDER_OUT, ix = ord.indexOf(sel);
+      var ord = inside ? (look ? ORDER_UP : ORDER_IN) : ORDER_OUT, ix = ord.indexOf(sel);
       if (ix < 0) ix = e.shiftKey ? 0 : -1;
       select(ord[(ix + (e.shiftKey ? ord.length - 1 : 1)) % ord.length]);
       e.preventDefault(); return;
     }
+    else if ((k === 'u' || k === 'U') && inside) { setLook(!look); e.preventDefault(); return; }
+    else if (k === 'Escape' && look && !sel) { setLook(false); e.preventDefault(); return; }
     else if (k === 'l' || k === 'L') { cycleLight(); draw(); e.preventDefault(); return; }
     else if (k === 'Escape' && sel) { select(null); e.preventDefault(); return; }
     else return;
