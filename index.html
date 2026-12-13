@@ -4482,6 +4482,8 @@ Midnight Praises</span>
     ' html.uxq-hide .uxq{transform:translateY(110%)}',
     ' body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}',
     ' .to-top{bottom:calc(78px + env(safe-area-inset-bottom))!important}',
+    /* shorter Saint Mina icon on phones in portrait, so the Schedule card shows on the first screen (Bishop, Dec 13) */
+    ' @media (orientation:portrait){#top .hx>.hero-icon{width:min(300px,74vw,max(160px,calc((100vh - 480px) * .643)))!important;width:min(300px,74vw,max(160px,calc((100svh - 480px) * .643)))!important}#top .hero-wrap.hx{padding-top:14px!important}}',
     ' .mnav-panel{max-height:calc(100vh - 150px);overflow-y:auto}',
     ' .mnav-panel a.uxm{display:flex;align-items:center;gap:10px;color:#1E3A6E}',
     ' .mnav-panel a.uxm::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#B8862B}',
