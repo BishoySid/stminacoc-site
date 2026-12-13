@@ -3821,5 +3821,387 @@ Midnight Praises</span>
 })();
 // services:end
 </script>
+<script>
+// kids:start
+// kids.js: "Kids and youth", the second companion card beside Saint Mina (top of the left ring, mirroring Services on the right)
+// and the full-screen children's page it opens (#kids). Self-contained and bilingual (root has skip-ar, Arabic lives here).
+// Weekly times mirror services.js (parish Google Calendar, Dec 2026). Events marked sample:1 are PLACEHOLDERS, not real dates.
+(function(){
+  if (window.__kids) return; window.__kids = true;
+  var TZ='America/New_York', ADDR='Saint Mina Coptic Orthodox Church, 132 Highway 34 South, Holmdel, NJ 07733';
+
+  // ---- age groups (the "who's coming?" picker)
+  var AGES=[
+    ['all',['Everyone','الكل'],['All ages','كل الأعمار']],
+    ['little',['Little ones','الصغار'],['Pre-K and K','الحضانة والروضة']],
+    ['elem',['Grades 1 to 5','الابتدائي'],['Ages 6 to 11','من 6 إلى 11 سنة']],
+    ['middle',['Middle school','الإعدادي'],['Grades 6 to 8','الصفوف 6 إلى 8']],
+    ['high',['High school','الثانوي'],['Grades 9 to 12','الصفوف 9 إلى 12']],
+    ['college',['College','الجامعة'],['18 and up','18 سنة فأكثر']]
+  ];
+  // ---- weekly programs (same names and times as services.js)
+  var P={
+    ss:{g:'book',c:'#3F6B4E',ages:['little','elem'],n:['Sunday School','مدارس الأحد'],a:['Pre-K to 5th grade','من الحضانة إلى الصف الخامس'],
+      d:['Classes right after the Liturgies: Bible stories, the saints, hymns and the life of the Church, taught by the parish servants.','فصول بعد القداسات مباشرة: قصص الكتاب المقدس والقديسين والألحان وحياة الكنيسة، يقدمها خدام الكنيسة.']},
+    kidsbible:{g:'star',c:'#3F6B4E',ages:['little','elem'],n:['Children’s Bible study','دراسة الكتاب للأطفال'],a:['Children','الأطفال'],
+      d:['A Friday evening Bible study for children while their parents attend the meetings.','دراسة للكتاب المقدس للأطفال مساء الجمعة أثناء حضور والديهم الاجتماعات.']},
+    msss:{g:'book',c:'#2F5E7A',ages:['middle'],n:['Middle School Sunday School','مدارس أحد الإعدادي'],a:['Middle school','المرحلة الإعدادية'],
+      d:['Sunday School for middle schoolers, on Saturday evening after Vespers.','مدارس الأحد لطلبة الإعدادي، مساء السبت بعد عشية.']},
+    hsbook:{g:'book',c:'#6B3F7A',ages:['high'],n:['High School book club','نادي القراءة للثانوي'],a:['High school','المرحلة الثانوية'],
+      d:['High schoolers read and talk through a spiritual book together after the Liturgy.','يقرأ طلبة الثانوي كتابًا روحيًا ويتناقشون فيه معًا بعد القداس.']},
+    hsbible:{g:'book',c:'#6B3F7A',ages:['high'],n:['High School Bible study','دراسة الكتاب للثانوي'],a:['High school','المرحلة الثانوية'],
+      d:['A weekly study of the Scriptures for high schoolers.','دراسة أسبوعية للكتاب المقدس لطلبة الثانوي.']},
+    hsyouth:{g:'people',c:'#6B3F7A',ages:['high'],n:['High School youth meeting','اجتماع شباب الثانوي'],a:['High school','المرحلة الثانوية'],
+      d:['A talk, questions and friendship for high schoolers every Friday.','كلمة وأسئلة وصداقة لطلبة الثانوي كل جمعة.']},
+    college:{g:'people',c:'#8A6214',ages:['college'],n:['College fellowship','اجتماع الجامعيين'],a:['College students','طلبة الجامعة'],
+      d:['College students gather for prayer, a talk and fellowship.','يجتمع طلبة الجامعة للصلاة وكلمة روحية وشركة.']},
+    hymns:{g:'note',c:'#8E2A22',ages:['elem','middle','high','college'],n:['Hymns class','فصل الألحان'],a:['All ages','لكل الأعمار'],
+      d:['Learn the Coptic hymns of the Liturgy and the Praises with the cantors. A wonderful first step toward serving as a deacon.','تعلّم الألحان القبطية للقداس والتسبحة مع المرتلين. خطوة جميلة أولى نحو خدمة الشماسية.']}
+  };
+  // [day 0=Sun, start, end (minutes after midnight), program]
+  var W=[[0,660,720,'ss'],[0,660,720,'hsbook'],[3,1140,1200,'hymns'],[5,1140,1190,'kidsbible'],[5,1140,1200,'hsyouth'],[5,1200,1290,'college'],[6,1050,1140,'msss'],[6,1050,1140,'hsbible']];
+  // ---- special events: ALL SAMPLES until the parish gives real dates (y, m 0-based, d)
+  var EV=[
+    {y:2027,m:0,d:6,g:'star',ages:['little','elem','middle'],sample:1,n:['Nativity pageant','حفل الميلاد للأطفال'],ds:['The Sunday School children tell the Nativity story with songs and costumes on the eve of the Feast.','يقدم أطفال مدارس الأحد قصة الميلاد بالترانيم والملابس ليلة العيد.']},
+    {y:2027,m:1,d:13,g:'people',ages:['high','college'],sample:1,n:['Youth winter retreat','خلوة الشباب الشتوية'],ds:['A weekend away for prayer, talks, games and friendship.','عطلة نهاية أسبوع للصلاة والكلمات الروحية والألعاب والصداقة.']},
+    {y:2027,m:3,d:24,g:'note',ages:['elem','middle','high'],sample:1,n:['Hymns and Bible competition','مسابقة الألحان والكتاب المقدس'],ds:['Children and youth prepare hymns and Bible chapters for the diocese competition.','يستعد الأطفال والشباب بالألحان وأسفار الكتاب لمسابقة الإيبارشية.']},
+    {y:2027,m:6,d:12,g:'sun',ages:['little','elem','middle'],sample:1,n:['Vacation Bible School','مدرسة الكتاب الصيفية'],ds:['A week of Bible stories, crafts, hymns and games in the summer.','أسبوع صيفي من قصص الكتاب والأشغال اليدوية والألحان والألعاب.']}
+  ];
+  var VERSE={en:['Thy','word','is','a','lamp','unto','my','feet,','and','a','light','unto','my','path.'],ar:['سراجٌ','لرِجلي','كلامُكَ','ونورٌ','لسبيلي.'],ref:['Psalm 119:105','مزمور 119: 105']};
+  var CARDS=[
+    {q:['Who was Saint Mina?','من هو القديس مينا؟'],a:['A young Egyptian soldier who loved Christ more than anything. He left the army to pray in the desert, then bravely said “I am a Christian” and gave his life for Jesus, around the year 309.','جندي مصري شاب أحبّ المسيح أكثر من كل شيء. ترك الجيش ليصلّي في البرية، ثم قال بشجاعة «أنا مسيحي» وقدّم حياته من أجل يسوع نحو سنة 309.']},
+    {q:['Why the two camels?','لماذا الجملان؟'],a:['When his body was carried home on a camel, the camel knelt down near Alexandria and would not move. Christians understood that God chose that place, so he was buried there and a great church was built.','عندما حُمل جسده على جمل، برك الجمل قرب الإسكندرية ورفض أن يتحرك. ففهم المسيحيون أن الله اختار المكان، فدُفن هناك وبُنيت كنيسة عظيمة.']},
+    {q:['What can I learn from him?','ماذا أتعلّم منه؟'],a:['To be brave and kind, to tell the truth about Jesus, and to pray every day. You can ask Saint Mina to pray for you, just like a big brother.','أن أكون شجاعًا ولطيفًا، وأن أشهد ليسوع بالحق، وأن أصلّي كل يوم. ويمكنك أن تطلب من مار مينا أن يصلّي لأجلك مثل أخ كبير.']}
+  ];
+  var DAYS=[['Sunday','الأحد'],['Monday','الاثنين'],['Tuesday','الثلاثاء'],['Wednesday','الأربعاء'],['Thursday','الخميس'],['Friday','الجمعة'],['Saturday','السبت']];
+  var MON=[['January','يناير'],['February','فبراير'],['March','مارس'],['April','أبريل'],['May','مايو'],['June','يونيو'],['July','يوليو'],['August','أغسطس'],['September','سبتمبر'],['October','أكتوبر'],['November','نوفمبر'],['December','ديسمبر']];
+  var GL={
+    book:'<path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2-2.5-1.8-5-2.2-8-1.2zM12 6.7v13.5"/>',
+    people:'<circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 19c.6-3.4 2.3-5 4.5-5s3.9 1.6 4.5 5M11.5 19c.6-3.4 2.3-5 4.5-5s3.9 1.6 4.5 5"/>',
+    note:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'
+  };
+  // the plaque: Noah's ark on the waves, a dove with an olive branch
+  var ARK='<svg viewBox="0 0 64 64" aria-hidden="true"><g class="kd-dove"><path d="M41 15c3-3 7-3 9-1-3 0-4 1-5 3 2 0 4 1 5 3-4 0-7-1-9-3z" fill="#FBF7EF" stroke="#1E3A6E" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 14l4-1" stroke="#3F6B4E" stroke-width="1.6" stroke-linecap="round"/><circle cx="54.5" cy="12.6" r="1.4" fill="#3F6B4E"/></g>'+
+    '<g class="kd-boat"><path d="M20 30h18v-7l-9-5-9 5z" fill="#C9A04A" stroke="#7E5A12" stroke-width="1.4" stroke-linejoin="round"/><rect x="26.5" y="24" width="5" height="6" rx="1" fill="#7E241D"/><path d="M8 32h48l-6 11H14z" fill="#9E3328" stroke="#6A1E17" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 36.5h40" stroke="#F3D58A" stroke-width="1.2"/></g>'+
+    '<path class="kd-wave" d="M-8 47c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0v17H-8z" fill="#2F5E7A"/><path class="kd-wave2" d="M-12 53c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0v11H-12z" fill="#1E3A6E"/></svg>';
+
+  // ---- time (Holmdel)
+  function dn(y,m,d){ return Math.round(Date.UTC(y,m,d)/864e5); }
+  function ymd(n){ var t=new Date(n*864e5); return [t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()]; }
+  function dow(n){ return ((n+4)%7+7)%7; }
+  function now(){
+    var o={}, x=new Date();
+    try { new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(x).forEach(function(p){o[p.type]=p.value;}); }
+    catch(e){ o={year:x.getFullYear(),month:x.getMonth()+1,day:x.getDate(),hour:x.getHours(),minute:x.getMinutes()}; }
+    var day=dn(+o.year,+o.month-1,+o.day), min=(+o.hour%24)*60+(+o.minute); return {day:day,min:min,t:day*1440+min};
+  }
+  function fits(p){ return st.age==='all' || p.ages.indexOf(st.age)>=0; }
+  function on(n){ var w=dow(n), out=[]; W.forEach(function(r,i){ if (r[0]===w && fits(P[r[3]])) out.push({i:i,day:n,s:r[1],e:r[2],p:P[r[3]],key:r[3]}); }); return out.sort(function(a,b){return a.s-b.s;}); }
+  function nowNext(){
+    var T=now(), live=[], next=null;
+    for (var n=T.day;n<=T.day+8;n++) on(n).forEach(function(o){ var a=n*1440+o.s, b=n*1440+o.e; if (T.t>=a&&T.t<b) live.push(o); else if (a>T.t && (!next || a<next.day*1440+next.s)) next=o; });
+    return {live:live,next:next,T:T};
+  }
+
+  // ---- words
+  var L='en'; function ar(){ return L==='ar'; } function tx(p){ return p?p[ar()?1:0]:''; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function hm(m){ var h=Math.floor(m/60)%24, mm=m%60; return ((h+11)%12+1)+':'+(mm<10?'0':'')+mm; }
+  function mer(m){ var am=(Math.floor(m/60)%24)<12; return ar()?(am?'ص':'م'):(am?'AM':'PM'); }
+  function tm(m){ return hm(m)+' '+mer(m); }
+  function hs(m){ return hm(m).replace(':00',''); }
+  function span(a,b){ return mer(a)===mer(b)?hs(a)+' – '+hs(b)+' '+mer(b):hs(a)+' '+mer(a)+' – '+hs(b)+' '+mer(b); }
+  function until(mins){
+    if (mins<1) return ar()?'يبدأ الآن':'starting now';
+    var d=Math.floor(mins/1440), h=Math.floor(mins%1440/60), m=mins%60;
+    if (ar()){ if (d>=2) return 'بعد '+(d===2?'يومين':d+' أيام'); if (d===1) return 'بعد يوم و'+(h===1?'ساعة':h===2?'ساعتين':h+' ساعات');
+      return 'بعد '+(h?(h===1?'ساعة':h===2?'ساعتين':h+' ساعات')+(m?' و':''):'')+(m?m+' دقيقة':''); }
+    if (d>=2) return 'in '+d+' days'; if (d===1) return 'in 1 day '+h+' h';
+    return ('in '+(h?h+' h ':'')+(m||!h?m+' min':'')).trim();
+  }
+  function whenWord(n,T){ return n===T.day?(ar()?'اليوم':'today'):n===T.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n)]); }
+  function ico(g,c,cls){ return '<svg class="'+(cls||'kdx-g')+'" viewBox="0 0 24 24" aria-hidden="true" style="color:'+c+'"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+GL[g]+'</g></svg>'; }
+
+  // ---- calendar file
+  function pad(x){ return (x<10?'0':'')+x; }
+  function stamp(n,m){ var d=ymd(n); return d[0]+pad(d[1]+1)+pad(d[2])+'T'+pad(Math.floor(m/60)%24)+pad(m%60)+'00'; }
+  function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
+  function ics(list){
+    var z=new Date(), u=z.getUTCFullYear()+pad(z.getUTCMonth()+1)+pad(z.getUTCDate())+'T'+pad(z.getUTCHours())+pad(z.getUTCMinutes())+'00Z';
+    var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Saint Mina Holmdel//Kids and youth//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Saint Mina kids and youth',
+      'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
+      'BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
+    list.forEach(function(x){ o.push('BEGIN:VEVENT','UID:kdx-'+x.key+'-'+x.i+'-'+stamp(x.day,x.s)+'@stminacoc.com','DTSTAMP:'+u,'DTSTART;TZID=America/New_York:'+stamp(x.day,x.s),'DTEND;TZID=America/New_York:'+stamp(x.day,x.e),'RRULE:FREQ=WEEKLY',
+      'SUMMARY:'+icsEsc(x.p.n[0]+' · Saint Mina'),'LOCATION:'+icsEsc(ADDR),'DESCRIPTION:'+icsEsc(x.p.d[0]+'\nTimes can change for feasts and school breaks; see the parish calendar.'),'END:VEVENT'); });
+    o.push('END:VCALENDAR');
+    return o.map(function(l){ var r=[]; while (l.length>74){ r.push(l.slice(0,74)); l=' '+l.slice(74); } r.push(l); return r.join('\r\n'); }).join('\r\n')+'\r\n';
+  }
+  function download(text,file){ var b=new Blob([text],{type:'text/calendar;charset=utf-8'}), a=document.createElement('a'), url=URL.createObjectURL(b); a.href=url; a.download=file; a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1500); }
+
+  // ---- state
+  var st={age:'all',open:null,hid:[],flip:{}};
+  try{ var sa=localStorage.getItem('kdx-age'); if (sa && /^(all|little|elem|middle|high|college)$/.test(sa)) st.age=sa; }catch(e){}
+
+  // ---- styles
+  var css=[
+  '.kdx{max-width:1200px;margin:0 auto;padding:30px 24px 48px;box-sizing:border-box;color:#1F1A14;font-family:"Source Sans 3",sans-serif;font-size:18px;line-height:1.55;font-variant-numeric:lining-nums}',
+  '.kdx *{box-sizing:border-box}',
+  'html.ar .kdx{font-family:"Noto Naskh Arabic","Source Sans 3",sans-serif}',
+  '.kdx-top{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between;color:#F6EFE2;margin-bottom:22px}',
+  '.kdx-top>div:first-child{flex:1 1 420px;min-width:0}',
+  '.kdx-eye{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#F3D58A;font-weight:600}',
+  '.kdx-top h2{margin:4px 0 8px;font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1.05;color:#fff;font-weight:700}',
+  '.kdx-ps{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;font-weight:500;color:#E9DDC4;max-width:600px}',
+  '.kdx-ps span{font-style:normal;font-family:"Source Sans 3",sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#C9A04A;margin-inline-start:8px;white-space:nowrap}',
+  '.kdx-now{flex:0 1 400px;min-width:0;background:rgba(251,247,239,.07);border:1px solid rgba(201,160,74,.6);border-radius:16px;padding:16px 20px;color:#F6EFE2;position:relative;overflow:hidden}',
+  '.kdx-now::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0,rgba(140,200,150,.16),transparent 60%);pointer-events:none}',
+  '.kdx-now .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F3D58A;font-weight:700;display:flex;align-items:center;gap:8px}',
+  '.kdx-now .n{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;line-height:1.1;margin:4px 0 2px;color:#fff}',
+  '.kdx-now .w{font-size:16px;color:#E9DDC4}.kdx-now .w b{color:#fff}',
+  '.kdx-now .acts{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}',
+  '.kdx-pulse{width:9px;height:9px;border-radius:50%;background:#7BC48A;box-shadow:0 0 0 0 rgba(123,196,138,.7);animation:kdxp 1.8s infinite}',
+  '@keyframes kdxp{70%{box-shadow:0 0 0 9px rgba(123,196,138,0)}100%{box-shadow:0 0 0 0 rgba(123,196,138,0)}}',
+  '.kdx-btn{font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;line-height:1.1;border:1.5px solid #B8862B;background:#FBF7EF;color:#1E3A6E}',
+  '.kdx-btn:hover{background:#F3E6C8}.kdx-btn.gold{background:#C9A04A;border-color:#C9A04A;color:#14264A}.kdx-btn.gold:hover{background:#F3D58A}',
+  '.kdx-btn.ghost{background:transparent;color:#F6EFE2;border-color:rgba(243,213,138,.7)}.kdx-btn.ghost:hover{background:rgba(243,213,138,.12)}',
+  '.kdx-btn svg{width:16px;height:16px;flex:none}',
+  '.kdx-btn:focus-visible,.kdx-age:focus-visible,.kdx-prog:focus-visible,.kdx-flip:focus-visible,.kdx-w:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}',
+  '.kdx-ages{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;align-items:center}',
+  '.kdx-ages .lb{color:#F3D58A;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-inline-end:6px}',
+  '.kdx-age{font:inherit;cursor:pointer;border:1.5px solid rgba(243,213,138,.55);background:rgba(251,247,239,.06);color:#F6EFE2;border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:start;transition:transform .15s}',
+  '.kdx-age b{font-size:16px}.kdx-age small{font-size:12.5px;color:#D9CFBD}',
+  '.kdx-age:hover{background:rgba(243,213,138,.14);transform:translateY(-2px)}',
+  '.kdx-age[aria-pressed="true"]{background:#F3D58A;border-color:#F3D58A;color:#14264A}.kdx-age[aria-pressed="true"] small{color:#5B4A2E}',
+  '.kdx-card{background:#FBF7EF;border:1px solid #E4D6BC;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:22px 24px;margin-bottom:22px}',
+  '.kdx-card h3{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-size:30px;color:#1E3A6E;font-weight:700;line-height:1.1}',
+  '.kdx-card .sub{margin:0 0 16px;color:#6B5A3E;font-size:16px}',
+  '.kdx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}',
+  '.kdx-day{background:#fff;border:1px solid #E4D6BC;border-radius:14px;padding:10px 8px 8px;min-height:150px;display:flex;flex-direction:column;gap:6px;min-width:0}',
+  '.kdx-day.kdx-today{border-color:#3F6B4E;box-shadow:0 0 0 2px #3F6B4E inset}',
+  '.kdx-day .dh{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:#5B4A2E;font-size:13px;letter-spacing:.08em;text-transform:uppercase}',
+  '.kdx-day .dh .td{font-size:10px;color:#fff;background:#3F6B4E;border-radius:4px;padding:2px 5px;letter-spacing:.08em}',
+  '.kdx-day .none{color:#8C7B5C;font-size:13.5px;font-style:italic;margin-top:4px}',
+  '.kdx-prog{font:inherit;cursor:pointer;text-align:start;border:0;border-radius:10px;padding:8px 9px;background:var(--c);color:#fff;display:flex;flex-direction:column;gap:2px;line-height:1.2;transition:transform .15s,box-shadow .15s;position:relative}',
+  '.kdx-prog:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.2)}',
+  '.kdx-prog .t{font-size:12.5px;opacity:.9;font-weight:600}.kdx-prog .nm{font-size:15px;font-weight:700}',
+  '.kdx-prog.live::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:8px;height:8px;border-radius:50%;background:#7BC48A;box-shadow:0 0 0 2px #fff}',
+  '.kdx-prog.sel{box-shadow:0 0 0 3px #F3D58A,0 6px 14px rgba(0,0,0,.2)}',
+  '.kdx-det{margin-top:14px;border-top:2px solid #B8862B;padding-top:14px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start}',
+  '.kdx-det .kdx-g{width:40px;height:40px}',
+  '.kdx-det h4{margin:0;font-family:"Cormorant Garamond",serif;font-size:26px;color:#1E3A6E}',
+  '.kdx-det p{margin:4px 0 10px;max-width:680px;color:#3D3426;font-size:16.5px}',
+  '.kdx-det .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#5B4A2E;margin-bottom:10px}.kdx-det .meta b{color:#1F1A14}',
+  '.kdx-det .acts{display:flex;flex-wrap:wrap;gap:8px}',
+  '.kdx-tbc{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8E2A22;border:1px dashed #C98E86;border-radius:4px;padding:1px 6px;vertical-align:2px;margin-inline-start:6px}',
+  '.kdx-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px}',
+  '.kdx-evs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}',
+  '.kdx-ev{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;border:1.5px dashed #D9C7A3;border-radius:14px;padding:10px 12px;background:#fff}',
+  '.kdx-ev .cal{width:62px;border-radius:8px;overflow:hidden;text-align:center;box-shadow:inset 0 0 0 1.5px #C9A04A;background:#FBF7EF}',
+  '.kdx-ev .cal .m{background:#3F6B4E;color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 0}',
+  '.kdx-ev .cal .d{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#1E3A6E;line-height:1.2}',
+  '.kdx-ev .nm{font-weight:700;font-size:17px;line-height:1.25}.kdx-ev .ds{font-size:15px;color:#5B4A2E;line-height:1.35}.kdx-ev .cd{font-size:13px;color:#3F6B4E;font-weight:700}',
+  '.kdx-note{font-size:14px;color:#8E2A22;margin:10px 0 0}',
+  '.kdx-verse{text-align:start;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.45;color:#1E3A6E;font-weight:600;margin:4px 0 10px}',
+  'html.ar .kdx-verse{font-family:"Amiri",serif;font-size:30px}',
+  '.kdx-w{font:inherit;color:inherit;background:none;border:0;padding:0 2px;cursor:default;border-radius:4px}',
+  '.kdx-w.hid{cursor:pointer;color:transparent;background:repeating-linear-gradient(90deg,#E4D6BC 0 100%);border-bottom:2px solid #B8862B;min-width:2.2em}',
+  '.kdx-w.hid:hover{background:#F3E6C8}',
+  '.kdx-vref{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8A6214;font-weight:700}',
+  '.kdx-vacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
+  '.kdx-flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}',
+  '.kdx-flip{font:inherit;cursor:pointer;perspective:900px;border:0;padding:0;background:none;text-align:start;min-height:190px;display:block;width:100%}',
+  '.kdx-flip .in{position:relative;display:block;width:100%;height:100%;min-height:190px;transition:transform .55s ease;transform-style:preserve-3d}',
+  '.kdx-flip[aria-pressed="true"] .in{transform:rotateY(180deg)}',
+  '.kdx-flip .f,.kdx-flip .b{position:absolute;inset:0;border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}',
+  '.kdx-flip .f{background:linear-gradient(160deg,#1E3A6E,#14264A);color:#F3D58A;border:1.5px solid #C9A04A;align-items:center;text-align:center;gap:8px}',
+  '.kdx-flip .f b{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.15}.kdx-flip .f small{color:#D9CFBD;font-size:13px}',
+  'html.ar .kdx-flip .f b{font-family:"Amiri",serif}',
+  '.kdx-flip .b{background:#fff;border:1.5px solid #C9A04A;color:#3D3426;font-size:15px;line-height:1.45;transform:rotateY(180deg);overflow:auto}',
+  '.kdx-par{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:rgba(251,247,239,.07);border:1px solid rgba(201,160,74,.6);border-radius:16px;padding:16px 20px;color:#E9DDC4;font-size:16px}',
+  '.kdx-par b{color:#fff;font-family:"Cormorant Garamond",serif;font-size:24px;display:block}',
+  'html.ar .kdx-par b,html.ar .kdx-top h2,html.ar .kdx-card h3,html.ar .kdx-det h4,html.ar .kdx-now .n{font-family:"Amiri","Cormorant Garamond",serif}',
+  'html.ar .kdx-eye,html.ar .kdx-now .k,html.ar .kdx-ages .lb,html.ar .kdx-day .dh,html.ar .kdx-vref,html.ar .kdx-ev .cal .m{letter-spacing:0}',
+  'html.ar .kdx-ps{font-family:"Amiri",serif;font-style:normal}',
+  '@media (max-width:980px){.kdx-week{grid-template-columns:repeat(4,minmax(0,1fr))}.kdx-grid{grid-template-columns:1fr}}',
+  '@media (max-width:760px){.kdx{padding:66px 14px 40px}.kdx-top h2{font-size:36px}.kdx-ps{font-size:19px}.kdx-now{flex:1 1 100%}',
+  ' .kdx-ages{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:2px 14px 4px;scrollbar-width:none}.kdx-ages::-webkit-scrollbar{display:none}.kdx-age{flex:none}.kdx-ages .lb{display:none}',
+  ' .kdx-card{padding:18px 14px}.kdx-week{grid-template-columns:1fr;gap:8px}.kdx-day{min-height:0}.kdx-day.empty{display:none}',
+  ' .kdx-flips{grid-template-columns:1fr}.kdx-flip,.kdx-flip .in{min-height:160px}.kdx-verse{font-size:25px}}',
+  '@media (prefers-reduced-motion:reduce){.kdx-pulse{animation:none}.kdx-flip .in,.kdx-prog,.kdx-age{transition:none}}',
+  // the entry card beside Saint Mina
+  '.kdx-entry{appearance:none;background:linear-gradient(225deg,rgba(47,94,72,.72),rgba(14,28,60,.62));border:1px solid rgba(201,160,74,.75);border-radius:16px;padding:12px 12px 12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 4px rgba(201,160,74,.08);margin:0 40px 0 0;cursor:pointer;font:inherit;display:flex;flex-direction:row-reverse;align-items:center;gap:16px;text-align:right;color:inherit}',
+  '.kdx-entry .pl{flex:none;position:relative;width:64px;height:76px;border-radius:7px;background:linear-gradient(#FBF7EF 0,#F3E6C8 100%);box-shadow:inset 0 0 0 2px #C9A04A,inset 0 0 0 4px #FBF7EF,inset 0 0 0 5px rgba(184,134,43,.55),0 8px 18px rgba(0,0,0,.45),0 0 26px rgba(160,220,170,.25);overflow:hidden;transition:transform .25s ease}',
+  '.kdx-entry .pl .tp{position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(#4E7F5E,#3F6B4E);color:#F6EFE2;font:700 11px/22px "Source Sans 3",sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;border-bottom:2px solid #C9A04A;z-index:1}',
+  '.kdx-entry .pl svg{position:absolute;left:3px;right:3px;bottom:3px;top:24px;width:calc(100% - 6px);height:calc(100% - 27px);overflow:hidden;border-radius:0 0 5px 5px}',
+  '.kdx-entry .pl .lv{position:absolute;left:6px;bottom:6px;width:9px;height:9px;border-radius:50%;background:#7BC48A;box-shadow:0 0 0 0 rgba(123,196,138,.7);animation:kdxp 1.8s infinite;z-index:1}',
+  '.kd-boat{animation:kdbob 3.2s ease-in-out infinite;transform-origin:32px 40px}',
+  '.kd-wave{animation:kdwave 4s linear infinite}.kd-wave2{animation:kdwave 2.8s linear infinite reverse}',
+  '.kd-dove{animation:kddove 5s ease-in-out infinite}',
+  '@keyframes kdbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}',
+  '@keyframes kdwave{from{transform:translateX(0)}to{transform:translateX(-24px)}}',
+  '@keyframes kddove{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-2px)}}',
+  '.kdx-entry:hover{border-color:#F3D58A}',
+  '.kdx-entry:hover .pl,.kdx-entry:focus-visible .pl{transform:translateY(-3px) rotate(3deg)}',
+  '.kdx-entry:focus-visible{outline:3px solid #F3D58A;outline-offset:6px;border-radius:6px}',
+  '.kdx-entry .mt{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:#F3D58A;line-height:1.1}',
+  '.kdx-entry .ms{font-family:"Source Sans 3",sans-serif;font-size:15px;color:#ECE3CF;line-height:1.35;display:block!important}',
+  '.kdx-entry .ms b{color:#fff;font-weight:600}',
+  '.kdx-entry .go{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C9A04A;margin-top:3px;white-space:nowrap}',
+  '.kdx-entry:hover .mt{text-decoration:underline}',
+  '.kdx-entry>span:last-child{display:flex;flex-direction:column;align-items:flex-end}',
+  'html.ar .kdx-entry{direction:ltr}html.ar .kdx-entry>span:last-child{direction:rtl}html.ar .kdx-entry .mt{font-family:"Amiri",serif}html.ar .kdx-entry .go,html.ar .kdx-entry .pl .tp{letter-spacing:0}',
+  '@media (min-width:901px){nav.ring.kdx-ring{gap:30px!important}}',
+  '@media (max-width:900px){.ring .kdx-entry{grid-column:1/-1;justify-content:center;margin:0 auto 6px!important;flex-direction:row;text-align:left}.ring .kdx-entry>span:last-child{align-items:flex-start}}',
+  '@media (max-width:700px){.ring .kdx-entry{margin:0 auto 10px!important;padding:10px 16px 10px 12px;width:min(100%,360px);justify-content:flex-start}.kdx-entry .mt{font-size:25px}.kdx-entry .ms{font-size:14px}.kdx-entry .pl{width:52px;height:62px}.kdx-entry .pl .tp{height:19px;line-height:19px;font-size:10px}.kdx-entry .pl svg{top:21px;height:calc(100% - 24px)}}',
+  '@media (orientation:landscape) and (max-height:520px) and (max-width:950px){.ring .kdx-entry{margin:0 auto!important}.ring .kdx-entry .ms,.ring .kdx-entry .go{display:none}.ring .kdx-entry .mt{font-size:22px}.ring .kdx-entry .pl{width:42px;height:50px}.ring .kdx-entry .pl .tp{height:16px;line-height:16px;font-size:9px}.ring .kdx-entry .pl svg{top:18px;height:calc(100% - 21px)}}',
+  '@media (prefers-reduced-motion:reduce){.kd-boat,.kd-wave,.kd-wave2,.kd-dove,.kdx-entry .pl .lv{animation:none}.kdx-entry .pl{transition:none}}',
+  '.kdx-full{position:fixed;inset:0;z-index:1000;background:radial-gradient(120% 70% at 50% 0,#2B5A4A,#1E3A6E 45%,#14264A 75%,#0E1C3C);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
+  '.kdx-x{position:fixed;top:14px;right:18px;z-index:2;font:700 15px/1.1 "Source Sans 3",sans-serif;display:inline-flex;align-items:center;gap:8px;background:#FBF7EF;color:#1E3A6E;border:1.5px solid #C9A04A;border-radius:999px;padding:9px 16px 9px 12px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}',
+  '.kdx-x:hover{background:#F3E6C8}.kdx-x:focus-visible{outline:3px solid #F3D58A;outline-offset:3px}',
+  'html.ar .kdx-x{right:auto;left:18px}',
+  'html.ar .kdx-full{direction:rtl}html.ar .kdx-prog .t,html.ar .kdx-ev .cd{direction:rtl}',
+  'html.kdx-lock,html.kdx-lock body{overflow:hidden!important}',
+  '@media print{.kdx-entry{display:none!important}}'
+  ].join('\n');
+  var se=document.createElement('style'); se.id='kdx-css'; se.textContent=css; document.head.appendChild(se);
+
+  var CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></g></svg>';
+  var root=document.createElement('div'); root.className='kdx skip-ar';
+
+  // ---- render the full page
+  function nowCard(x){
+    var h='';
+    if (x.live.length){ var o=x.live[0];
+      h+='<div class="k"><span class="kdx-pulse" aria-hidden="true"></span>'+(ar()?'يحدث الآن':'Happening now')+'</div><div class="n">'+esc(tx(o.p.n))+'</div><div class="w">'+esc(tx(o.p.a))+' · '+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b></div>';
+      h+='<div class="acts"><button type="button" class="kdx-btn ghost" data-pick="'+o.i+'">'+(ar()?'التفاصيل':'Details')+'</button></div>';
+    } else if (x.next){ var n=x.next, ww=whenWord(n.day,x.T);
+      h+='<div class="k">'+(ar()?'التالي لأولادك':'Next for your family')+'</div><div class="n">'+esc(tx(n.p.n))+'</div>';
+      h+='<div class="w"><b>'+ww.charAt(0).toUpperCase()+ww.slice(1)+(ar()?'، ':', ')+tm(n.s)+'</b> · '+esc(tx(n.p.a))+' · <span class="kdx-cd">'+until(n.day*1440+n.s-x.T.t)+'</span></div>';
+      h+='<div class="acts"><button type="button" class="kdx-btn gold" data-ics="'+n.i+'">'+CAL+(ar()?'أضف إلى تقويمي':'Add to my calendar')+'</button><button type="button" class="kdx-btn ghost" data-pick="'+n.i+'">'+(ar()?'التفاصيل':'Details')+'</button></div>';
+    } else h+='<div class="k">'+(ar()?'لا يوجد هذا الأسبوع':'Nothing this week')+'</div><div class="w">'+(ar()?'اختر عمرًا آخر.':'Try another age.')+'</div>';
+    return h;
+  }
+  function render(){
+    L=document.documentElement.classList.contains('ar')?'ar':'en';
+    var x=nowNext(), T=x.T, sun=T.day-dow(T.day), h='';
+    h+='<div class="kdx-top"><div><div class="kdx-eye">'+(ar()?'الأطفال والشباب في كنيسة مار مينا':'Children and youth at Saint Mina')+'</div>';
+    h+='<h2 id="kdx-h">'+(ar()?'الأطفال والشباب':'Kids and youth')+'</h2>';
+    h+='<p class="kdx-ps">'+(ar()?'«دعوا الأولاد يأتون إليّ ولا تمنعوهم، لأن لمثل هؤلاء ملكوت الله»<span>مرقس 10: 14</span>':'“Suffer the little children to come unto me, and forbid them not: for of such is the kingdom of God.”<span>Mark 10:14</span>')+'</p></div>';
+    h+='<div class="kdx-now" role="status" aria-live="polite">'+nowCard(x)+'</div></div>';
+    // ages
+    h+='<div class="kdx-ages" role="group" aria-label="'+(ar()?'اختر العمر':'Choose an age')+'"><span class="lb">'+(ar()?'من سيأتي؟':'Who’s coming?')+'</span>';
+    AGES.forEach(function(a){ h+='<button type="button" class="kdx-age" data-age="'+a[0]+'" aria-pressed="'+(st.age===a[0])+'"><b>'+tx(a[1])+'</b><small>'+tx(a[2])+'</small></button>'; });
+    h+='</div>';
+    // week board
+    h+='<div class="kdx-card"><h3>'+(ar()?'كل أسبوع':'Every week')+'</h3><p class="sub">'+(ar()?'اضغط على أي فصل لترى ما يحدث فيه وتضيفه إلى تقويمك.':'Tap a class to see what happens there and add it to your calendar.')+'</p><div class="kdx-week">';
+    var sel=null;
+    for (var k=0;k<7;k++){ var n=sun+k, list=on(n), today=n===T.day;
+      h+='<div class="kdx-day'+(today?' kdx-today':'')+(list.length?'':' empty')+'"><div class="dh"><span>'+tx(DAYS[k])+'</span>'+(today?'<span class="td">'+(ar()?'اليوم':'Today')+'</span>':'')+'</div>';
+      if (!list.length) h+='<div class="none">'+(ar()?'لا شيء':'Free day')+'</div>';
+      list.forEach(function(o){ var lv=T.t>=n*1440+o.s&&T.t<n*1440+o.e; if (st.open===o.i) sel=o;
+        h+='<button type="button" class="kdx-prog'+(lv?' live':'')+(st.open===o.i?' sel':'')+'" style="--c:'+o.p.c+'" data-pick="'+o.i+'" aria-expanded="'+(st.open===o.i)+'"><span class="t">'+span(o.s,o.e)+'</span><span class="nm">'+esc(tx(o.p.n))+'</span></button>'; });
+      h+='</div>';
+    }
+    h+='</div>';
+    if (sel){ h+='<div class="kdx-det" id="kdx-det">'+ico(sel.p.g,sel.p.c)+'<div><h4>'+esc(tx(sel.p.n))+'</h4><p>'+esc(tx(sel.p.d))+'</p>';
+      h+='<div class="meta"><span>'+(ar()?'متى: ':'When: ')+'<b>'+(ar()?'كل ':'Every ')+tx(DAYS[dow(sel.day)])+(ar()?'، ':', ')+span(sel.s,sel.e)+'</b></span><span>'+(ar()?'لمن: ':'Who: ')+'<b>'+esc(tx(sel.p.a))+'</b></span><span>'+(ar()?'أين: ':'Where: ')+'<b>'+(ar()?'مبنى الكنيسة':'At the church')+'</b><span class="kdx-tbc">'+(ar()?'القاعة تُحدد لاحقًا':'Room to be confirmed')+'</span></span></div>';
+      h+='<div class="acts"><button type="button" class="kdx-btn gold" data-ics="'+sel.i+'">'+CAL+(ar()?'أضف إلى تقويمي':'Add to my calendar')+'</button><button type="button" class="kdx-btn" data-close-det>'+(ar()?'إخفاء':'Hide')+'</button></div></div></div>'; }
+    h+='</div>';
+    // events + verse
+    h+='<div class="kdx-grid"><div class="kdx-card"><h3>'+(ar()?'قريبًا للأطفال':'Coming up for kids')+'</h3><p class="sub">'+(ar()?'رحلات وحفلات ومسابقات على مدار السنة.':'Feasts, retreats and competitions through the year.')+'</p><ul class="kdx-evs">';
+    var evs=EV.filter(function(e){ return (st.age==='all'||e.ages.indexOf(st.age)>=0) && dn(e.y,e.m,e.d)>=T.day; });
+    if (!evs.length) h+='<li class="kdx-ev"><span></span><span class="ds">'+(ar()?'لا توجد أحداث لهذا العمر بعد.':'No events for this age yet.')+'</span></li>';
+    evs.forEach(function(e){ var dd=dn(e.y,e.m,e.d)-T.day;
+      h+='<li class="kdx-ev"><span class="cal" aria-hidden="true"><span class="m" style="display:block">'+tx(MON[e.m]).slice(0,ar()?20:3)+'</span><span class="d" style="display:block">'+e.d+'</span></span><span><span class="nm">'+esc(tx(e.n))+'</span>'+(e.sample?'<span class="kdx-tbc">'+(ar()?'مثال':'Sample')+'</span>':'')+'<span class="ds" style="display:block">'+esc(tx(e.ds))+'</span><span class="cd">'+(dd===0?(ar()?'اليوم!':'Today!'):until(dd*1440))+'</span></span></li>'; });
+    h+='</ul><p class="kdx-note">'+(ar()?'هذه الأحداث أمثلة لعرض الشكل فقط، وليست مواعيد حقيقية بعد.':'These events are samples to show the layout. They are not real dates yet.')+'</p></div>';
+    var words=ar()?VERSE.ar:VERSE.en;
+    h+='<div class="kdx-card"><h3>'+(ar()?'آية الأسبوع':'Memory verse')+'</h3><p class="sub">'+(ar()?'احفظها مع عائلتك: أخفِ كلمة، ثم حاول أن تقولها.':'Learn it with your family: hide a word, then try to say it.')+'</p>';
+    h+='<div class="kdx-verse" lang="'+(ar()?'ar':'en')+'">'; words.forEach(function(w,i){ var hd=st.hid.indexOf(i)>=0; h+=(hd?'<button type="button" class="kdx-w hid" data-w="'+i+'" aria-label="'+(ar()?'كلمة مخفية، اضغط لإظهارها':'Hidden word, tap to show')+'">'+esc(w)+'</button>':'<span class="kdx-w">'+esc(w)+'</span>')+' '; });
+    h+='</div><div class="kdx-vref">'+tx(VERSE.ref)+'</div><div class="kdx-vacts"><button type="button" class="kdx-btn gold" data-hide>'+(ar()?'أخفِ كلمة':'Hide a word')+'</button><button type="button" class="kdx-btn" data-show>'+(ar()?'أظهر الكل':'Show all')+'</button></div></div></div>';
+    // Saint Mina for kids
+    h+='<div class="kdx-card"><h3>'+(ar()?'مار مينا للأطفال':'Saint Mina for kids')+'</h3><p class="sub">'+(ar()?'اقلب البطاقات لتعرف قصته.':'Flip the cards to learn his story.')+'</p><div class="kdx-flips">';
+    CARDS.forEach(function(c,i){ var f=!!st.flip[i]; h+='<button type="button" class="kdx-flip" data-flip="'+i+'" aria-pressed="'+f+'"><span class="in"><span class="f"'+(f?' aria-hidden="true"':'')+'>'+ico('star','#F3D58A','kdx-g')+'<b>'+esc(tx(c.q))+'</b><small>'+(ar()?'اضغط لتقلب':'Tap to flip')+'</small></span><span class="b"'+(f?'':' aria-hidden="true"')+'>'+esc(tx(c.a))+'</span></span></button>'; });
+    h+='</div></div>';
+    // parents
+    h+='<div class="kdx-par"><div><b>'+(ar()?'للآباء والأمهات':'For parents')+'</b>'+(ar()?'عائلة جديدة؟ سجّل عائلتك في الكنيسة ليلتحق أولادك بمدارس الأحد. للأسئلة: ':'New family? Register with the parish so your children can join Sunday School. Questions: ')+'<a href="tel:+17323321052" style="color:#F3D58A">(732) 332-1052</a> · <a href="mailto:info@saintminas.org" style="color:#F3D58A">info@saintminas.org</a></div>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="kdx-btn gold" data-icsall>'+CAL+(ar()?'أضف كل الفصول':'Add all classes')+'</button><a class="kdx-btn ghost" href="#visit">'+(ar()?'زيارتك الأولى':'Your first visit')+'</a></div></div>';
+    root.innerHTML=h;
+  }
+  function byI(i){ var T=now(), sun=T.day-dow(T.day); for (var k=0;k<7;k++){ var f=on(sun+k).filter(function(o){return o.i===i;})[0]; if (f) return f; } var x=nowNext(); return x.next&&x.next.i===i?x.next:null; }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('[data-age],[data-pick],[data-ics],[data-icsall],[data-hide],[data-show],[data-w],[data-flip],[data-close-det]'); if (!b) return;
+    if (b.hasAttribute('data-age')){ st.age=b.getAttribute('data-age'); st.open=null; try{localStorage.setItem('kdx-age',st.age);}catch(x){} render(); var f=root.querySelector('[data-age="'+st.age+'"]'); if (f) f.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-pick')){ var i=+b.getAttribute('data-pick'); st.open = (st.open===i && b.classList.contains('kdx-prog'))?null:i; render(); var d=root.querySelector('#kdx-det'); if (d){ d.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } var s=root.querySelector('.kdx-prog.sel'); if (s) s.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-close-det')){ var was=st.open; st.open=null; render(); var p=root.querySelector('[data-pick="'+was+'"].kdx-prog'); if (p) p.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-ics')){ var o=byI(+b.getAttribute('data-ics')); if (o) download(ics([o]),'saint-mina-'+o.key+'.ics'); return; }
+    if (b.hasAttribute('data-icsall')){ var T=now(), sun=T.day-dow(T.day), all=[]; for (var k=0;k<7;k++) all=all.concat(on(sun+k)); download(ics(all),'saint-mina-kids-and-youth.ics'); return; }
+    var words=ar()?VERSE.ar:VERSE.en;
+    if (b.hasAttribute('data-hide')){ var left=[]; for (var w=0;w<words.length;w++) if (st.hid.indexOf(w)<0) left.push(w); if (left.length) st.hid.push(left[Math.floor(Math.random()*left.length)]); render(); var hb=root.querySelector('[data-hide]'); if (hb) hb.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-show')){ st.hid=[]; render(); var sb=root.querySelector('[data-show]'); if (sb) sb.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-w')){ var wi=+b.getAttribute('data-w'); st.hid=st.hid.filter(function(q){return q!==wi;}); render(); var hb2=root.querySelector('[data-hide]'); if (hb2) hb2.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-flip')){ var fi=+b.getAttribute('data-flip'); st.flip[fi]=!st.flip[fi]; render(); var fb=root.querySelector('[data-flip="'+fi+'"]'); if (fb) fb.focus({preventScroll:true}); }
+  });
+
+  // ---- the entry card beside Saint Mina
+  var ent=document.createElement('button'); ent.type='button'; ent.className='kdx-entry medal skip-ar';
+  function entry(){
+    L=document.documentElement.classList.contains('ar')?'ar':'en';
+    var keep=st.age; st.age='all'; var x=nowNext(); st.age=keep; var h='';
+    h+='<span class="pl" aria-hidden="true"><span class="tp">'+(ar()?'أطفال':'Kids')+'</span>'+ARK+(x.live.length?'<span class="lv"></span>':'')+'</span><span>';
+    h+='<span class="mt">'+(ar()?'الأطفال والشباب':'Kids and youth')+'</span>';
+    if (x.live.length) h+='<span class="ms">'+(ar()?'الآن: ':'Now: ')+'<b>'+esc(tx(x.live[0].p.n))+'</b></span>';
+    else if (x.next){ var n=x.next; h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.p.n))+'</b>'+(ar()?'، ':', ')+whenWord(n.day,x.T)+' '+tm(n.s)+'</span>'; }
+    h+='<span class="go">'+(ar()?'الفصول والأعمار والأحداث':'Classes and events')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></span></span>';
+    if (ent.innerHTML!==h) ent.innerHTML=h;
+  }
+  var rings=document.querySelectorAll('nav.ring'), leftRing=rings[0];
+  function place(){ if (!leftRing) return; var sv=leftRing.querySelector(':scope > .svx-entry');
+    if (sv){ if (sv.nextSibling!==ent) leftRing.insertBefore(ent, sv.nextSibling); }
+    else if (leftRing.firstChild!==ent) leftRing.insertBefore(ent, leftRing.firstChild); }
+  if (leftRing) leftRing.classList.add('kdx-ring');
+
+  var full=null, lastFocus=null;
+  function openFull(push){
+    if (full) return; lastFocus=document.activeElement;
+    full=document.createElement('div'); full.className='kdx-full'; full.setAttribute('role','dialog'); full.setAttribute('aria-modal','true'); full.setAttribute('aria-labelledby','kdx-h');
+    var x=document.createElement('button'); x.type='button'; x.className='kdx-x skip-ar'; x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'+(ar()?'إغلاق':'Close');
+    x.onclick=function(){ closeFull(); };
+    full.appendChild(x); full.appendChild(root); document.body.appendChild(full);
+    document.documentElement.classList.add('kdx-lock');
+    if (push!==false){ try{ history.pushState({kdx:1},'',location.pathname+location.search+'#kids'); }catch(e){} }
+    render(); x.focus({preventScroll:true});
+  }
+  function closeFull(fromPop){
+    if (!full) return; full.remove(); full=null; document.documentElement.classList.remove('kdx-lock');
+    if (!fromPop){ if (history.state&&history.state.kdx) history.back(); else if (location.hash==='#kids') history.replaceState(history.state,'',location.pathname+location.search); }
+    if (lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  ent.addEventListener('click',function(){ openFull(); });
+  window.addEventListener('popstate',function(){ if (full && !(history.state&&history.state.kdx)) closeFull(true); });
+  window.addEventListener('hashchange',function(){ if (location.hash==='#kids' && !full){ try{ history.replaceState({kdx:1},'',location.pathname+location.search+'#kids'); }catch(e){} openFull(false); } });
+  document.addEventListener('keydown',function(e){
+    if (!full) return;
+    if (e.key==='Escape'){ e.preventDefault(); closeFull(); return; }
+    if (e.key==='Tab'){ var f=[].slice.call(full.querySelectorAll('button:not([disabled]),a[href]')).filter(function(n){ return n.offsetParent!==null; }); if (!f.length) return;
+      if (e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); } else if (!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
+  });
+  root.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if (a&&full){ var hh=a.getAttribute('href'); closeFull(); setTimeout(function(){ location.hash=hh; },60); e.preventDefault(); } },true);
+  window.openKids=openFull;
+  // "Sunday School" links elsewhere on the page can open this too
+  [].slice.call(document.querySelectorAll('a[href*="services/sunday-school"]')).forEach(function(a){ a.addEventListener('click',function(e){ if (e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); openFull(); }); });
+
+  entry(); place();
+  setTimeout(place,0); if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(place,0); }); window.addEventListener('load',function(){ setTimeout(place,0); });
+  var mq=window.matchMedia?matchMedia('(max-width:700px)'):null; if (mq){ var pl=function(){ setTimeout(place,0); }; if (mq.addEventListener) mq.addEventListener('change',pl); else mq.addListener(pl); }
+  if (location.hash==='#kids'){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({kdx:1},'',location.pathname+location.search+'#kids'); }catch(e){} openFull(false); }
+  new MutationObserver(function(){ var l=document.documentElement.classList.contains('ar')?'ar':'en'; if (l!==L){ st.hid=[]; entry(); if (full) render(); } }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  var lastMin=now().t;
+  setInterval(function(){ var t=now().t; if (t===lastMin||document.hidden) return; lastMin=t; entry();
+    if (full){ if (root.contains(document.activeElement)){ var cd=root.querySelector('.kdx-cd'), x=nowNext(); if (cd&&x.next) cd.textContent=until(x.next.day*1440+x.next.s-x.T.t); } else render(); } },20000);
+})();
+// kids:end
+</script>
 </body>
 </html>
