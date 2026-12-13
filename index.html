@@ -4201,7 +4201,8 @@ Midnight Praises</span>
     if (ent.innerHTML!==h) ent.innerHTML=h;
   }
   var rings=document.querySelectorAll('nav.ring'), leftRing=rings[0];
-  function place(){ if (!leftRing) return; var sv=leftRing.querySelector(':scope > .svx-entry');
+  // once another script has moved the card out of the hero ring (e.g. a hero layout), leave it where it is
+  function place(){ if (!leftRing || (ent.parentNode && !(ent.parentNode.matches && ent.parentNode.matches('nav.ring')))) return; var sv=leftRing.querySelector(':scope > .svx-entry');
     if (sv){ if (sv.nextSibling!==ent) leftRing.insertBefore(ent, sv.nextSibling); }
     else if (leftRing.firstChild!==ent) leftRing.insertBefore(ent, leftRing.firstChild); }
   if (leftRing) leftRing.classList.add('kdx-ring');
