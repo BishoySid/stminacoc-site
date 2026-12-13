@@ -1315,6 +1315,8 @@ Midnight Praises</span>
   };
   function announce() { var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : ''); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + '.'); }
   function select(t) { sel = t; announce(); frame(); }
+  // full-screen view (church3d-full.js moves the canvas into a .c3d-fs overlay): bigger buttons, free wheel zoom
+  function isFs() { return !!(canvas.closest && canvas.closest('.c3d-fs')); }
   function local(e) { var z = canvas.currentCSSZoom || 1, rc = canvas.getBoundingClientRect(); return [(e.clientX - rc.left) / z, (e.clientY - rc.top) / z]; }
 
   // ---- view state (eased toward targets)
@@ -1481,7 +1483,8 @@ Midnight Praises</span>
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    var S = Math.min(W * 0.95, H * 1.25) / 76 * cur.zoom * cur.uz, D = 170;
+    // tall full-screen phones: the width limits the size, so draw a little larger (the sides can be dragged into view)
+    var S = Math.min(W * 0.95, H * 1.25) / 76 * (H > W * 1.4 && isFs() ? 1.3 : 1) * cur.zoom * cur.uz, D = 170;
     function view(p) {
       var x = p[0] - cur.cx, y = p[1] - cur.cy, z = p[2] - cur.cz;
       var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
@@ -1649,6 +1652,8 @@ Midnight Praises</span>
       ctx.fillStyle = '#EFE6DA'; ctx.font = f2s + 'px ' + FF; ctx.fillText(t2, tx, ly + 6 + f1, pw - 12);
       ctx.direction = 'ltr'; ctx.textAlign = 'left';
     }
+    // buttons are drawn at UI scale U (larger in the full-screen view); hit boxes are stored in canvas px
+    var U = isFs() ? (Math.min(W, H) < 520 ? 1.55 : 1.7) : 1, W1 = W, H1 = H; ctx.save(); ctx.scale(U, U); W = W / U; H = H / U;
     // "Step inside" button
     var label = ar ? (inside ? 'إلى الخارج' : 'ادخل الكنيسة') : (inside ? '← Outside' : 'Step inside →');
     ctx.font = '600 ' + (ar ? 11 : 10) + 'px ' + FF;
@@ -1688,6 +1693,8 @@ Midnight Praises</span>
       ctx.fillStyle = '#F3D58A'; ctx.beginPath(); var ax = rx + rs / 2 + 4.2 * Math.cos(-PI * 0.1), ay = ry + rs / 2 + 4.2 * Math.sin(-PI * 0.1); ctx.moveTo(ax + 2.6, ay - 0.6); ctx.lineTo(ax - 1.8, ay - 2.4); ctx.lineTo(ax - 0.4, ay + 2.2); ctx.closePath(); ctx.fill();
       rbtn = [rx, ry, rs, rs];
     }
+    ctx.restore(); W = W1; H = H1;
+    [btn, ubtn, lbtn, rbtn].forEach(function (b) { if (b) for (var bi = 0; bi < 4; bi++) b[bi] *= U; });
   }
 
   function step() {
@@ -1746,7 +1753,7 @@ Midnight Praises</span>
   }
   // wheel zooms only after the visitor has touched the model, so the page still scrolls past it
   function wheel(e) {
-    if (!armed && !e.ctrlKey) return;
+    if (!armed && !e.ctrlKey && !isFs()) return;
     e.preventDefault(); setZoom(tgt.uz * Math.exp(-e.deltaY * 0.0015));
   }
   function leave() { if (!drag) armed = false; if (hover) { hover = null; canvas.style.cursor = 'grab'; frame(); } }
@@ -1783,18 +1790,114 @@ Midnight Praises</span>
   var onResize = function () { draw(); };
   var clock = setInterval(function () { if (!lmode && visible) { draw(); announce(); } }, 300000);
   window.addEventListener('resize', onResize);
+  // redraw when the canvas itself changes size (opening or closing the full-screen view)
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { draw(); }) : null;
+  if (ro) ro.observe(canvas);
   setInside(false); draw();
   return function () {
     if (raf) cancelAnimationFrame(raf);
     clearInterval(clock);
     if (io) io.disconnect();
     if (mo) mo.disconnect();
+    if (ro) ro.disconnect();
     window.removeEventListener('resize', onResize);
     canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
     canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up); canvas.removeEventListener('keydown', key);
     canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('pointerleave', leave);
   };
 })(document.getElementById('church3d'));
+(function(){
+  // church3d-full (Dec 13): an "Expand" button on the 3D church card opens the same model in a full-screen view.
+  // The canvas element itself moves into the overlay (so the view, inside/outside, light and selection carry over)
+  // and moves back on close. Close with the X, Esc, or the browser's Back button.
+  var cv = document.getElementById('church3d'), card = cv && cv.closest('.church3d-card');
+  if (!cv || !card) return;
+  var root = document.documentElement;
+  function ar() { return root.classList.contains('ar') || /^ar\b/i.test(root.lang || ''); }
+  var T = {
+    en: { open: 'Full screen', openL: 'Open the 3D church in full screen', close: 'Close full screen', title: 'Our church on Route 34',
+      hint: 'Drag to turn · pinch or scroll to zoom · tap a part to name it · step inside and look up' },
+    ar: { open: 'ملء الشاشة', openL: 'افتح نموذج الكنيسة بملء الشاشة', close: 'إغلاق ملء الشاشة', title: 'كنيستنا على طريق 34',
+      hint: 'اسحب للتدوير · قرّب بإصبعين أو بعجلة الفأرة · اضغط على أي جزء لمعرفة اسمه · ادخل الكنيسة وانظر لأعلى' }
+  };
+  var css = document.createElement('style');
+  css.textContent =
+    '.c3d-wrap{position:relative}' +
+    '.c3d-x{position:absolute;left:5px;bottom:5px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;border:1px solid rgba(243,213,138,.9);background:rgba(14,28,60,.82);color:#F3D58A;font-family:inherit;font-size:11px;font-weight:600;line-height:1;cursor:pointer;z-index:2}' +
+    '.c3d-x:hover{background:rgba(14,28,60,.95)}.c3d-x:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}' +
+    '.c3d-x svg,.c3d-close svg{display:block}' +
+    'html.ar .c3d-x{left:auto;right:5px}' +
+    '.c3d-fs{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 40%,#1B2A52 0%,#0E1C3C 60%,#0A1430 100%);color:#ECE3CF;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;animation:c3dIn .22s ease-out}' +
+    '@keyframes c3dIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}' +
+    '@media (prefers-reduced-motion:reduce){.c3d-fs{animation:none}}' +
+    '.c3d-head{display:flex;align-items:center;gap:12px;padding:10px 12px 8px 18px;border-bottom:1px solid rgba(201,160,74,.35);flex:0 0 auto}' +
+    'html.ar .c3d-head{padding:10px 18px 8px 12px}' +
+    '.c3d-head h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;color:#F3D58A;line-height:1.1;white-space:nowrap}' +
+    '.c3d-head p{order:2;margin:0;font-size:13.5px;line-height:1.3;color:#ECE3CF;opacity:.85;flex:1 1 auto;min-width:0}' +
+    '.c3d-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,213,138,.9);background:rgba(14,28,60,.85);color:#F3D58A;display:grid;place-items:center;cursor:pointer;margin-inline-start:auto;order:3}' +
+    '.c3d-close:hover{background:#14264d}.c3d-close:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}' +
+    '.c3d-stage{flex:1 1 auto;min-height:0;position:relative}' +
+    '.c3d-fs #church3d{width:100%!important;height:100%!important;touch-action:none!important;border-radius:0!important}' +
+    '.c3d-fs #church3d:focus-visible{outline:none}' +
+    'html.c3d-lock,html.c3d-lock body{overflow:hidden!important;overscroll-behavior:none}' +
+    '@media (max-width:700px){.c3d-head{flex-wrap:wrap;gap:2px 10px;padding:8px 8px 8px 14px}html.ar .c3d-head{padding:8px 14px 8px 8px}.c3d-head h2{font-size:21px}.c3d-head p{order:3;flex-basis:100%;font-size:12.5px}}' +
+    '@media (max-height:480px){.c3d-head p{display:none}.c3d-head{padding-top:4px;padding-bottom:4px}}' +
+    '@media print{.c3d-x{display:none!important}}';
+  document.head.appendChild(css);
+
+  // wrap the canvas so the button sits on its bottom-left corner (the Step inside button is bottom-right)
+  var wrap = document.createElement('div'); wrap.className = 'c3d-wrap';
+  cv.parentNode.insertBefore(wrap, cv); wrap.appendChild(cv);
+  var ICON_OPEN = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 4.5V1h3.5M7.5 1H11v3.5M11 7.5V11H7.5M4.5 11H1V7.5"/></svg>';
+  var ICON_CLOSE = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>';
+  var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'c3d-x';
+  ob.innerHTML = ICON_OPEN + '<span></span>';
+  wrap.appendChild(ob);
+
+  var fs = null, ph = null, open = false, hist = false;
+  function label() {
+    var t = T[ar() ? 'ar' : 'en'];
+    ob.lastChild.textContent = t.open; ob.setAttribute('aria-label', t.openL);
+    if (fs) { fs.querySelector('h2').textContent = t.title; fs.querySelector('p').textContent = t.hint; var c = fs.querySelector('.c3d-close'); c.setAttribute('aria-label', t.close); c.title = t.close; fs.setAttribute('aria-label', t.title); }
+  }
+  function build() {
+    fs = document.createElement('div'); fs.className = 'c3d-fs'; fs.setAttribute('role', 'dialog'); fs.setAttribute('aria-modal', 'true');
+    fs.innerHTML = '<div class="c3d-head"><h2></h2><button type="button" class="c3d-close">' + ICON_CLOSE + '</button><p></p></div><div class="c3d-stage"></div>';
+    fs.querySelector('.c3d-close').addEventListener('click', function () { close(); });
+    fs.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); close(); }
+      else if (e.key === 'Tab') { // keep focus inside: canvas <-> close button
+        var c = fs.querySelector('.c3d-close'); e.preventDefault(); (document.activeElement === cv ? c : cv).focus();
+      }
+    });
+  }
+  function openFs() {
+    if (open) return; open = true;
+    if (!fs) build();
+    label();
+    ph = document.createElement('div'); ph.style.height = cv.offsetHeight + 'px'; ph.setAttribute('aria-hidden', 'true');
+    wrap.insertBefore(ph, cv);
+    fs.querySelector('.c3d-stage').appendChild(cv);
+    document.body.appendChild(fs);
+    root.classList.add('c3d-lock');
+    try { history.pushState({ c3d: 1 }, ''); hist = true; } catch (e) { hist = false; }
+    cv.focus({ preventScroll: true });
+  }
+  function close(fromPop) {
+    if (!open) return; open = false;
+    wrap.insertBefore(cv, ph); ph.remove(); ph = null;
+    fs.remove(); root.classList.remove('c3d-lock');
+    if (hist && !fromPop && history.state && history.state.c3d) { hist = false; history.back(); }
+    hist = false;
+    ob.focus({ preventScroll: true });
+  }
+  ob.addEventListener('click', openFs);
+  // keyboard: F on the focused model opens or closes the full-screen view
+  cv.addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); open ? close() : openFs(); } });
+  window.addEventListener('popstate', function () { if (open) close(true); });
+  label();
+  if (window.MutationObserver) new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang', 'class'] });
+})();
 (function(){
   // Today's Katameros readings + Synaxarium (suscopts.org daily page) and the Agpeya hour for the current Holmdel time.
   var now=new Date(), y=now.getFullYear(), mo=now.getMonth(), d=now.getDate(), h=now.getHours();
