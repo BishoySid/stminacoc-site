@@ -3860,12 +3860,12 @@ Midnight Praises</span>
   };
   // [day 0=Sun, start, end (minutes after midnight), program]
   var W=[[0,660,720,'ss'],[0,660,720,'hsbook'],[3,1140,1200,'hymns'],[5,1140,1190,'kidsbible'],[5,1140,1200,'hsyouth'],[5,1200,1290,'college'],[6,1050,1140,'msss'],[6,1050,1140,'hsbible']];
-  // ---- special events: ALL SAMPLES until the parish gives real dates (y, m 0-based, d)
+  // ---- special events: from the parish Google Calendar (Liturgical Services, read Dec 13 2026). The parish has posted no other children's events.
+  // t = [start, end] minutes; no t = time not posted yet; monthly = repeats on the first Thursday
   var EV=[
-    {y:2027,m:0,d:6,g:'star',ages:['little','elem','middle'],sample:1,n:['Nativity pageant','حفل الميلاد للأطفال'],ds:['The Sunday School children tell the Nativity story with songs and costumes on the eve of the Feast.','يقدم أطفال مدارس الأحد قصة الميلاد بالترانيم والملابس ليلة العيد.']},
-    {y:2027,m:1,d:13,g:'people',ages:['high','college'],sample:1,n:['Youth winter retreat','خلوة الشباب الشتوية'],ds:['A weekend away for prayer, talks, games and friendship.','عطلة نهاية أسبوع للصلاة والكلمات الروحية والألعاب والصداقة.']},
-    {y:2027,m:3,d:24,g:'note',ages:['elem','middle','high'],sample:1,n:['Hymns and Bible competition','مسابقة الألحان والكتاب المقدس'],ds:['Children and youth prepare hymns and Bible chapters for the diocese competition.','يستعد الأطفال والشباب بالألحان وأسفار الكتاب لمسابقة الإيبارشية.']},
-    {y:2027,m:6,d:12,g:'sun',ages:['little','elem','middle'],sample:1,n:['Vacation Bible School','مدرسة الكتاب الصيفية'],ds:['A week of Bible stories, crafts, hymns and games in the summer.','أسبوع صيفي من قصص الكتاب والأشغال اليدوية والألحان والألعاب.']}
+    {y:2026,m:11,d:31,t:[1170,1440],g:'star',ages:['little','elem','middle','high','college'],n:['New Year’s Eve Celebration','احتفال ليلة رأس السنة'],ds:['Ring in the New Year together as one parish family, then stay for the Midnight Divine Liturgy at 12 AM.','نستقبل العام الجديد معًا كعائلة واحدة في الكنيسة، ثم القداس الإلهي في منتصف الليل.']},
+    {y:2027,m:0,d:6,g:'star',ages:['little','elem','middle','high','college'],n:['Feast of the Nativity','عيد الميلاد المجيد'],ds:['Bring the children to celebrate the birth of our Lord on the eve of the Feast. Service times will be posted on the parish calendar.','أحضر أولادك ليحتفلوا بميلاد ربنا ليلة العيد. تُعلن مواعيد الصلوات على تقويم الكنيسة.']},
+    {monthly:1,t:[1110,1260],g:'note',ages:['middle','high','college'],n:['Midnight Praises for ladies and girls','تسبحة نصف الليل للسيدات والبنات'],ds:['Once a month, on the first Thursday evening, the ladies and girls sing the Midnight Praises together. Paused during Kiahk.','مرة كل شهر، مساء أول خميس، ترتل السيدات والبنات التسبحة معًا. تتوقف خلال شهر كيهك.']}
   ];
   var VERSE={en:['Thy','word','is','a','lamp','unto','my','feet,','and','a','light','unto','my','path.'],ar:['سراجٌ','لرِجلي','كلامُكَ','ونورٌ','لسبيلي.'],ref:['Psalm 119:105','مزمور 119: 105']};
   var CARDS=[
@@ -3887,6 +3887,16 @@ Midnight Praises</span>
     '<g class="kd-boat"><path d="M20 30h18v-7l-9-5-9 5z" fill="#C9A04A" stroke="#7E5A12" stroke-width="1.4" stroke-linejoin="round"/><rect x="26.5" y="24" width="5" height="6" rx="1" fill="#7E241D"/><path d="M8 32h48l-6 11H14z" fill="#9E3328" stroke="#6A1E17" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 36.5h40" stroke="#F3D58A" stroke-width="1.2"/></g>'+
     '<path class="kd-wave" d="M-8 47c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0v17H-8z" fill="#2F5E7A"/><path class="kd-wave2" d="M-12 53c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0v11H-12z" fill="#1E3A6E"/></svg>';
 
+  // ---- little angels: a cherub with a halo and flapping wings (wings flap with CSS, the angel floats with its wrapper)
+  function angel(cls, style){
+    return '<span class="kdx-ao '+(cls||'')+'" aria-hidden="true" style="'+(style||'')+'"><span class="kdx-ang"><svg viewBox="0 0 40 40">'+
+      '<g class="wl"><path d="M19 20C12 9 3 11 3.5 18.5c3.5-.8 6 .8 7.5 2.3-2.6.2-4.4 1.6-5 3.4 4.7.6 9.3-.4 13-2.2z" fill="#fff" stroke="#C9A04A" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 17.5c3 .2 6.5 1.6 10 3.4" stroke="#E9D9B4" stroke-width="1" fill="none"/></g>'+
+      '<g class="wr"><path d="M21 20C28 9 37 11 36.5 18.5c-3.5-.8-6 .8-7.5 2.3 2.6.2 4.4 1.6 5 3.4-4.7.6-9.3-.4-13-2.2z" fill="#fff" stroke="#C9A04A" stroke-width="1.1" stroke-linejoin="round"/><path d="M33 17.5c-3 .2-6.5 1.6-10 3.4" stroke="#E9D9B4" stroke-width="1" fill="none"/></g>'+
+      '<path d="M15.5 22h9l3.3 13.2c-5.2 1.9-10.4 1.9-15.6 0z" fill="#FBF7EF" stroke="#C9A04A" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 23.5v10" stroke="#F3D58A" stroke-width="1.2"/>'+
+      '<circle cx="20" cy="16.5" r="5.2" fill="#F2CFA6"/><path d="M14.9 16c-.3-3.8 2-6 5.1-6s5.4 2.2 5.1 6c-1-1.9-2.6-2.7-4.1-2.6-.9.9-2.6 1.4-4.4 1.2-.7.3-1.3.8-1.7 1.4z" fill="#8A5A2B"/>'+
+      '<path d="M17.6 17.2q.7.6 1.4 0M21 17.2q.7.6 1.4 0" stroke="#5B3A1E" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="17.2" cy="18.8" r=".9" fill="#F0A090" opacity=".7"/><circle cx="22.8" cy="18.8" r=".9" fill="#F0A090" opacity=".7"/><path d="M19.2 19.6q.8.6 1.6 0" stroke="#A0522D" stroke-width=".7" fill="none" stroke-linecap="round"/>'+
+      '<ellipse class="hl" cx="20" cy="8.6" rx="5.6" ry="1.7" fill="none" stroke="#F3D58A" stroke-width="1.6"/></svg></span></span>';
+  }
   // ---- time (Holmdel)
   function dn(y,m,d){ return Math.round(Date.UTC(y,m,d)/864e5); }
   function ymd(n){ var t=new Date(n*864e5); return [t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()]; }
@@ -4002,7 +4012,7 @@ Midnight Praises</span>
   '.kdx-ev .cal .m{background:#3F6B4E;color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 0}',
   '.kdx-ev .cal .d{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:#1E3A6E;line-height:1.2}',
   '.kdx-ev .nm{font-weight:700;font-size:17px;line-height:1.25}.kdx-ev .ds{font-size:15px;color:#5B4A2E;line-height:1.35}.kdx-ev .cd{font-size:13px;color:#3F6B4E;font-weight:700}',
-  '.kdx-note{font-size:14px;color:#8E2A22;margin:10px 0 0}',
+  '.kdx-note{font-size:14px;color:#6B5A3E;margin:10px 0 0}','.kdx-ev .cal .d.sm{font-size:17px;line-height:1.9}','html.ar .kdx-ev .cal .d.sm{font-size:15px;line-height:1.25;padding:4px 2px;font-family:"Noto Naskh Arabic",serif}','.kdx-ev .tm{display:block;font-size:14px;font-weight:700;color:#1E3A6E}','.kdx-ev .cal .m{letter-spacing:.04em!important;font-size:10px!important}','.kdx-ev{border-style:solid}',
   '.kdx-verse{text-align:start;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.45;color:#1E3A6E;font-weight:600;margin:4px 0 10px}',
   'html.ar .kdx-verse{font-family:"Amiri",serif;font-size:30px}',
   '.kdx-w{font:inherit;color:inherit;background:none;border:0;padding:0 2px;cursor:default;border-radius:4px}',
@@ -4063,6 +4073,33 @@ Midnight Praises</span>
   'html.ar .kdx-x{right:auto;left:18px}',
   'html.ar .kdx-full{direction:rtl}html.ar .kdx-prog .t,html.ar .kdx-ev .cd{direction:rtl}',
   'html.kdx-lock,html.kdx-lock body{overflow:hidden!important}',
+  '.kdx-entry{position:relative;overflow:visible}',
+  '.kdx-ao{position:absolute;width:40px;height:40px;pointer-events:none;z-index:2;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}',
+  '.kdx-ang{display:block;width:100%;height:100%;animation:kdfloat 4.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,236,170,.75)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}',
+  '.kdx-ang svg{display:block;width:100%;height:100%;overflow:visible}',
+  '.kdx-ang .wl{transform-origin:19px 21px;animation:kdflapL .42s ease-in-out infinite alternate}',
+  '.kdx-ang .wr{transform-origin:21px 21px;animation:kdflapR .42s ease-in-out infinite alternate}',
+  '.kdx-ang .hl{animation:kdhalo 2.4s ease-in-out infinite}',
+  '@keyframes kdflapL{from{transform:rotate(0) scaleX(1)}to{transform:rotate(14deg) scaleX(.72)}}',
+  '@keyframes kdflapR{from{transform:rotate(0) scaleX(1)}to{transform:rotate(-14deg) scaleX(.72)}}',
+  '@keyframes kdhalo{0%,100%{opacity:1}50%{opacity:.55}}',
+  '@keyframes kdfloat{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(5px,-6px) rotate(2deg)}50%{transform:translate(9px,0) rotate(7deg)}75%{transform:translate(4px,5px) rotate(0)}100%{transform:translate(0,0) rotate(-6deg)}}',
+  '.kdx-ao.a1{top:-26px;left:12%}.kdx-ao.a1 .kdx-ang{animation-duration:4.6s}',
+  '.kdx-ao.a2{top:-26px;right:-18px;width:34px;height:34px}.kdx-ao.a2 .kdx-ang{animation-duration:3.7s;animation-delay:-1.4s}.kdx-ao.a2 .wl,.kdx-ao.a2 .wr{animation-duration:.36s}',
+  '.kdx-ao.a3{bottom:-20px;left:50%;width:30px;height:30px}.kdx-ao.a3 .kdx-ang{animation-duration:5.2s;animation-delay:-2.6s;animation-direction:reverse}',
+  '.kdx-entry:hover .kdx-ao.a1,.kdx-entry:focus-visible .kdx-ao.a1{transform:translate(-10px,-10px) scale(1.15)}',
+  '.kdx-entry:hover .kdx-ao.a2,.kdx-entry:focus-visible .kdx-ao.a2{transform:translate(10px,-8px) scale(1.2)}',
+  '.kdx-entry:hover .kdx-ao.a3,.kdx-entry:focus-visible .kdx-ao.a3{transform:translate(8px,10px) scale(1.15)}',
+  '.kdx-entry:hover .kdx-ang .wl,.kdx-entry:hover .kdx-ang .wr{animation-duration:.2s}',
+  '@media (max-width:700px){.kdx-ao{width:32px;height:32px}.kdx-ao.a1{top:-20px}.kdx-ao.a2{width:28px;height:28px;right:-8px;top:-18px}.kdx-ao.a3{width:26px;height:26px;bottom:-16px}}',
+  '@media (orientation:landscape) and (max-height:520px) and (max-width:950px){.kdx-ao.a3{display:none}}',
+  '.kdx-burst{position:fixed;inset:0;pointer-events:none;z-index:1003;overflow:hidden}',
+  '.kdx-burst .kdx-ao{position:absolute;left:0;top:0;width:46px;height:46px;transition:none}',
+  '.kdx-sky{position:relative;max-width:1200px;margin:0 auto;height:0;z-index:1}',
+  '.kdx-sky .kdx-ao.h1{top:62px;left:470px;width:64px;height:64px}.kdx-sky .kdx-ao.h2{top:30px;left:560px;width:46px;height:46px}.kdx-sky .kdx-ao.h2 .kdx-ang{animation-delay:-2s;animation-duration:3.6s}',
+  'html.ar .kdx-sky .kdx-ao.h1{left:auto;right:390px}html.ar .kdx-sky .kdx-ao.h2{left:auto;right:480px}',
+  '@media (max-width:760px){.kdx-sky .kdx-ao.h1{top:10px;left:auto;right:132px;width:44px;height:44px}.kdx-sky .kdx-ao.h2{top:14px;left:20px;right:auto;width:38px;height:38px}html.ar .kdx-sky .kdx-ao.h1{right:auto;left:132px}html.ar .kdx-sky .kdx-ao.h2{left:auto;right:20px}}',
+  '@media (prefers-reduced-motion:reduce){.kdx-ang,.kdx-ang .wl,.kdx-ang .wr,.kdx-ang .hl{animation:none}.kdx-ao{transition:none}}',
   '@media print{.kdx-entry{display:none!important}}'
   ].join('\n');
   var se=document.createElement('style'); se.id='kdx-css'; se.textContent=css; document.head.appendChild(se);
@@ -4110,12 +4147,18 @@ Midnight Praises</span>
       h+='<div class="acts"><button type="button" class="kdx-btn gold" data-ics="'+sel.i+'">'+CAL+(ar()?'أضف إلى تقويمي':'Add to my calendar')+'</button><button type="button" class="kdx-btn" data-close-det>'+(ar()?'إخفاء':'Hide')+'</button></div></div></div>'; }
     h+='</div>';
     // events + verse
-    h+='<div class="kdx-grid"><div class="kdx-card"><h3>'+(ar()?'قريبًا للأطفال':'Coming up for kids')+'</h3><p class="sub">'+(ar()?'رحلات وحفلات ومسابقات على مدار السنة.':'Feasts, retreats and competitions through the year.')+'</p><ul class="kdx-evs">';
-    var evs=EV.filter(function(e){ return (st.age==='all'||e.ages.indexOf(st.age)>=0) && dn(e.y,e.m,e.d)>=T.day; });
+    h+='<div class="kdx-grid"><div class="kdx-card"><h3>'+(ar()?'قريبًا للأطفال':'Coming up for kids')+'</h3><p class="sub">'+(ar()?'أعياد واحتفالات للعائلة كلها.':'Feasts and celebrations for the whole family.')+'</p><ul class="kdx-evs">';
+    var evs=EV.filter(function(e){ return (st.age==='all'||e.ages.indexOf(st.age)>=0) && (e.monthly || dn(e.y,e.m,e.d)>=T.day); });
     if (!evs.length) h+='<li class="kdx-ev"><span></span><span class="ds">'+(ar()?'لا توجد أحداث لهذا العمر بعد.':'No events for this age yet.')+'</span></li>';
-    evs.forEach(function(e){ var dd=dn(e.y,e.m,e.d)-T.day;
-      h+='<li class="kdx-ev"><span class="cal" aria-hidden="true"><span class="m" style="display:block">'+tx(MON[e.m]).slice(0,ar()?20:3)+'</span><span class="d" style="display:block">'+e.d+'</span></span><span><span class="nm">'+esc(tx(e.n))+'</span>'+(e.sample?'<span class="kdx-tbc">'+(ar()?'مثال':'Sample')+'</span>':'')+'<span class="ds" style="display:block">'+esc(tx(e.ds))+'</span><span class="cd">'+(dd===0?(ar()?'اليوم!':'Today!'):until(dd*1440))+'</span></span></li>'; });
-    h+='</ul><p class="kdx-note">'+(ar()?'هذه الأحداث أمثلة لعرض الشكل فقط، وليست مواعيد حقيقية بعد.':'These events are samples to show the layout. They are not real dates yet.')+'</p></div>';
+    evs.forEach(function(e){
+      var cal = e.monthly ? '<span class="m" style="display:block">'+(ar()?'شهريًا':'Monthly')+'</span><span class="d sm" style="display:block">'+(ar()?'أول خميس':'1st Thu')+'</span>'
+                          : '<span class="m" style="display:block">'+tx(MON[e.m]).slice(0,ar()?20:3)+'</span><span class="d" style="display:block">'+e.d+'</span>';
+      var when = e.t ? '<span class="tm">'+(e.monthly?(ar()?'أول خميس من كل شهر، ':'First Thursday of the month, '):'')+span(e.t[0],e.t[1])+'</span>' : '<span class="kdx-tbc">'+(ar()?'الموعد يُعلن لاحقًا':'Time to be announced')+'</span>';
+      var cd = '';
+      if (!e.monthly){ var dd=dn(e.y,e.m,e.d)-T.day; cd='<span class="cd">'+(dd===0?(ar()?'اليوم!':'Today!'):until(dd*1440))+'</span>'; }
+      else cd='<span class="cd">'+(ar()?'الموعد القادم يُعلن بعد كيهك':'Next date to be announced after Kiahk')+'</span>';
+      h+='<li class="kdx-ev"><span class="cal" aria-hidden="true">'+cal+'</span><span><span class="nm">'+esc(tx(e.n))+'</span> '+when+'<span class="ds" style="display:block">'+esc(tx(e.ds))+'</span>'+cd+'</span></li>'; });
+    h+='</ul><p class="kdx-note">'+(ar()?'من تقويم الكنيسة. ستظهر هنا أنشطة الأطفال الأخرى عندما تنشرها الكنيسة.':'From the parish calendar. Other children’s events will appear here as the parish posts them.')+'</p></div>';
     var words=ar()?VERSE.ar:VERSE.en;
     h+='<div class="kdx-card"><h3>'+(ar()?'آية الأسبوع':'Memory verse')+'</h3><p class="sub">'+(ar()?'احفظها مع عائلتك: أخفِ كلمة، ثم حاول أن تقولها.':'Learn it with your family: hide a word, then try to say it.')+'</p>';
     h+='<div class="kdx-verse" lang="'+(ar()?'ar':'en')+'">'; words.forEach(function(w,i){ var hd=st.hid.indexOf(i)>=0; h+=(hd?'<button type="button" class="kdx-w hid" data-w="'+i+'" aria-label="'+(ar()?'كلمة مخفية، اضغط لإظهارها':'Hidden word, tap to show')+'">'+esc(w)+'</button>':'<span class="kdx-w">'+esc(w)+'</span>')+' '; });
@@ -4154,6 +4197,7 @@ Midnight Praises</span>
     if (x.live.length) h+='<span class="ms">'+(ar()?'الآن: ':'Now: ')+'<b>'+esc(tx(x.live[0].p.n))+'</b></span>';
     else if (x.next){ var n=x.next; h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.p.n))+'</b>'+(ar()?'، ':', ')+whenWord(n.day,x.T)+' '+tm(n.s)+'</span>'; }
     h+='<span class="go">'+(ar()?'الفصول والأعمار والأحداث':'Classes and events')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></span></span>';
+    h+=angel('a1')+angel('a2')+angel('a3');
     if (ent.innerHTML!==h) ent.innerHTML=h;
   }
   var rings=document.querySelectorAll('nav.ring'), leftRing=rings[0];
@@ -4168,7 +4212,7 @@ Midnight Praises</span>
     full=document.createElement('div'); full.className='kdx-full'; full.setAttribute('role','dialog'); full.setAttribute('aria-modal','true'); full.setAttribute('aria-labelledby','kdx-h');
     var x=document.createElement('button'); x.type='button'; x.className='kdx-x skip-ar'; x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'+(ar()?'إغلاق':'Close');
     x.onclick=function(){ closeFull(); };
-    full.appendChild(x); full.appendChild(root); document.body.appendChild(full);
+    var sky=document.createElement('div'); sky.className='kdx-sky'; sky.innerHTML=angel('h1')+angel('h2'); full.appendChild(x); full.appendChild(sky); full.appendChild(root); document.body.appendChild(full);
     document.documentElement.classList.add('kdx-lock');
     if (push!==false){ try{ history.pushState({kdx:1},'',location.pathname+location.search+'#kids'); }catch(e){} }
     render(); x.focus({preventScroll:true});
@@ -4178,7 +4222,26 @@ Midnight Praises</span>
     if (!fromPop){ if (history.state&&history.state.kdx) history.back(); else if (location.hash==='#kids') history.replaceState(history.state,'',location.pathname+location.search); }
     if (lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
   }
-  ent.addEventListener('click',function(){ openFull(); });
+  // opening: the little angels fly out of the card and across the page
+  function burst(){
+    if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
+    var r=ent.getBoundingClientRect(), cx=r.left+r.width*.75, cy=r.top+r.height/2, W=innerWidth, H=innerHeight;
+    var lay=document.createElement('div'); lay.className='kdx-burst'; lay.setAttribute('aria-hidden','true');
+    var n=W<700?7:11, h=''; for (var i=0;i<n;i++) h+=angel('b'); lay.innerHTML=h; document.body.appendChild(lay);
+    [].slice.call(lay.children).forEach(function(a,i){
+      var ang=(i/n)*Math.PI*2+Math.random()*.5, dist=Math.max(W,H)*(.35+Math.random()*.35);
+      var tx=cx+Math.cos(ang)*dist, ty=cy+Math.sin(ang)*dist*.8-60, mx=cx+Math.cos(ang)*dist*.45+(Math.random()*80-40), my=cy+Math.sin(ang)*dist*.35-70;
+      var sc=.8+Math.random()*.7, d=1500+Math.random()*700;
+      a.animate([
+        {transform:'translate('+(cx-23)+'px,'+(cy-23)+'px) scale(.2)',opacity:0},
+        {transform:'translate('+(cx-23)+'px,'+(cy-23)+'px) scale('+sc+')',opacity:1,offset:.12},
+        {transform:'translate('+(mx-23)+'px,'+(my-23)+'px) scale('+sc*1.1+') rotate('+(Math.random()*30-15)+'deg)',opacity:1,offset:.55},
+        {transform:'translate('+(tx-23)+'px,'+(ty-23)+'px) scale('+sc*.8+')',opacity:0}
+      ],{duration:d,delay:i*45,easing:'cubic-bezier(.25,.7,.35,1)',fill:'both'});
+    });
+    setTimeout(function(){ lay.remove(); },2900);
+  }
+  ent.addEventListener('click',function(){ burst(); openFull(); });
   window.addEventListener('popstate',function(){ if (full && !(history.state&&history.state.kdx)) closeFull(true); });
   window.addEventListener('hashchange',function(){ if (location.hash==='#kids' && !full){ try{ history.replaceState({kdx:1},'',location.pathname+location.search+'#kids'); }catch(e){} openFull(false); } });
   document.addEventListener('keydown',function(e){
