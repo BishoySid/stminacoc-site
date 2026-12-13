@@ -3418,7 +3418,7 @@ Midnight Praises</span>
   '.svx-season{display:flex;gap:10px;align-items:center;color:#F3D58A;font-size:15px;margin:-8px 0 18px}',
   '.svx-season b{color:#fff;font-weight:600}',
   '.svx-card{background:#FBF7EF;border:1px solid #E4D6BC;border-radius:18px;box-shadow:0 18px 40px rgba(20,38,74,.16);overflow:hidden}',
-  '.svx-days{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr)) 44px;border-bottom:1px solid #E4D6BC;background:#F6EFE2}',
+  '.svx-tabs{grid-column:2/9;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}','.svx-days{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr)) 44px;border-bottom:1px solid #E4D6BC;background:#F6EFE2}',
   '.svx-wk{font:inherit;border:0;background:none;cursor:pointer;color:#8A6214;font-size:26px;line-height:1}.svx-wk:disabled{opacity:.25;cursor:default}.svx-wk:hover:not(:disabled){color:#8E2A22}',
   '.svx-day{font:inherit;border:0;background:none;cursor:pointer;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#5B4A2E;position:relative;border-bottom:3px solid transparent;min-width:0}',
   '.svx-day .dw{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}',
@@ -3427,7 +3427,7 @@ Midnight Praises</span>
   '.svx-day:hover{background:#FBF7EF}',
   '.svx-day[aria-selected="true"]{background:#FBF7EF;border-bottom-color:#B8862B;color:#1F1A14}',
   '.svx-day.is-today .dd{background:#1E3A6E;color:#fff;box-shadow:0 0 0 3px #F3D58A}',
-  '.svx-day.is-past{opacity:.55}',
+  '.svx-day.is-past .dw{color:#6E5F45}.svx-day.is-past .dd{color:#5A6B8C}.svx-day.is-past .dots{opacity:.45}',
   '.svx-day .tt{position:absolute;top:4px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8E2A22;font-weight:700}',
   '.svx-body{padding:22px 26px 24px}',
   '.svx-dh{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between;margin-bottom:6px}',
@@ -3441,7 +3441,7 @@ Midnight Praises</span>
   '.svx-rib .ax{position:absolute;left:0;right:0;height:2px;background:#E4D6BC;border-radius:2px}',
   '.svx-rib .b{position:absolute;height:8px;border-radius:4px;opacity:.85;cursor:pointer}',
   '.svx-rib .b.past{opacity:.3}',
-  '.svx-rib .tk{position:absolute;font-size:12px;color:#8A7A5E;transform:translateX(-50%);white-space:nowrap}',
+  '.svx-rib .tk{position:absolute;font-size:12px;color:#6E5F45;transform:translateX(-50%);white-space:nowrap}',
   '.svx-rib .tk::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:6px;background:#CDB98F}',
   '.svx-rib .nw{position:absolute;top:-4px;width:2px;background:#8E2A22;border-radius:2px}',
   '.svx-rib .nw::after{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:#8E2A22}',
@@ -3450,13 +3450,13 @@ Midnight Praises</span>
   '.svx-row{font:inherit;width:100%;background:none;border:0;cursor:pointer;text-align:start;display:grid;grid-template-columns:150px 34px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:14px 6px;color:#1F1A14}',
   '.svx-row:hover{background:#F6EFE2}',
   '.svx-row .t{font-weight:700;color:#1E3A6E;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}',
-  '.svx-row .t small{display:block;font-weight:400;color:#8A7A5E;font-size:13px}',
+  '.svx-row .t small{display:block;font-weight:400;color:#6E5F45;font-size:13px}',
   '.svx-g{width:30px;height:30px}',
   '.svx-row .nm{font-weight:700;font-size:18px;line-height:1.25}',
   '.svx-row .sub{display:block;font-weight:400;font-size:15px;color:#6B5A3E}',
   '.svx-row .chev{color:#B8862B;transition:transform .2s}',
   '.svx-row[aria-expanded="true"] .chev{transform:rotate(180deg)}',
-  '.svx-it.past .svx-row{opacity:.55}',
+  '.svx-it.past .svx-row .t{color:#5A6B8C}.svx-it.past .svx-row .nm{color:#5F574C;font-weight:600}.svx-it.past .svx-row .sub,.svx-it.past .svx-row .t small{color:#6E5F45}.svx-it.past .svx-g{opacity:.5}',
   '.svx-it.live{background:linear-gradient(90deg,rgba(142,42,34,.08),transparent 70%)}',
   '.svx-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:#8E2A22;border-radius:4px;padding:3px 6px;margin-inline-start:8px;vertical-align:2px}',
   '.svx-badge.soon{background:#B8862B}',
@@ -3568,13 +3568,13 @@ Midnight Praises</span>
     h+='<p class="svx-ps">'+(ar()?'«فرحت بالقائلين لي: إلى بيت الرب نذهب»<span>مزمور 122: 1</span>':'“I was glad when they said unto me, Let us go into the house of the Lord.”<span>Psalm 122:1</span>')+'</p></div>';
     h+='<div class="svx-now" role="status" aria-live="polite">'+nowCard()+'</div></div>';
     if (inKiahk(st.week) || inKiahk(st.week+6)) h+='<div class="svx-season">'+icon('lamp','#F3D58A')+'<span>'+(ar()?'<b>شهر كيهك:</b> تسبحة كيهك مساء الثلاثاء والخميس، وسهرة السبت حتى 11 مساءً.':'<b>The month of Kiahk:</b> Kiahk Praises on Tuesday and Thursday evenings, and a vigil every Saturday until 11 PM.')+'</span></div>';
-    h+='<div class="svx-card"><div class="svx-days" role="tablist" aria-label="'+(ar()?'أيام الأسبوع':'Days of the week')+'">';
-    h+='<button type="button" class="svx-wk" data-wk="-1" aria-label="'+(ar()?'الأسبوع السابق':'Previous week')+'"'+(rel<=-1?' disabled':'')+'>‹</button>';
+    h+='<div class="svx-card"><div class="svx-days">';
+    h+='<button type="button" class="svx-wk" data-wk="-1" aria-label="'+(ar()?'الأسبوع السابق':'Previous week')+'"'+(rel<=-1?' disabled':'')+'>‹</button><div class="svx-tabs" role="tablist" aria-label="'+(ar()?'أيام الأسبوع':'Days of the week')+'">';
     for (var k=0;k<7;k++){
       var n=st.week+k, d=ymd(n), sel=n===st.sel, isT=n===N.day;
       h+='<button type="button" role="tab" id="svx-t'+k+'" aria-controls="svx-p" class="svx-day'+(isT?' is-today':'')+(n<N.day?' is-past':'')+'" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-day="'+n+'" aria-label="'+esc(longDate(n)+(isT?(ar()?'، اليوم':', today'):''))+'">'+(isT?'<span class="tt" aria-hidden="true">'+(ar()?'اليوم':'Today')+'</span>':'')+'<span class="dw" aria-hidden="true">'+esc(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(n)]:DAYS[dow(n)][0].slice(0,3))+'</span><span class="dd" aria-hidden="true">'+d[2]+'</span><span class="dots" aria-hidden="true">'+dots(n)+'</span></button>';
     }
-    h+='<button type="button" class="svx-wk" data-wk="1" aria-label="'+(ar()?'الأسبوع التالي':'Next week')+'"'+(rel>=8?' disabled':'')+'>›</button></div>';
+    h+='</div><button type="button" class="svx-wk" data-wk="1" aria-label="'+(ar()?'الأسبوع التالي':'Next week')+'"'+(rel>=8?' disabled':'')+'>›</button></div>';
     var selK=(st.sel-st.week);
     h+='<div class="svx-body" id="svx-p" role="tabpanel" aria-labelledby="svx-t'+selK+'"><div class="svx-dh"><h3>'+esc(longDate(st.sel))+'</h3>'+(st.sel!==N.day?'<button type="button" class="today-back" data-today="1">'+(ar()?'العودة إلى اليوم':'Back to today')+'</button>':'')+'</div>';
     h+='<div class="svx-cats" role="group" aria-label="'+(ar()?'اعرض':'Show')+'">';
