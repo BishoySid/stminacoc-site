@@ -3354,7 +3354,14 @@ Midnight Praises</span>
   function icon(g, c){ return '<svg class="svx-g" viewBox="0 0 24 24" aria-hidden="true" style="color:'+c+'"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+GL[g]+'</g></svg>'; }
 
   // ---- state
-  var N=now(), st={week:N.day-dow(N.day), sel:N.day, cat:'all', open:null};
+  // the day the schedule opens on: today, or (once today's services are over, or from 8 PM) the next day with services
+  function home(){
+    var T=now(), rest=on(T.day).filter(function(o){ return T.day*1440+o.e>T.t; });
+    if (T.min<1200 && (rest.length || !on(T.day).length)) return T.day;
+    for (var n=T.day+1;n<=T.day+8;n++) if (on(n).length) return n;
+    return T.day;
+  }
+  var N=now(), H=home(), st={week:H-dow(H), sel:H, cat:'all', open:null, auto:true};
   try { var sc=localStorage.getItem('svx-cat'); if (sc && /^(all|lit|pray|young|adult)$/.test(sc)) st.cat=sc; } catch(e){}
 
   // ---- now / next across the coming days
@@ -3423,6 +3430,7 @@ Midnight Praises</span>
   '.svx-day{font:inherit;border:0;background:none;cursor:pointer;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#5B4A2E;position:relative;border-bottom:3px solid transparent;min-width:0}',
   '.svx-day .dw{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}',
   '.svx-day .dd{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;line-height:1;color:#1E3A6E;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}',
+  '.svx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
   '.svx-day .dots{display:flex;gap:3px;height:6px}.svx-day .dots i{width:6px;height:6px;border-radius:50%}',
   '.svx-day:hover{background:#FBF7EF}',
   '.svx-day[aria-selected="true"]{background:#FBF7EF;border-bottom-color:#B8862B;color:#1F1A14}',
@@ -3478,7 +3486,7 @@ Midnight Praises</span>
   ' .svx-top h2{font-size:36px}.svx-ps{font-size:19px}',
   ' .svx-now{flex:1 1 100%}',
   ' .svx-days{grid-template-columns:28px repeat(7,minmax(0,1fr)) 28px}',
-  ' .svx-day{padding:12px 0 8px}.svx-day .dw{font-size:11px;letter-spacing:.04em}.svx-day .dd{font-size:24px;width:36px;height:36px}.svx-day .tt{display:none}',
+  ' .svx-day{padding:12px 0 8px}.svx-day .dw{font-size:11px;letter-spacing:.04em}.svx-day .dd{font-size:24px;width:36px;height:36px}.svx-day .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
   ' .svx-body{padding:18px 14px 20px}',
   ' .svx-dh h3{font-size:26px}',
   ' .svx-cats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.svx-cats::-webkit-scrollbar{display:none}.svx-cat{flex:none}',
@@ -3572,11 +3580,11 @@ Midnight Praises</span>
     h+='<button type="button" class="svx-wk" data-wk="-1" aria-label="'+(ar()?'الأسبوع السابق':'Previous week')+'"'+(rel<=-1?' disabled':'')+'>‹</button><div class="svx-tabs" role="tablist" aria-label="'+(ar()?'أيام الأسبوع':'Days of the week')+'">';
     for (var k=0;k<7;k++){
       var n=st.week+k, d=ymd(n), sel=n===st.sel, isT=n===N.day;
-      h+='<button type="button" role="tab" id="svx-t'+k+'" aria-controls="svx-p" class="svx-day'+(isT?' is-today':'')+(n<N.day?' is-past':'')+'" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-day="'+n+'" aria-label="'+esc(longDate(n)+(isT?(ar()?'، اليوم':', today'):''))+'">'+(isT?'<span class="tt" aria-hidden="true">'+(ar()?'اليوم':'Today')+'</span>':'')+'<span class="dw" aria-hidden="true">'+esc(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(n)]:DAYS[dow(n)][0].slice(0,3))+'</span><span class="dd" aria-hidden="true">'+d[2]+'</span><span class="dots" aria-hidden="true">'+dots(n)+'</span></button>';
+      h+='<button type="button" role="tab" id="svx-t'+k+'" aria-controls="svx-p" class="svx-day'+(isT?' is-today':'')+(n<N.day?' is-past':'')+'" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-day="'+n+'">'+(isT?'<span class="tt">'+(ar()?'اليوم':'Today')+' </span>':'')+'<span class="dw">'+esc(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(n)]:DAYS[dow(n)][0].slice(0,3))+' </span><span class="dd">'+d[2]+'</span><span class="svx-sr"> '+esc(tx(MON[d[1]]))+'</span><span class="dots" aria-hidden="true">'+dots(n)+'</span></button>';
     }
     h+='</div><button type="button" class="svx-wk" data-wk="1" aria-label="'+(ar()?'الأسبوع التالي':'Next week')+'"'+(rel>=8?' disabled':'')+'>›</button></div>';
     var selK=(st.sel-st.week);
-    h+='<div class="svx-body" id="svx-p" role="tabpanel" aria-labelledby="svx-t'+selK+'"><div class="svx-dh"><h3>'+esc(longDate(st.sel))+'</h3>'+(st.sel!==N.day?'<button type="button" class="today-back" data-today="1">'+(ar()?'العودة إلى اليوم':'Back to today')+'</button>':'')+'</div>';
+    h+='<div class="svx-body" id="svx-p" role="tabpanel" aria-labelledby="svx-t'+selK+'"><div class="svx-dh"><h3>'+(st.sel===N.day+1?esc(ar()?'غدًا · ':'Tomorrow · '):'')+esc(longDate(st.sel))+'</h3>'+(st.sel!==N.day?'<button type="button" class="today-back" data-today="1">'+(ar()?'العودة إلى اليوم':'Back to today')+'</button>':'')+'</div>';
     h+='<div class="svx-cats" role="group" aria-label="'+(ar()?'اعرض':'Show')+'">';
     CATS.forEach(function(c){ h+='<button type="button" class="svx-cat" data-cat="'+c[0]+'" aria-pressed="'+(st.cat===c[0])+'">'+(c[0]!=='all'?'<i style="background:'+COL[c[0]]+'"></i>':'')+esc(tx(c[1]))+'</button>'; });
     h+='</div>';
@@ -3620,6 +3628,7 @@ Midnight Praises</span>
   function openAgpeya(){ var a=document.getElementById('agpeya-link'); if (a) a.click(); else location.href='https://agpeya.org/'; }
   root.addEventListener('click',function(e){
     var b=e.target.closest('[data-day],[data-tog],[data-cat],[data-wk],[data-ics],[data-icsweek],[data-print],[data-agp],[data-today],[data-goto],.svx-rib .b'); if (!b) return;
+    if (b.matches('.svx-day,[data-wk],[data-today],[data-goto]')) st.auto=false;
     if (b.hasAttribute('data-ics')){ var i=+b.getAttribute('data-ics'), day=+b.getAttribute('data-day'), o=on(day).filter(function(x){return x.i===i;})[0]; if (o) download(icsFor([o], 'Saint Mina'), 'saint-mina-'+slug(o.ty.n[0])+'.ics'); return; }
     if (b.hasAttribute('data-icsweek')){ var all=[]; for (var k=0;k<7;k++) all=all.concat(on(st.week+k)); download(icsFor(all,'Saint Mina, Holmdel'), 'saint-mina-weekly-schedule.ics'); return; }
     if (b.hasAttribute('data-print')){ if (window.__svxClose) window.__svxClose(); setTimeout(function(){ window.print(); },50); return; }
@@ -3635,7 +3644,7 @@ Midnight Praises</span>
   root.addEventListener('keydown',function(e){
     var t=e.target; if (t.getAttribute('role')!=='tab') return;
     var k=e.key, step = k==='ArrowRight'?1:k==='ArrowLeft'?-1:0; if (ar()) step=-step;
-    if (k==='Home'||k==='End'||step){ e.preventDefault(); var off=st.sel-st.week; off = k==='Home'?0:k==='End'?6:Math.min(6,Math.max(0,off+step)); st.sel=st.week+off; st.open=null; render(); var f=root.querySelector('.svx-day[aria-selected="true"]'); if (f) f.focus(); }
+    if (k==='Home'||k==='End'||step){ e.preventDefault(); st.auto=false; var off=st.sel-st.week; off = k==='Home'?0:k==='End'?6:Math.min(6,Math.max(0,off+step)); st.sel=st.week+off; st.open=null; render(); var f=root.querySelector('.svx-day[aria-selected="true"]'); if (f) f.focus(); }
   });
   // ---- the schedule's own medal beside Saint Mina (mirrors the Agpeya book) and the full-screen view it opens
   var css2=[
@@ -3722,7 +3731,7 @@ Midnight Praises</span>
   var lastMin=now().t;
   setInterval(function(){ var t=now().t; if (t===lastMin || document.hidden) return; lastMin=t;
     if (root.contains(document.activeElement) && document.activeElement.closest('.svx-more')) { var cd=root.querySelector('.svx-cd'); if (cd) { var x=nowNext(); if (x.next && cd.firstChild) cd.firstChild.nodeValue=until(x.next.day*1440+x.next.s-x.t); } return; }
-    var wasToday = st.sel===N.day; render(); if (wasToday && st.sel!==now().day && st.week<=now().day && now().day<st.week+7){ st.sel=now().day; render(); }
+    if (st.auto){ var h2=home(); if (h2!==st.sel){ st.sel=h2; st.week=h2-dow(h2); st.open=null; } } render();
   }, 20000);
 
   // the blue strip at the top: next Liturgy, Vespers or Praises from the same times (including the Kiahk changes)
