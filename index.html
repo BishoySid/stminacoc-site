@@ -1194,7 +1194,7 @@ Midnight Praises</span>
   C0 = [0, 4, 0];
   add([[9, 0, 12.9], [9, 0, -12.9], [9, 8.2, -12.9], [9, 8.2, 12.9]], '#94643C', { icono: 1, ds: 1, t: 'icono' });
   // low wooden rail before the iconostasis, open at the centre (livestream, Dec 11); Nativity lights on it in season
-  [[-12.9, -1.7], [1.7, 12.9]].forEach(function (r) { C0 = [7, 0.5, 0]; add([[8.3, 0, r[1]], [8.3, 0, r[0]], [8.3, 1.15, r[0]], [8.3, 1.15, r[1]]], '#6E4526', { rail: 1, ds: 1, t: 'rail' }); });
+  [[-12.9, -1.7], [1.7, 12.9]].forEach(function (r) { C0 = [7, 0.5, 0]; add([[8.3, 0, r[1]], [8.3, 0, r[0]], [8.3, 1.15, r[0]], [8.3, 1.15, r[1]]], '#4A3A30', { rail: 1, ds: 1, t: 'rail' }); });
   add([[14.85, 1, 4.5], [14.85, 1, -4.5], [14.85, 10.5, -4.5], [14.85, 10.5, 4.5]], '#2E5DA6', { apse: 1, ds: 1, bias: -2, t: 'sanctuary' });
   T = 'altar';
   box(11.6, 13, 0.5, 2.1, -0.8, 0.8, '#F4F0E6');
@@ -1207,7 +1207,15 @@ Midnight Praises</span>
   [-7.5, 7.5].forEach(function (z) {
     box(7.1, 7.5, 0, 1.2, z - 0.5, z + 0.5, '#7A4A2A');
     C0 = [7.8, 1.8, z]; add([[7.2, 1.2, z - 0.55], [7.2, 1.2, z + 0.55], [7.2, 2.6, z + 0.55], [7.2, 2.6, z - 0.55]], '#D4AE52', { icon: 1, ds: 1 });
+    box(5.9, 6.8, 0, 0.85, z - 0.75, z + 0.75, '#A8843A');                                   // brass candle tray (sand) before each icon
   });
+  // candles (Dec 13): tap an icon stand (or press C) to light a candle there; during the Divine Liturgy (parishtime.js
+  // schedule) the two tall altar candles are lit and each tray starts with a few. Flames are still: no animation.
+  // fx faces are single points sorted with the rest and drawn as sprites: [kind, stand, slot]
+  function fx(x, y, z, o) { C0 = [x, y - 1, z]; o.fx = 1; o.ds = 1; add([[x, y, z], [x, y + 0.01, z], [x, y, z + 0.01]], '#000000', o); }
+  [-7.5, 7.5].forEach(function (z, si) { for (var cn = 0; cn < 9; cn++) fx(6.08 + (cn % 3) * 0.32, 0.85, z - 0.5 + Math.floor(cn / 3) * 0.5 + (cn % 3) * 0.08, { kind: 'tray', st: si, n: cn, t: 'icons' }); });
+  T = 'altar';
+  [-0.55, 0.55].forEach(function (z) { fx(12.3, 2.1, z, { kind: 'altar', t: 'altar' }); });
   // brass chandeliers: [x, z, hang-from y, ring y, radius]
   var lamps = [[0, 0, 13.5, 7.6, 2.4], [-9, 0, 11, 7.8, 1.3], [5, 0, 11, 7.8, 1.1]];
 
@@ -1270,10 +1278,10 @@ Midnight Praises</span>
     hall: ['Hall at the rear', 'Name and use to confirm'],
     parking: ['Parking', 'Lots north and west of the church'],
     nave: ['Nave', 'Pews in two blocks along a red carpet'],
-    icono: ['Iconostasis', 'Carved wood, three doors, twisted columns'],
-    rail: ['Sanctuary rail', 'Low wooden rail before the iconostasis'],
-    icons: ['Icon stands', 'Before the iconostasis, north and south'],
-    altar: ['Altar', 'Under a canopy on four columns'],
+    icono: ['Iconostasis', 'Carved wood, gold-ground icons: Christ, an archangel, the Annunciation'],
+    rail: ['Sanctuary rail', 'Wooden top over a dark grille of crosses'],
+    icons: ['Icon stands', 'Candle trays before the icons, north and south'],
+    altar: ['Altar', 'Under a canopy; candles lit during the Liturgy'],
     sanctuary: ['Sanctuary apse', 'Christ enthroned, the 24 elders in white'],
     ceiling: ['Dome ceiling', 'Painted blue, ringed with saints'],
     panto: ['Christ Pantocrator', 'At the top of the dome (details to confirm)']
@@ -1290,17 +1298,23 @@ Midnight Praises</span>
     hall: ['القاعة الخلفية', 'الاسم والاستخدام للتأكيد'],
     parking: ['مواقف السيارات', 'شمال الكنيسة وغربها'],
     nave: ['صحن الكنيسة', 'دكك في صفّين على جانبي سجادة حمراء'],
-    icono: ['حامل الأيقونات', 'خشب منحوت، ثلاثة أبواب، وأعمدة ملتوية'],
-    rail: ['سور الهيكل', 'سور خشبي منخفض أمام حامل الأيقونات'],
+    icono: ['حامل الأيقونات', 'خشب منحوت وأيقونات بخلفية ذهبية: المسيح ورئيس ملائكة والبشارة'],
+    rail: ['سور الهيكل', 'حافة خشبية فوق مشبك داكن من الصلبان'],
     icons: ['أيقونات أمام حامل الأيقونات', 'شمالًا وجنوبًا'],
-    altar: ['المذبح', 'تحت قبة على أربعة أعمدة'],
+    altar: ['المذبح', 'تحت قبة، وتُضاء الشموع أثناء القداس'],
     sanctuary: ['حنية الهيكل', 'المسيح على العرش والأربعة والعشرون قسيسًا بالأبيض'],
     ceiling: ['سقف القبة', 'مرسوم بالأزرق وتحيط به صور القديسين'],
     panto: ['المسيح ضابط الكل', 'في قمة القبة (التفاصيل للتأكيد)']
   };
   var root = document.documentElement;
   function isAr() { return root.classList.contains('ar') || /^ar\b/i.test(root.lang || ''); }
-  function nm(t) { return (isAr() ? PARTS_AR : PARTS)[t]; }
+  function nm(t) {
+    var a = isAr(), r = (a ? PARTS_AR : PARTS)[t];
+    if (!r) return r;
+    if (t === 'icons' && inside) { var nl = Math.max(votive[0], live ? 3 : 0) + Math.max(votive[1], live ? 3 : 0); return [r[0], nl ? (a ? 'شموع مضاءة: ' + nl + '. انقر لإيقاد شمعة أخرى' : nl + (nl === 1 ? ' candle' : ' candles') + ' lit. Tap to light another') : (a ? 'انقر لإيقاد شمعة' : 'Tap to light a candle')]; }
+    if (t === 'altar' && live) return [r[0], a ? 'القداس الإلهي الآن: شموع المذبح مضاءة' : 'Divine Liturgy now: the altar candles are lit'];
+    return r;
+  }
   var ORDER_OUT = ['doors', 'towers', 'dome', 'church', 'altars', 'wing', 'rotunda', 'hall', 'parking'];
   var ORDER_IN = ['nave', 'rail', 'icono', 'icons', 'altar', 'sanctuary', 'ceiling'], ORDER_UP = ['panto', 'ceiling'];
   var sel = null, hover = null, drawn = [], baseLabel = '';
@@ -1309,9 +1323,9 @@ Midnight Praises</span>
   function pick(x, y) { for (var i = drawn.length - 1; i >= 0; i--) if (inPoly(x, y, drawn[i].p)) return drawn[i].t; return null; }
   var LBL = {
     en: ['Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside, N to name the parts, L to change the light.',
-      'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar canopy, brass chandeliers and the blue dome ceiling ringed with saints. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside, N to name the parts, L to change the light.', ' Selected: ', ' Light: ', ' Looking up at the dome: Christ Pantocrator in the centre, a ring of saints around him, and the round drum windows. Press U to look down.'],
+      'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar canopy, brass chandeliers and the blue dome ceiling ringed with saints. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside, N to name the parts, C to light a candle at the icon stands, L to change the light.', ' Selected: ', ' Light: ', ' Looking up at the dome: Christ Pantocrator in the centre, a ring of saints around him, and the round drum windows. Press U to look down.'],
     ar: ['نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة، وN لتسمية الأجزاء، وL لتغيير الإضاءة.',
-      'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، وقبة المذبح والثريات النحاسية وسقف القبة الأزرق المحاط بالقديسين. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في الوسط، وحوله دائرة من القديسين، ونوافذ الرقبة المستديرة. اضغط U للنظر إلى أسفل.']
+      'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، وقبة المذبح والثريات النحاسية وسقف القبة الأزرق المحاط بالقديسين. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وC لإيقاد شمعة أمام الأيقونات، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في الوسط، وحوله دائرة من القديسين، ونوافذ الرقبة المستديرة. اضغط U للنظر إلى أسفل.']
   };
   function announce() { var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : ''); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + '.'); }
   function select(t) { sel = t; announce(); frame(); }
@@ -1366,6 +1380,48 @@ Midnight Praises</span>
   var lbtn = null;
   var btn = null, gcv = null, gx = null;
 
+  // ---- candles and the Liturgy (Dec 13). The schedule mirrors parishtime.js (keep the two in step).
+  var SVC = [[0, 330, 660], [2, 420, 540], [3, 465, 585], [4, 240, 360], [5, 435, 555], [6, 465, 585], [6, 960, 1050], [6, 1140, 1290]];
+  function liturgyNow() {
+    var now = new Date(), dw = now.getDay(), mn = now.getHours() * 60 + now.getMinutes();
+    try {
+      var ps = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now), gv = {};
+      ps.forEach(function (x) { gv[x.type] = x.value; });
+      dw = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(gv.weekday); mn = (parseInt(gv.hour, 10) % 24) * 60 + parseInt(gv.minute, 10);
+    } catch (er) {}
+    for (var i = 0; i < SVC.length; i++) if (SVC[i][0] === dw && mn >= SVC[i][1] && mn < SVC[i][2]) return true;
+    return false;
+  }
+  var votive = [0, 0], live = false, standXY = [null, null];
+  function lightCandle(si) {
+    if (si === undefined) si = votive[0] <= votive[1] ? 0 : 1;
+    var cur0 = Math.max(votive[si], live ? 3 : 0); votive[si] = cur0 >= 9 ? 1 : cur0 + 1;   // a full tray starts again (the old candles burn down)
+    sel = 'icons'; announce(); frame();
+  }
+  function candle(o, p, S) {
+    var k = p[2], u = S * k;
+    if (o.kind === 'tray') {
+      if (o.st !== undefined && o.n === 4) standXY[o.st] = [p[0], p[1]];
+      var count = Math.max(votive[o.st], live ? 3 : 0);
+      if (o.n >= count) return;
+      var hh = u * (0.55 - (o.n % 4) * 0.06), ww = Math.max(0.6, u * 0.09);
+      ctx.fillStyle = '#F3EBD6'; ctx.fillRect(p[0] - ww / 2, p[1] - hh, ww, hh);
+      flame(p[0], p[1] - hh, u * 0.75);
+    } else {   // tall altar candlestick: brass foot, white candle, flame during the Liturgy
+      var h1 = u * 1.0, w1 = Math.max(0.7, u * 0.12);
+      ctx.fillStyle = '#C9A04A'; ctx.fillRect(p[0] - w1, p[1] - u * 0.12, w1 * 2, u * 0.12); ctx.fillRect(p[0] - w1 * 0.35, p[1] - h1 * 0.55, w1 * 0.7, h1 * 0.45);
+      ctx.fillStyle = '#F6F1E4'; ctx.fillRect(p[0] - w1 * 0.5, p[1] - h1, w1, h1 * 0.46);
+      if (live) flame(p[0], p[1] - h1, u);
+    }
+  }
+  function flame(x, y, u) {
+    var r = Math.max(1.5, u * 0.22), gl = ctx.createRadialGradient(x, y - r, 0, x, y - r, r * 6);
+    gl.addColorStop(0, 'rgba(255,226,150,.55)'); gl.addColorStop(1, 'rgba(255,190,90,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - r, r * 6, 0, 2 * PI); ctx.fill();
+    ctx.fillStyle = '#FFB648'; ctx.beginPath(); ctx.moveTo(x, y - r * 2.6); ctx.quadraticCurveTo(x + r, y - r * 0.6, x, y); ctx.quadraticCurveTo(x - r, y - r * 0.6, x, y - r * 2.6); ctx.fill();
+    ctx.fillStyle = '#FFF4D0'; ctx.beginPath(); ctx.ellipse(x, y - r * 0.8, r * 0.32, r * 0.6, 0, 0, 2 * PI); ctx.fill();
+  }
+
   function decorate(f, pts, S, k, back) {
     var o = f.o; if (pts.length < 3) return;
     var A = pts[0], B = pts[1], C = pts[2], D = pts[3] || pts[2];
@@ -1384,9 +1440,10 @@ Midnight Praises</span>
       for (var t = 0.2; t < 1; t += 0.2) { var a1 = at(0, t), b1 = at(1, t); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); }
       ctx.stroke();
     }
-    if (o.rail) {
-      ctx.strokeStyle = 'rgba(60,35,18,.6)'; ctx.lineWidth = Math.max(0.5, S * k * 0.08); ctx.beginPath();
-      for (var bl = 0.04; bl < 1; bl += 0.06) { var b0 = at(bl, 0.05), b1 = at(bl, 0.85); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); }
+    if (o.rail) {   // wooden top rail over a dark metal grille of crosses (Sunday livestream, Dec 13)
+      ctx.strokeStyle = 'rgba(28,22,20,.85)'; ctx.lineWidth = Math.max(0.5, S * k * 0.07); ctx.beginPath();
+      for (var bl = 0.04; bl < 1; bl += 0.08) { var b0 = at(bl, 0.05), b1 = at(bl, 0.85); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); var c0 = at(bl + 0.04, 0.3), c1 = at(bl + 0.04, 0.62), c2 = at(bl + 0.025, 0.5), c3 = at(bl + 0.055, 0.5); ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.moveTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]); }
+      var r0 = at(0, 0.08), r1 = at(1, 0.08); ctx.moveTo(r0[0], r0[1]); ctx.lineTo(r1[0], r1[1]);
       ctx.stroke();
       poly([[0, 0.85], [1, 0.85], [1, 1], [0, 1]], '#5A3820');
       if (nativity) {   // Nativity season (Nov 25 to Jan 7): a garland of small warm lights along the rail, as on the livestream
@@ -1432,8 +1489,17 @@ Midnight Praises</span>
         var a = i / 12 + 0.012, b = (i + 1) / 12 - 0.012;
         if (a > 0.4 && b < 0.6) continue;
         if ((a > 0.15 && a < 0.28) || (a > 0.71 && a < 0.84)) continue;
-        poly([[a, 0.24], [b, 0.24], [b, 0.62], [a, 0.62]], '#D4AE52');
-        poly([[a + 0.02, 0.3], [b - 0.02, 0.3], [b - 0.02, 0.52], [a + 0.02, 0.52]], i % 2 ? '#8E2A2A' : '#2E4E8C');
+        // gold-ground icons in arched frames (Sunday livestream, Dec 13): beside the central door Christ in red (south)
+        // and the Annunciation (Virgin in blue, Gabriel) to the north; an archangel in red beyond the south door; sides and other saints to confirm
+        arch(a, b, 0.24, 0.66, '#7A4A26'); arch(a + 0.006, b - 0.006, 0.255, 0.645, '#D9B04E');
+        var fig = i === 4 ? ['#B22B2B', '#8E2A2A'] : i === 7 ? ['#2E4E8C', '#F2EEE4'] : i === 8 ? ['#B22B2B', '#E8DCC0'] : i === 1 ? ['#B22B2B', '#D9B04E'] : [['#2E4E8C', '#8E2A2A', '#3F6B4A', '#F2EEE4'][i % 4], '#8E2A2A'];
+        var mid = (a + b) / 2, hw = (b - a) * 0.3;
+        poly([[mid - hw, 0.28], [mid + hw, 0.28], [mid + hw * 0.55, 0.5], [mid - hw * 0.55, 0.5]], fig[0]);                  // robe
+        poly([[mid - hw * 0.45, 0.3], [mid - hw * 0.1, 0.3], [mid - hw * 0.25, 0.48]], fig[1]);                               // mantle fold
+        var hc = at(mid, 0.55), hr = Math.max(0.5, Math.abs(at(b, 0.55)[0] - at(a, 0.55)[0]) * 0.2);
+        ctx.fillStyle = '#F3D58A'; ctx.beginPath(); ctx.arc(hc[0], hc[1], hr, 0, 2 * PI); ctx.fill();                       // halo
+        ctx.fillStyle = '#D9B48C'; ctx.beginPath(); ctx.arc(hc[0], hc[1] + hr * 0.1, hr * 0.55, 0, 2 * PI); ctx.fill();     // face
+        if (i === 1 || i === 8) { ctx.fillStyle = 'rgba(200,160,70,.9)'; [-1, 1].forEach(function (sg) { poly([[mid + sg * hw * 0.5, 0.48], [mid + sg * hw * 1.25, 0.6], [mid + sg * hw * 1.1, 0.36]], 'rgba(214,170,74,.95)'); }); }   // wings
       }
       for (var j = 0; j < 20; j++) { var a2 = j / 20 + 0.006, b2 = (j + 1) / 20 - 0.006; poly([[a2, 0.76], [b2, 0.76], [b2, 0.88], [a2, 0.88]], j % 2 ? '#C9A04A' : '#B9893C'); }
       poly([[0.4, 0.7], [0.6, 0.7], [0.6, 0.86], [0.4, 0.86]], '#C8553A');
@@ -1494,7 +1560,7 @@ Midnight Praises</span>
     // ground (Dec 8, from the aerial view, Route 34 taken as running north-south): grass, the mown field west, the L-shaped
     // north lot along Route 34 with its drive, the west lot, the walk at the west doors and the highway. Drawn on a layer
     // that fades out toward the edges.
-    updateLight();
+    updateLight(); live = liturgyNow();
     if (lit.n > 0.05 || lit.w > 0.05) {   // evening and night sky behind the model, with a few stars at night
       var sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, 'rgba(' + Math.round(12 + 70 * lit.w) + ',' + Math.round(20 + 30 * lit.w) + ',' + Math.round(52 + 20 * lit.w) + ',' + (0.75 * Math.max(lit.n, lit.w)).toFixed(2) + ')');
@@ -1546,6 +1612,7 @@ Midnight Praises</span>
     list.sort(function (a, b) { return b.d - a.d; });
     for (var q = 0; q < list.length; q++) {
       var it = list[q], f2 = it.f, pts = it.v.map(proj), n = it.back ? [-f2.n[0], -f2.n[1], -f2.n[2]] : f2.n;
+      if (f2.o.fx) { candle(f2.o, pts[0], S); continue; }
       var LL = inside && (f2.g === 'int' || it.back) ? L : lit.L, lam = Math.max(0, n[0] * LL[0] + n[1] * LL[1] + n[2] * LL[2]);
       var sh = (inside && (f2.g === 'int' || it.back)) ? 0.8 + 0.25 * lam : 0.58 + 0.5 * lam;
       var base = (it.back && f2.ic) ? f2.ic : f2.c;
@@ -1747,7 +1814,11 @@ Midnight Praises</span>
       else if (ubtn && x >= ubtn[0] - m && x <= ubtn[0] + ubtn[2] + m && y >= ubtn[1] - m && y <= ubtn[1] + ubtn[3] + m) setLook(!look);
       else if (lbtn && x >= lbtn[0] - m && x <= lbtn[0] + lbtn[2] + m && y >= lbtn[1] - m && y <= lbtn[1] + lbtn[3] + m) cycleLight();
       else if (rbtn && x >= rbtn[0] - m && x <= rbtn[0] + rbtn[2] + m && y >= rbtn[1] - m && y <= rbtn[1] + rbtn[3] + m) resetView();
-      else { var hp = pick(x, y); sel = hp === sel && e.pointerType !== 'mouse' ? null : hp; announce(); }
+      else {
+        var hp = pick(x, y);
+        if (hp === 'icons' && inside && !look) { var d0 = standXY[0] ? Math.hypot(x - standXY[0][0], y - standXY[0][1]) : 1e9, d1 = standXY[1] ? Math.hypot(x - standXY[1][0], y - standXY[1][1]) : 1e9; lightCandle(d0 <= d1 ? 0 : 1); }
+        else { sel = hp === sel && e.pointerType !== 'mouse' ? null : hp; announce(); }
+      }
     }
     draw();
   }
@@ -1771,6 +1842,7 @@ Midnight Praises</span>
       select(ord[(ix + (e.shiftKey ? ord.length - 1 : 1)) % ord.length]);
       e.preventDefault(); return;
     }
+    else if ((k === 'c' || k === 'C') && inside && !look) { lightCandle(); e.preventDefault(); return; }
     else if ((k === 'u' || k === 'U') && inside) { setLook(!look); e.preventDefault(); return; }
     else if (k === 'Escape' && look && !sel) { setLook(false); e.preventDefault(); return; }
     else if (k === 'l' || k === 'L') { cycleLight(); draw(); e.preventDefault(); return; }
