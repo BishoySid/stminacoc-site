@@ -3487,6 +3487,11 @@ Midnight Praises</span>
   '.svx-now .n{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;line-height:1.1;margin:4px 0 2px;color:#fff}',
   '.svx-now .w{font-size:16px;color:#E9DDC4}.svx-now .w b{color:#fff}',
   '.svx-now .acts{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}',
+  '.svx-now .th{margin-top:12px;padding-top:10px;border-top:1px solid rgba(201,160,74,.45);font-size:15px;color:#E9DDC4;line-height:1.45}',
+  '.svx-now .th .tk{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F3D58A;font-weight:700;margin-inline-end:8px}',
+  '.svx-now .th .tl{all:unset;cursor:pointer;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(243,213,138,.7);text-underline-offset:3px;padding:6px 0;margin:-6px 0}',
+  '.svx-now .th .tl:hover{text-decoration-color:#F3D58A}',
+  '.svx-now .th .tl:focus-visible{outline:2px solid #F3D58A;outline-offset:3px;border-radius:3px}',
   '.svx-pulse{width:9px;height:9px;border-radius:50%;background:#E0533F;box-shadow:0 0 0 0 rgba(224,83,63,.7);animation:svxp 1.8s infinite}',
   '@keyframes svxp{70%{box-shadow:0 0 0 9px rgba(224,83,63,0)}100%{box-shadow:0 0 0 0 rgba(224,83,63,0)}}',
   '.svx-btn{font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;line-height:1.1;border:1.5px solid #B8862B;background:#FBF7EF;color:#1E3A6E}',
@@ -3570,7 +3575,7 @@ Midnight Praises</span>
   '@media (max-width:760px){html.ar .svx-day .dw{font-size:12px}}',
   '@media (max-width:380px){.svx-day .dw{font-size:10px}.svx-day .dd{font-size:21px;width:32px;height:32px}.svx-row{grid-template-columns:72px 22px minmax(0,1fr) 16px}}',
   '@media (prefers-reduced-motion:reduce){.svx-pulse{animation:none}.svx-row .chev{transition:none}}',
-  'html.ar .svx-eye,html.ar .svx-day .dw,html.ar .svx-now .k{letter-spacing:0;font-size:15px}',
+  'html.ar .svx-eye,html.ar .svx-day .dw,html.ar .svx-now .k,html.ar .svx-now .th .tk{letter-spacing:0;font-size:15px}',
   'html.ar .svx-top h2,html.ar .svx-dh h3,html.ar .svx-now .n{font-family:"Amiri","Cormorant Garamond",serif}',
   'html.ar .svx-ps{font-family:"Amiri",serif;font-style:normal}',
   'html.ar .svx-wk{transform:scaleX(-1)}',
@@ -3610,6 +3615,7 @@ Midnight Praises</span>
   var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></svg>';
   var PRINT='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z"/></g></svg>';
 
+  function dayWord(d){ return d===N.day ? (ar()?'اليوم':'Today') : d===N.day+1 ? (ar()?'غدًا':'Tomorrow') : tx(DAYS[dow(d)]); }
   function nowCard(){
     var x=nowNext(), h='';
     if (x.live.length){
@@ -3618,8 +3624,12 @@ Midnight Praises</span>
       h+='<div class="n">'+esc(tx(o.ty.n))+'</div>';
       h+='<div class="w">'+(o.ty.p?esc(tx(o.ty.p))+' · ':'')+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b>'+(more>0?(ar()?' · و'+more+' غيرها':' · and '+more+' more'):'')+'</div>';
       h+='<div class="acts">'+(o.ty.live?'<a class="svx-btn gold" href="'+YT+'">'+PLAY+(ar()?'شاهد مباشرة':'Watch live')+'</a>':'')+'<a class="svx-btn ghost" href="#getting-here">'+PIN+(ar()?'كيف تصل إلينا':'Find us')+'</a></div>';
+      if (x.next){ // what comes after the service that is live now
+        var t=x.next;
+        h+='<div class="th"><span class="tk">'+(ar()?'ثم':'Then')+'</span><button type="button" class="tl" data-goto="'+t.day+'" data-open="'+t.i+'">'+esc(tx(t.ty.n))+'</button> · '+dayWord(t.day)+(ar()?'، ':', ')+tm(t.s)+'</div>';
+      }
     } else if (x.next){
-      var n=x.next, delta=n.day*1440+n.s-x.t, when = n.day===N.day ? (ar()?'اليوم':'Today') : n.day===N.day+1 ? (ar()?'غدًا':'Tomorrow') : tx(DAYS[dow(n.day)]);
+      var n=x.next, delta=n.day*1440+n.s-x.t, when = dayWord(n.day);
       h+='<div class="k">'+(ar()?'الخدمة التالية':'Next at Saint Mina')+'</div>';
       h+='<div class="n">'+esc(tx(n.ty.n))+'</div>';
       h+='<div class="w"><b>'+when+(ar()?'، ':', ')+tm(n.s)+'</b>'+(n.ty.p?' · '+esc(tx(n.ty.p)):'')+' · <span class="svx-cd">'+until(delta)+'</span></div>';
@@ -3671,7 +3681,7 @@ Midnight Praises</span>
       h+='<li class="svx-it'+(isLive?' live':'')+(past?' past':'')+'"><button type="button" class="svx-row" aria-expanded="'+open+'" aria-controls="'+id+'" data-tog="'+o.i+'">';
       h+='<span class="t">'+tm(o.s)+'<small>'+(ar()?'حتى ':'to ')+tm(o.e)+'</small></span>'+icon(o.ty.g,COL[o.ty.c]);
       h+='<span><span class="nm">'+esc(tx(o.ty.n))+(isLive?'<span class="svx-badge"><span class="svx-pulse" aria-hidden="true" style="width:7px;height:7px;background:#fff"></span>'+(ar()?'الآن':'Now')+'</span>':'')+(soon?'<span class="svx-badge soon">'+(ar()?'قريبًا':'Soon')+'</span>':'')+(o.ty.live&&!isLive&&!past?'<span class="svx-badge str">'+(ar()?'بث مباشر':'Streamed')+'</span>':'')+'</span>'+(sub.length?'<span class="sub">'+esc(sub.join(' · '))+'</span>':'')+'</span><span class="chev">'+CHEV+'</span></button>';
-      h+='<div class="svx-more" id="'+id+'"'+(open?'':' hidden')+'><p>'+esc(tx(o.ty.d))+' <span style="color:#8A7A5E">('+(ar()?'المدة ':'About ')+dur(o.e-o.s)+')</span></p><div class="acts">';
+      h+='<div class="svx-more" id="'+id+'"'+(open?'':' hidden')+'><p>'+esc(tx(o.ty.d))+' <span style="color:#6E5F44">('+(ar()?'المدة ':'About ')+dur(o.e-o.s)+')</span></p><div class="acts">';
       h+='<button type="button" class="svx-btn" data-ics="'+o.i+'" data-day="'+st.sel+'">'+CAL+(ar()?'أضف إلى تقويمي (كل أسبوع)':'Add to my calendar (weekly)')+'</button>';
       if (o.ty.live) h+='<a class="svx-btn" href="'+YT+'">'+PLAY+(ar()?'شاهد على يوتيوب':'Watch on YouTube')+'</a>';
       if (o.ty.agp) h+='<button type="button" class="svx-btn" data-agp="1">'+icon('candle','#8A6214')+(ar()?'صلِّ الأجبية الآن':'Pray the Agpeya now')+'</button>';
