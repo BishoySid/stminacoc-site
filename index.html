@@ -12,6 +12,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1E3A6E">
+<script>
+// headlang:start (nightly Dec 16: a visitor who reads in Arabic sees the page appear already in Arabic, without the English flash and the jumps while it turns)
+(function(){try{
+  var d=document.documentElement, s=null;
+  try{s=localStorage.getItem('site-lang');}catch(e){}
+  if (/[?&]lang=ar\b/.test(location.search)) s='ar';
+  if (s!=='ar') return;
+  d.classList.add('ar-wait'); d.lang='ar';
+  var l=document.createElement('link'); l.rel='stylesheet'; l.id='ar-font';
+  l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap';
+  document.head.appendChild(l);
+  setTimeout(function(){d.classList.remove('ar-wait');},3000); // never hide the page longer than 3 s
+}catch(e){document.documentElement.classList.remove('ar-wait');}})();
+// headlang:end
+</script>
 <title>Saint Mina Coptic Orthodox Church · Holmdel, NJ (test preview)</title>
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Ccircle cx='29' cy='29' r='27' fill='%23F6EFE2' stroke='%23B8862B' stroke-width='3'/%3E%3Cpath d='M29 14v30M14 29h30' stroke='%231E3A6E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -321,6 +336,8 @@ html:not(.ar) [style*="Cormorant Garamond"]{font-family:'Cormorant Garamond','Co
 html:not(.ar) [style*="'Source Sans 3'"],.testbar{font-family:'Source Sans 3','Source Sans Fallback',sans-serif!important}
 /* short laptop screens (720-820px tall): the right-hand medals sit a little closer so the last one's line never slides under the 3D church card (1280x720, and 1366x768 in Arabic, overlapped) */
 @media (min-width:1200px) and (max-height:820px){nav.ring~nav.ring{gap:22px!important}html.ar nav.ring~nav.ring{padding-bottom:270px!important}}
+/* Arabic visitors (nightly Dec 16): headlang.js holds the first paint until the page is Arabic; arabic.js shows it, 3 s at most */
+html.ar-wait body{visibility:hidden}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -3220,6 +3237,7 @@ Midnight Praises</span>
   var font=null;
   function apply(lang){
     var ar=lang==='ar';
+    if (ar && !font) font=document.getElementById('ar-font'); // headlang.js may have asked for the Arabic fonts already
     if (ar && !font){font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap';document.head.appendChild(font);}
     nodes().forEach(function(n){
       if (ar){
@@ -3255,7 +3273,15 @@ Midnight Praises</span>
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.langbtn'); if(!b) return; e.preventDefault(); apply(cur()==='ar'?'en':'ar'); var m=b.closest('details'); if(m) m.open=false;});
   var saved=null; try{saved=localStorage.getItem('site-lang');}catch(e){}
   if (/[?&]lang=ar\b/.test(location.search)) saved='ar';
-  if (saved==='ar') setTimeout(function(){apply('ar');},0);
+  if (saved==='ar'){
+    setTimeout(function(){apply('ar');},0);
+    // headlang.js hides the page (html.ar-wait) until it is Arabic; show it once every script has run and the Arabic fonts are in (at most 0.6 s more)
+    var reveal=function(){ try{apply('ar');}catch(x){} var d=document.documentElement, done=function(){d.classList.remove('ar-wait');};
+      if (!d.classList.contains('ar-wait')) return;
+      if (document.fonts && document.fonts.load && window.Promise) Promise.race([Promise.all([document.fonts.load('16px "Noto Naskh Arabic"','\u0639'),document.fonts.load('700 16px Amiri','\u0639')]),new Promise(function(r){setTimeout(r,600);})]).then(done,done);
+      else done(); };
+    if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',reveal); else reveal();
+  }
   // texts added later (the Agpeya entry, live status) follow the chosen language
   var pend=null; new MutationObserver(function(ms){ if(cur()!=='ar') return; for(var i=0;i<ms.length;i++) if(ms[i].addedNodes.length){ clearTimeout(pend); pend=setTimeout(function(){ if(cur()==='ar') apply('ar'); },60); return; } }).observe(document.body,{childList:true,subtree:true});
   window.siteLang=apply;
