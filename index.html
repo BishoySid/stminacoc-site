@@ -1311,10 +1311,10 @@ Midnight Praises</span>
     sanctuary: ['Sanctuary apse', 'Christ enthroned, the 24 elders in white'],
     ceiling: ['Dome ceiling', 'Painted blue, ringed with saints'],
     panto: ['Christ Pantocrator', 'At the top of the dome (details to confirm)'],
-    ic3: ['Christ', 'In a red mantle, holding a gold book'],
+    ic3: ['Christ', 'Enthroned in a red mantle, holding a gold book, south of the central door'],
     ic4: ['Archangel Michael', 'Red wings, a spear and a globe, flames below'],
-    ic5: ['Archangel Gabriel', 'The Annunciation: he brings a palm and the good news'],
-    ic6: ['The Virgin Mary', 'The Annunciation: seated, in blue'],
+    ic5: ['Archangel Gabriel', 'With a palm, bringing the good news'],
+    ic6: ['The Virgin and Child', 'Enthroned in blue, holding the Christ Child, north of the central door'],
     ics: ['The Last Supper', 'Over the central door'],
     ic1: ['Icon of a saint', 'Name to confirm'], ic2: ['Icon of a saint', 'Name to confirm'], ic7: ['Icon of a saint', 'Name to confirm'], ic8: ['Icon of a saint', 'Name to confirm']
   };
@@ -1337,10 +1337,10 @@ Midnight Praises</span>
     sanctuary: ['حنية الهيكل', 'المسيح على العرش والأربعة والعشرون قسيسًا بالأبيض'],
     ceiling: ['سقف القبة', 'مرسوم بالأزرق وتحيط به صور القديسين'],
     panto: ['المسيح ضابط الكل', 'في قمة القبة (التفاصيل للتأكيد)'],
-    ic3: ['السيد المسيح', 'برداء أحمر ويحمل كتابًا ذهبيًا'],
+    ic3: ['السيد المسيح', 'جالس على العرش برداء أحمر ويحمل كتابًا ذهبيًا، جنوب الباب الأوسط'],
     ic4: ['رئيس الملائكة ميخائيل', 'أجنحة حمراء ورمح وكرة، ولهيب تحت قدميه'],
-    ic5: ['رئيس الملائكة غبريال', 'البشارة: يحمل سعفة والبشرى السارة'],
-    ic6: ['السيدة العذراء مريم', 'البشارة: جالسة بثوب أزرق'],
+    ic5: ['رئيس الملائكة غبريال', 'يحمل سعفة والبشرى السارة'],
+    ic6: ['السيدة العذراء والطفل يسوع', 'جالسة على العرش بثوب أزرق تحمل الطفل يسوع، شمال الباب الأوسط'],
     ics: ['العشاء الرباني', 'فوق الباب الأوسط'],
     ic1: ['أيقونة قديس', 'الاسم للتأكيد'], ic2: ['أيقونة قديس', 'الاسم للتأكيد'], ic7: ['أيقونة قديس', 'الاسم للتأكيد'], ic8: ['أيقونة قديس', 'الاسم للتأكيد']
   };
@@ -1372,8 +1372,8 @@ Midnight Praises</span>
   // a second tap, R or stepping outside eases back to the nave view (Dec 14). Instant with reduced motion.
   var focused = false, icBox = null;
   // icons on the screen (u runs south to north): [from, to, id]; names in PARTS / PARTS_AR (Dec 15)
-  var ICS = [[0.02, 0.085, 'ic1'], [0.095, 0.16, 'ic2'], [0.272, 0.342, 'ic3'], [0.35, 0.42, 'ic4'], [0.58, 0.65, 'ic5'], [0.658, 0.728, 'ic6'], [0.84, 0.905, 'ic7'], [0.915, 0.98, 'ic8']];
-  var ORDER_ICO = ['icono', 'ic4', 'ic3', 'ic2', 'ic1', 'ics', 'ic5', 'ic6', 'ic7', 'ic8'];
+  var ICS = [[0.02, 0.085, 'ic1'], [0.095, 0.16, 'ic2'], [0.272, 0.342, 'ic4'], [0.35, 0.42, 'ic3'], [0.58, 0.65, 'ic6'], [0.658, 0.728, 'ic5'], [0.84, 0.905, 'ic7'], [0.915, 0.98, 'ic8']];
+  var ORDER_ICO = ['icono', 'ic3', 'ic4', 'ic2', 'ic1', 'ics', 'ic6', 'ic5', 'ic7', 'ic8'];
   function isIc(t) { return /^ic[1-8s]$/.test(t || ''); }
   // an icon hotspot: pushed after the screen itself so it is picked first; gold outline and tag box when active
   function hot(P, t) {
@@ -1549,20 +1549,26 @@ Midnight Praises</span>
       [[0.43, 0.57, 0.68], [0.17, 0.27, 0.58], [0.73, 0.83, 0.58]].forEach(function (d) { arch(d[0], d[1], 0.02, d[2], '#8E1F26'); });
       // gold-ground icons in arched frames, four between the side doors and the central door, two beyond each side door.
       // Dec 15 (Sunday livestream, closer frame): on one side of an opening an archangel in red (spear, globe, red wings,
-      // flames below: Michael) stands next to it with Christ in red beyond; on the other side the Annunciation, Gabriel
-      // (palm) nearer the door and the Virgin seated in blue beyond. Which side is north is still to confirm.
+      // flames below: Michael), Christ in red, and Gabriel (palm) with the Virgin in blue. Dec 16 (Great Friday livestream,
+      // second camera, head-on through the central door): Christ enthroned in red with a book is right beside the door on
+      // the south, the Virgin enthroned in blue holding the Child right beside it on the north; the archangels stand beyond.
       // While zoomed to the screen (focused), each icon and the Last Supper is a hotspot (tap to name it).
       ICS.forEach(function (ic) {
         var a = ic[0], b = ic[1], id = ic[2];
         arch(a, b, 0.24, 0.66, '#7A4A26'); arch(a + 0.006, b - 0.006, 0.255, 0.645, '#D9B04E');
         var fig = id === 'ic3' ? ['#B22B2B', '#E8DCC0'] : id === 'ic4' ? ['#B22B2B', '#D9B04E'] : id === 'ic5' ? ['#E8DCC0', '#B22B2B'] : id === 'ic6' ? ['#2E4E8C', '#F2EEE4'] : [['#2E4E8C', '#8E2A2A', '#3F6B4A', '#F2EEE4'][+id.slice(2) % 4], '#8E2A2A'];
-        var mid = (a + b) / 2, hw = (b - a) * 0.3, seated = id === 'ic6';
+        var mid = (a + b) / 2, hw = (b - a) * 0.3, seated = id === 'ic6' || id === 'ic3';
         if (seated) poly([[mid - hw * 1.05, 0.28], [mid + hw * 1.05, 0.28], [mid + hw * 0.9, 0.36], [mid - hw * 0.9, 0.36]], '#7A4A26');   // throne seat
         poly([[mid - hw, 0.28], [mid + hw, 0.28], [mid + hw * 0.55, seated ? 0.46 : 0.5], [mid - hw * 0.55, seated ? 0.46 : 0.5]], fig[0]);   // robe
         poly([[mid - hw * 0.45, 0.3], [mid - hw * 0.1, 0.3], [mid - hw * 0.25, 0.48]], fig[1]);                                   // mantle fold
         var hy = seated ? 0.51 : 0.55, hc = at(mid, hy), hr = Math.max(0.5, Math.abs(at(b, hy)[0] - at(a, hy)[0]) * 0.2);
         ctx.fillStyle = '#F3D58A'; ctx.beginPath(); ctx.arc(hc[0], hc[1], hr, 0, 2 * PI); ctx.fill();                           // halo
         ctx.fillStyle = '#D9B48C'; ctx.beginPath(); ctx.arc(hc[0], hc[1] + hr * 0.1, hr * 0.55, 0, 2 * PI); ctx.fill();         // face
+        if (id === 'ic6') {   // the Christ Child on her lap: white robe, small gold halo
+          poly([[mid - hw * 0.3, 0.37], [mid + hw * 0.3, 0.37], [mid + hw * 0.2, 0.45], [mid - hw * 0.2, 0.45]], '#F2EEE4');
+          var cc = at(mid, 0.465); ctx.fillStyle = '#F3D58A'; ctx.beginPath(); ctx.arc(cc[0], cc[1], hr * 0.55, 0, 2 * PI); ctx.fill();
+          ctx.fillStyle = '#D9B48C'; ctx.beginPath(); ctx.arc(cc[0], cc[1], hr * 0.3, 0, 2 * PI); ctx.fill();
+        }
         if (id === 'ic4' || id === 'ic5') [-1, 1].forEach(function (sg) { poly([[mid + sg * hw * 0.5, 0.48], [mid + sg * hw * 1.25, 0.6], [mid + sg * hw * 1.1, 0.36]], id === 'ic4' ? 'rgba(178,52,44,.95)' : 'rgba(214,170,74,.95)'); });   // wings
         if (id === 'ic4') { poly([[mid - hw * 0.8, 0.26], [mid + hw * 0.8, 0.26], [mid + hw * 0.5, 0.3], [mid - hw * 0.5, 0.3]], 'rgba(226,108,40,.9)');   // flames at his feet
           ctx.strokeStyle = '#E8C66A'; ctx.lineWidth = Math.max(0.4, S * k * 0.05); var sp0 = at(mid + hw * 0.75, 0.29), sp1 = at(mid + hw * 0.75, 0.6); ctx.beginPath(); ctx.moveTo(sp0[0], sp0[1]); ctx.lineTo(sp1[0], sp1[1]); ctx.stroke(); }   // spear
@@ -1703,6 +1709,30 @@ Midnight Praises</span>
       decorate(f2, pts, S, kk, it.back);
     }
     if (isIc(active)) box2 = icBox;
+    // sunlight through the south windows (Dec 16): by day, inside, each of the four big south windows casts a soft
+    // shaft and a warm patch on the nave floor, placed from the sun's real direction over Holmdel (or the chosen
+    // Day / Evening light), so the patches move across the floor through the day. Still, no animation.
+    var sunD = lit.L, sunEl = lit.el;
+    if (inside && cur.look < 0.5 && !(focused && cur.zoom > 2.2) && lit.n < 0.5 && sunEl > 0.03 && sunD[2] > 0.12) {
+      var tanE = Math.tan(Math.max(0.12, Math.min(1.1, sunEl))), hz = Math.sqrt(sunD[0] * sunD[0] + sunD[2] * sunD[2]) || 1;
+      var dx = -sunD[0] / hz / tanE, dz = -sunD[2] / hz / tanE;   // floor offset per unit of window height
+      var shA = (0.5 - lit.n) * 2 * (1 - 0.35 * lit.w), warm = Math.round(214 - 60 * lit.w);
+      var backWall = cp * cy > 0.02;   // the south wall is the far wall, so the shafts can be seen coming in
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      [-11.25, -3.75, 3.75, 11.25].forEach(function (wx) {
+        function fl(x, y) { return [Math.max(-14.8, Math.min(8.9, x + dx * y)), 0.1, Math.max(-12.8, Math.min(12.8, 12.95 + dz * y))]; }
+        var q = [fl(wx - 1.5, 2.2), fl(wx + 1.5, 2.2), fl(wx + 1.5, 9), fl(wx - 1.5, 9)].map(function (v) { return proj(view(v)); });
+        ctx.fillStyle = 'rgba(255,' + warm + ',140,' + (0.22 * shA).toFixed(3) + ')';
+        ctx.beginPath(); q.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill();
+        if (backWall) {
+          var w0 = proj(view([wx - 1.5, 9, 12.95])), w1 = proj(view([wx + 1.5, 9, 12.95])), mc = proj(view([wx, 5.6, 12.95])), fc = proj(view(fl(wx, 5.6)));
+          var gb = ctx.createLinearGradient(mc[0], mc[1], fc[0], fc[1]);
+          gb.addColorStop(0, 'rgba(255,' + warm + ',150,' + (0.12 * shA).toFixed(3) + ')'); gb.addColorStop(1, 'rgba(255,' + warm + ',150,0)');
+          ctx.fillStyle = gb; ctx.beginPath(); ctx.moveTo(w0[0], w0[1]); ctx.lineTo(w1[0], w1[1]); ctx.lineTo(q[2][0], q[2][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.lineTo(q[0][0], q[0][1]); ctx.lineTo(q[3][0], q[3][1]); ctx.closePath(); ctx.fill();
+        }
+      });
+      ctx.restore();
+    }
     // brass chandeliers with warm lights (inside only; nothing sits between them and the camera in the cut-away)
     if (inside && !(focused && cur.zoom > 2.2)) lamps.forEach(function (l) {
       var top = proj(view([l[0], l[2], l[1]])), bot = proj(view([l[0], l[3], l[1]]));
@@ -4182,9 +4212,14 @@ Midnight Praises</span>
   '.kdx-ang .ns{transform-box:fill-box;transform-origin:center;animation:kdstar 3.2s ease-in-out infinite}',
   '@keyframes kdstar{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.7;transform:scale(.82) rotate(22deg)}}',
   '@keyframes kdfloat{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(5px,-6px) rotate(2deg)}50%{transform:translate(9px,0) rotate(7deg)}75%{transform:translate(4px,5px) rotate(0)}100%{transform:translate(0,0) rotate(-6deg)}}',
-  '.kdx-ao.a1{top:-26px;left:12%}.kdx-ao.a1 .kdx-ang{animation-duration:4.6s}',
-  '.kdx-ao.a2{top:-26px;right:-18px;width:34px;height:34px}.kdx-ao.a2 .kdx-ang{animation-duration:3.7s;animation-delay:-1.4s}.kdx-ao.a2 .wl,.kdx-ao.a2 .wr{animation-duration:.36s}',
-  '.kdx-ao.a3{bottom:-20px;left:50%;width:30px;height:30px}.kdx-ao.a3 .kdx-ang{animation-duration:5.2s;animation-delay:-2.6s;animation-direction:reverse}',
+  /* gentler flight (Dec 16): each angel keeps to its own slow figure-eight, banking a little as it turns, with its own wing speed */
+  '@keyframes kdf8a{0%{transform:translate(0.0px,0.0px) rotate(5.0deg)}8.33%{transform:translate(3.5px,3.5px) rotate(4.3deg)}16.67%{transform:translate(6.1px,3.5px) rotate(2.5deg)}25%{transform:translate(7.0px,0.0px) rotate(0.0deg)}33.33%{transform:translate(6.1px,-3.5px) rotate(-2.5deg)}41.67%{transform:translate(3.5px,-3.5px) rotate(-4.3deg)}50%{transform:translate(0.0px,-0.0px) rotate(-5.0deg)}58.33%{transform:translate(-3.5px,3.5px) rotate(-4.3deg)}66.67%{transform:translate(-6.1px,3.5px) rotate(-2.5deg)}75%{transform:translate(-7.0px,0.0px) rotate(-0.0deg)}83.33%{transform:translate(-6.1px,-3.5px) rotate(2.5deg)}91.67%{transform:translate(-3.5px,-3.5px) rotate(4.3deg)}100%{transform:translate(-0.0px,-0.0px) rotate(5.0deg)}}',
+  '@keyframes kdf8b{0%{transform:translate(0.0px,-0.0px) rotate(4.0deg)}8.33%{transform:translate(2.0px,-5.2px) rotate(3.5deg)}16.67%{transform:translate(3.5px,-5.2px) rotate(2.0deg)}25%{transform:translate(4.0px,-0.0px) rotate(0.0deg)}33.33%{transform:translate(3.5px,5.2px) rotate(-2.0deg)}41.67%{transform:translate(2.0px,5.2px) rotate(-3.5deg)}50%{transform:translate(0.0px,0.0px) rotate(-4.0deg)}58.33%{transform:translate(-2.0px,-5.2px) rotate(-3.5deg)}66.67%{transform:translate(-3.5px,-5.2px) rotate(-2.0deg)}75%{transform:translate(-4.0px,-0.0px) rotate(-0.0deg)}83.33%{transform:translate(-3.5px,5.2px) rotate(2.0deg)}91.67%{transform:translate(-2.0px,5.2px) rotate(3.5deg)}100%{transform:translate(-0.0px,0.0px) rotate(4.0deg)}}',
+  '@keyframes kdf8c{0%{transform:translate(0.0px,0.0px) rotate(6.0deg)}8.33%{transform:translate(3.0px,2.6px) rotate(5.2deg)}16.67%{transform:translate(5.2px,2.6px) rotate(3.0deg)}25%{transform:translate(6.0px,0.0px) rotate(0.0deg)}33.33%{transform:translate(5.2px,-2.6px) rotate(-3.0deg)}41.67%{transform:translate(3.0px,-2.6px) rotate(-5.2deg)}50%{transform:translate(0.0px,-0.0px) rotate(-6.0deg)}58.33%{transform:translate(-3.0px,2.6px) rotate(-5.2deg)}66.67%{transform:translate(-5.2px,2.6px) rotate(-3.0deg)}75%{transform:translate(-6.0px,0.0px) rotate(-0.0deg)}83.33%{transform:translate(-5.2px,-2.6px) rotate(3.0deg)}91.67%{transform:translate(-3.0px,-2.6px) rotate(5.2deg)}100%{transform:translate(-0.0px,-0.0px) rotate(6.0deg)}}',
+  '.kdx-ang{animation:kdf8a 7s linear infinite}',
+  '.kdx-ao.a1{top:-26px;left:12%}.kdx-ao.a1 .kdx-ang{animation-duration:7.2s}',
+  '.kdx-ao.a2{top:-26px;right:-18px;width:34px;height:34px}.kdx-ao.a2 .kdx-ang{animation-name:kdf8b;animation-duration:6.1s;animation-delay:-2.2s}.kdx-ao.a2 .wl,.kdx-ao.a2 .wr{animation-duration:.36s}',
+  '.kdx-ao.a3{bottom:-20px;left:50%;width:30px;height:30px}.kdx-ao.a3 .kdx-ang{animation-name:kdf8c;animation-duration:8.4s;animation-delay:-4.1s;animation-direction:reverse}.kdx-ao.a3 .wl,.kdx-ao.a3 .wr{animation-duration:.5s}',
   '.kdx-entry:hover .kdx-ao.a1,.kdx-entry:focus-visible .kdx-ao.a1{transform:translate(-10px,-10px) scale(1.15)}',
   '.kdx-entry:hover .kdx-ao.a2,.kdx-entry:focus-visible .kdx-ao.a2{transform:translate(10px,-8px) scale(1.2)}',
   '.kdx-entry:hover .kdx-ao.a3,.kdx-entry:focus-visible .kdx-ao.a3{transform:translate(8px,10px) scale(1.15)}',
@@ -4194,13 +4229,13 @@ Midnight Praises</span>
   '.kdx-burst{position:fixed;inset:0;pointer-events:none;z-index:1003;overflow:hidden}',
   '.kdx-burst .kdx-ao{position:absolute;left:0;top:0;width:46px;height:46px;transition:none}',
   '.kdx-sky{position:relative;max-width:1200px;margin:0 auto;height:0;z-index:1}',
-  '.kdx-sky .kdx-ao.h1{top:62px;left:470px;width:64px;height:64px}.kdx-sky .kdx-ao.h2{top:30px;left:560px;width:46px;height:46px}.kdx-sky .kdx-ao.h2 .kdx-ang{animation-delay:-2s;animation-duration:3.6s}',
+  '.kdx-sky .kdx-ao.h1{top:62px;left:470px;width:64px;height:64px}.kdx-sky .kdx-ao.h2{top:30px;left:560px;width:46px;height:46px}.kdx-sky .kdx-ao.h2 .kdx-ang{animation-name:kdf8b;animation-delay:-3s;animation-duration:7.4s}.kdx-sky .kdx-ao.h1 .kdx-ang{animation-name:kdf8c;animation-duration:9s}.kdx-sky .kdx-ao.h1 .wl,.kdx-sky .kdx-ao.h1 .wr{animation-duration:.48s}.kdx-sky .kdx-ao.h2 .wl,.kdx-sky .kdx-ao.h2 .wr{animation-duration:.4s}',
   'html.ar .kdx-sky .kdx-ao.h1{left:auto;right:390px}html.ar .kdx-sky .kdx-ao.h2{left:auto;right:480px}',
   '@media (max-width:760px){.kdx-sky .kdx-ao.h1{top:10px;left:auto;right:132px;width:44px;height:44px}.kdx-sky .kdx-ao.h2{top:14px;left:20px;right:auto;width:38px;height:38px}html.ar .kdx-sky .kdx-ao.h1{right:auto;left:132px}html.ar .kdx-sky .kdx-ao.h2{left:auto;right:20px}}',
   '.kdx-ang svg{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}',
   '.kdx-ao.kdx-near .wl,.kdx-ao.kdx-near .wr{animation-duration:.22s}',
   '.kdx-sky .kdx-ao{pointer-events:auto;cursor:default;-webkit-tap-highlight-color:transparent}',
-  '@media (prefers-reduced-motion:reduce){.kdx-ang,.kdx-ang .wl,.kdx-ang .wr,.kdx-ang .hl,.kdx-ang .ns{animation:none}.kdx-ao,.kdx-ang svg{transition:none}}',
+  '@media (prefers-reduced-motion:reduce){.kdx-ang,.kdx-ang .wl,.kdx-ang .wr,.kdx-ang .hl,.kdx-ang .ns{animation:none!important}.kdx-ao,.kdx-ang svg{transition:none}}',
   '@media print{.kdx-entry{display:none!important}}'
   ].join('\n');
   var se=document.createElement('style'); se.id='kdx-css'; se.textContent=css; document.head.appendChild(se);
@@ -4779,7 +4814,55 @@ Midnight Praises</span>
     an.onfinish = an.oncancel = function () { s.remove(); };
     setTimeout(function () { if (s.parentNode) s.remove(); }, 6000);
   }
-  if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); });
+  // A pilgrim's light on the "Find your way" road (Dec 16): the first time the road is in view, a small warm glint
+  // walks slowly along the dotted gold way from Come to Our Faith (right to left in Arabic), and each medal's disc
+  // swells very slightly as the light reaches it. The glint is added by script, behind the medals, and removed after;
+  // the road itself, the titles and the layout never move. Skipped with reduced motion (returned above).
+  function road() {
+    var r = document.querySelector('#top .hx-road');
+    if (!r || !r.offsetWidth) return;
+    var bs = getComputedStyle(r, '::before');
+    if (!bs || bs.content === 'none' || bs.display === 'none') return;
+    var go = function () {
+      var w = r.clientWidth, x0 = w * 0.1, x1 = w * 0.9, rtl = getComputedStyle(r).flexDirection === 'row-reverse';
+      var top = parseFloat(bs.top) || 31, D = 2800;
+      var g = document.createElement('span');
+      g.setAttribute('aria-hidden', 'true');
+      g.style.cssText = 'position:absolute;left:0;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;' +
+        'background:radial-gradient(circle,rgba(255,246,220,.95) 0,rgba(243,213,138,.7) 30%,rgba(201,160,74,0) 70%)';
+      g.style.top = (top - 8) + 'px';
+      r.appendChild(g);
+      var a = rtl ? x1 : x0, b = rtl ? x0 : x1;
+      var an = g.animate([
+        { transform: 'translateX(' + (a - 9) + 'px)', opacity: 0 },
+        { opacity: 1, offset: 0.08 },
+        { opacity: 1, offset: 0.9 },
+        { transform: 'translateX(' + (b - 9) + 'px)', opacity: 0 }
+      ], { duration: D, easing: 'linear' });
+      an.onfinish = an.oncancel = function () { g.remove(); };
+      setTimeout(function () { if (g.parentNode) g.remove(); }, D + 1500);
+      var rb = r.getBoundingClientRect();
+      [].forEach.call(r.querySelectorAll('a.medal .disc'), function (d) {
+        var db = d.getBoundingClientRect();
+        if (!db.width) return;
+        var cx = db.left + db.width / 2 - rb.left, f = (cx - a) / (b - a);
+        if (!(f >= 0 && f <= 1)) return;
+        d.animate([{ transform: 'none' }, { transform: 'scale(1.07)', offset: 0.45 }, { transform: 'none' }],
+          { duration: 760, delay: Math.max(0, f * D - 300), easing: 'ease-in-out' });
+      });
+    };
+    if (!window.IntersectionObserver) return;
+    var first = true;
+    var io = new IntersectionObserver(function (es) {
+      var en = es[es.length - 1];
+      if (!en.isIntersecting) { first = false; return; }
+      io.disconnect();
+      // on the first screen, wait until the light on the icon has passed; further down, start soon after it appears
+      setTimeout(go, first ? 3200 : 500);
+    }, { threshold: 0.6 });
+    io.observe(r);
+  }
+  if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); road(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); road(); });
 })(); // motion:end
 </script>
 </body>
