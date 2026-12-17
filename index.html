@@ -16,6 +16,11 @@
 // headlang:start (nightly Dec 16: a visitor who reads in Arabic sees the page appear already in Arabic, without the English flash and the jumps while it turns)
 (function(){try{
   var d=document.documentElement, s=null;
+  // nightly Dec 17: hold the hero around Saint Mina back until the scripts have arranged it (DOMContentLoaded), so a slow phone sees it once, in place
+  d.classList.add('hx-wait');
+  var hx=function(){d.classList.remove('hx-wait');};
+  document.addEventListener('DOMContentLoaded',function(){ if (window.requestAnimationFrame) requestAnimationFrame(hx); else hx(); });
+  setTimeout(hx,4000); // never hide the hero longer than 4 s
   try{s=localStorage.getItem('site-lang');}catch(e){}
   if (/[?&]lang=ar\b/.test(location.search)) s='ar';
   if (s!=='ar') return;
@@ -338,6 +343,10 @@ html:not(.ar) [style*="'Source Sans 3'"],.testbar{font-family:'Source Sans 3','S
 @media (min-width:1200px) and (max-height:820px){nav.ring~nav.ring{gap:22px!important}html.ar nav.ring~nav.ring{padding-bottom:270px!important}}
 /* Arabic visitors (nightly Dec 16): headlang.js holds the first paint until the page is Arabic; arabic.js shows it, 3 s at most */
 html.ar-wait body{visibility:hidden}
+/* nightly Dec 17: the hero waits (html.hx-wait, set in headlang.js) until hero.js, services.js, kids.js and ux.js have arranged it, then fades in */
+html.hx-wait #top .hero-wrap{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){#top .hero-wrap{animation:hxShow .35s ease-out backwards}html.hx-wait #top .hero-wrap{animation:none}}
+@keyframes hxShow{from{opacity:0}to{opacity:1}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
