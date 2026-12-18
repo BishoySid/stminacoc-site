@@ -3327,7 +3327,7 @@ Midnight Praises</span>
     if (id==='agpeya-link' && HOURS[s]) return HOURS[s];
     if ((m=s.match(/^This week · (\w+) (\d+) to (?:(\w+) )?(\d+)$/))){var a=GA[GM.indexOf(m[1])], b=m[3]?GA[GM.indexOf(m[3])]:a; return 'هذا الأسبوع · من '+m[2]+(m[3]?' '+a:'')+' إلى '+m[4]+' '+b;}
     if (id==='feast-count'){
-      if ((m=s.match(/^(.+) in (\d+) days\.$/))) {var f=FEAST[m[1].charAt(0).toLowerCase()+m[1].slice(1)]||FEAST[m[1]]||m[1]; return f+' بعد '+m[2]+' يومًا.';}
+      if ((m=s.match(/^(.+) in (\d+) days\.$/))) {var f=FEAST[m[1].charAt(0).toLowerCase()+m[1].slice(1)]||FEAST[m[1]]||m[1]; var n=+m[2]; return f+' بعد '+(n===1?'يوم':n===2?'يومين':n<=10?n+' أيام':n+' يومًا')+'.';}
       if ((m=s.match(/^(.+) is tomorrow\.$/))) {var f2=FEAST[m[1].charAt(0).toLowerCase()+m[1].slice(1)]||FEAST[m[1]]||m[1]; return f2+' غدًا.';}
       if ((m=s.match(/^Today is (.+)\.$/))) return 'اليوم '+(FEAST[m[1]]||m[1])+'.';
     }
@@ -3593,8 +3593,12 @@ Midnight Praises</span>
   function mer(m){ var am=(Math.floor(m/60)%24)<12; return ar()?(am?'ص':'م'):(am?'AM':'PM'); }
   function tm(m){ return hm(m)+' '+mer(m); }
   function span(a,b){ return mer(a)===mer(b) ? hm(a)+' – '+hm(b)+' '+mer(b) : tm(a)+' – '+tm(b); }
+  // Arabic counted nouns: 1 and 2 have their own forms, 3-10 take the plural, 11 and up the singular.
+  function arN(n, one, two, few, many){ return n===1?one : n===2?two : n<=10? n+' '+few : n+' '+many; }
+  function arH(h, nom){ return arN(h,'ساعة',nom?'ساعتان':'ساعتين','ساعات','ساعة'); }
+  function arM(m, nom){ return arN(m,'دقيقة',nom?'دقيقتان':'دقيقتين','دقائق','دقيقة'); }
   function dur(m){ var h=Math.floor(m/60), mm=m%60;
-    if (ar()) return (h? (h===1?'ساعة':h===2?'ساعتان':h+' ساعات') : '')+(h&&mm?' و':'')+(mm? mm+' دقيقة':'');
+    if (ar()) return (h? arH(h,1) : '')+(h&&mm?' و':'')+(mm? arM(mm,1):'');
     return (h? h+' h':'')+(h&&mm?' ':'')+(mm? mm+' min':''); }
   function longDate(n){ var d=ymd(n); return ar()? tx(DAYS[dow(n)])+' '+d[2]+' '+tx(MON[d[1]]) : tx(DAYS[dow(n)])+', '+tx(MON[d[1]])+' '+d[2]; }
   function weekLabel(a, rel){
@@ -3605,9 +3609,9 @@ Midnight Praises</span>
   function until(mins){
     if (mins<1) return ar()?'يبدأ الآن':'starting now';
     var d=Math.floor(mins/1440), h=Math.floor(mins%1440/60), m=mins%60;
-    if (ar()){ if (d>=2) return 'بعد '+(d===2?'يومين':d+' أيام'); if (d===1) return 'بعد يوم و'+(h===1?'ساعة':h===2?'ساعتين':h+' ساعات');
-      return 'بعد '+(h?(h===1?'ساعة':h===2?'ساعتين':h+' ساعات')+(m?' و':''):'')+(m?m+' دقيقة':''); }
-    if (d>=2) return 'in '+d+' days'; if (d===1) return 'in 1 day '+h+' h';
+    if (ar()){ if (d>=2) return 'بعد '+arN(d,'يوم','يومين','أيام','يومًا'); if (d===1) return 'بعد يوم'+(h?' و'+arH(h):'');
+      return 'بعد '+(h?arH(h)+(m?' و':''):'')+(m?arM(m):''); }
+    if (d>=2) return 'in '+d+' days'; if (d===1) return 'in 1 day'+(h?' '+h+' h':'');
     return 'in '+(h?h+' h ':'')+(m||!h?m+' min':'').trim();
   }
   function icon(g, c){ return '<svg class="svx-g" viewBox="0 0 24 24" aria-hidden="true" style="color:'+c+'"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+GL[g]+'</g></svg>'; }
@@ -3809,7 +3813,7 @@ Midnight Praises</span>
       var o=x.live[0], more=x.live.length-1;
       h+='<div class="k"><span class="svx-pulse" aria-hidden="true"></span>'+(ar()?'نصلّي الآن':'Praying now')+'</div>';
       h+='<div class="n">'+esc(tx(o.ty.n))+'</div>';
-      h+='<div class="w">'+(o.ty.p?esc(tx(o.ty.p))+' · ':'')+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b>'+(more>0?(ar()?' · و'+more+' غيرها':' · and '+more+' more'):'')+'</div>';
+      h+='<div class="w">'+(o.ty.p?esc(tx(o.ty.p))+' · ':'')+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b>'+(more>0?(ar()?' · '+(more===1?'وخدمة أخرى':more===2?'وخدمتان أخريان':'و'+more+' خدمات أخرى'):' · and '+more+' more'):'')+'</div>';
       h+='<div class="acts">'+(o.ty.live?'<a class="svx-btn gold" href="'+YTL+'">'+PLAY+(ar()?'شاهد مباشرة':'Watch live')+'</a>':'')+'<a class="svx-btn ghost" href="#getting-here">'+PIN+(ar()?'كيف تصل إلينا':'Find us')+'</a></div>';
       if (x.next){ // what comes after the service that is live now
         var t=x.next;
@@ -3958,7 +3962,7 @@ Midnight Praises</span>
     h+='<span class="pl" aria-hidden="true"><span class="tp">'+(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(N.day)]:DAYS[dow(N.day)][0].slice(0,3))+'</span><span class="dn">'+d[2]+'</span>'+(x.live.length?'<span class="lv"></span>':'')+'</span><span>';
     h+='<span class="mt">'+(ar()?'الجدول والتقويم والخدمات':'Schedule, Calendar and Services')+'</span>';
     if (x.live.length) h+='<span class="ms">'+(ar()?'نصلّي الآن: ':'Praying now: ')+'<b>'+esc(tx(x.live[0].ty.n))+'</b></span>';
-    else if (x.next){ var n=x.next, when=n.day===N.day?(ar()?'اليوم':'today'):n.day===N.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n.day)]); h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.ty.n))+'</b>, '+when+' '+tm(n.s)+'</span>'; }
+    else if (x.next){ var n=x.next, when=n.day===N.day?(ar()?'اليوم':'today'):n.day===N.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n.day)]); h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.ty.n))+'</b>'+(ar()?'، ':', ')+when+' '+tm(n.s)+'</span>'; }
     h+='<span class="go">'+(ar()?'الأسبوع والتقويم':'The week and calendar')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></span></span>';
     if (ent.innerHTML!==h) ent.innerHTML=h;
   }
@@ -4129,9 +4133,12 @@ Midnight Praises</span>
   function until(mins){
     if (mins<1) return ar()?'يبدأ الآن':'starting now';
     var d=Math.floor(mins/1440), h=Math.floor(mins%1440/60), m=mins%60;
-    if (ar()){ if (d>=2) return 'بعد '+(d===2?'يومين':d+' أيام'); if (d===1) return 'بعد يوم و'+(h===1?'ساعة':h===2?'ساعتين':h+' ساعات');
-      return 'بعد '+(h?(h===1?'ساعة':h===2?'ساعتين':h+' ساعات')+(m?' و':''):'')+(m?m+' دقيقة':''); }
-    if (d>=2) return 'in '+d+' days'; if (d===1) return 'in 1 day '+h+' h';
+    // Arabic counted nouns: 1 and 2 have their own forms, 3-10 take the plural, 11 and up the singular.
+    function arN(n,one,two,few,many){ return n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many; }
+    function arH(n){ return arN(n,'ساعة','ساعتين','ساعات','ساعة'); }
+    if (ar()){ if (d>=2) return 'بعد '+arN(d,'يوم','يومين','أيام','يومًا'); if (d===1) return 'بعد يوم'+(h?' و'+arH(h):'');
+      return 'بعد '+(h?arH(h)+(m?' و':''):'')+(m?arN(m,'دقيقة','دقيقتين','دقائق','دقيقة'):''); }
+    if (d>=2) return 'in '+d+' days'; if (d===1) return 'in 1 day'+(h?' '+h+' h':'');
     return ('in '+(h?h+' h ':'')+(m||!h?m+' min':'')).trim();
   }
   function whenWord(n,T){ return n===T.day?(ar()?'اليوم':'today'):n===T.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n)]); }
