@@ -3637,7 +3637,6 @@ Midnight Praises</span>
     var last=KIAHK[KIAHK.length-1]; if (n<=dn(last[3],last[4],last[5])) return false;
     return (y[1]===11 && y[2]>=12) || (y[1]===0 && y[2]<=6);
   }
-  function kiahkEnd(n){ var y=ymd(n), i, k; for (i=0;i<KIAHK.length;i++){ k=KIAHK[i]; if (n>=dn(k[0],k[1],k[2]) && n<=dn(k[3],k[4],k[5])) return dn(k[3],k[4],k[5]); } return dn(y[1]===11?y[0]+1:y[0],0,6); }
   function on(n){ // services on day n, in order
     var w=dow(n), k=inKiahk(n), out=[];
     W.forEach(function(r,i){ if (r[0]!==w) return; if (r[4]==='k'&&!k) return; if (r[4]==='n'&&k) return; out.push({i:i,day:n,s:r[1],e:r[2],ty:TY[r[3]],key:r[3],rule:r[4]}); });
@@ -3696,19 +3695,53 @@ Midnight Praises</span>
   function pad(x){ return (x<10?'0':'')+x; }
   function stamp(n,m){ var d=ymd(n); return d[0]+pad(d[1]+1)+pad(d[2])+'T'+pad(Math.floor(m/60)%24)+pad(m%60)+'00'; }
   function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
+  // Kiahk seasons that end on or after day n (the listed years, then Dec 12 to Jan 6), as [first, last] day numbers
+  function seasons(n, count){
+    var out=[], y=ymd(n)[0]-1, i, k, a, b;
+    for (; out.length<count && y<ymd(n)[0]+count+2; y++){
+      a=dn(y,11,12); b=dn(y+1,0,6);
+      for (i=0;i<KIAHK.length;i++){ k=KIAHK[i]; if (k[0]===y){ a=dn(k[0],k[1],k[2]); b=dn(k[3],k[4],k[5]); } }
+      if (b>=n) out.push([a,b]);
+    }
+    return out;
+  }
+  function first(w, from){ return from+((w-dow(from))%7+7)%7; } // first day on or after `from` that falls on weekday w
+  // Kiahk days are always in winter (EST, UTC-5), so 23:59:59 that night is 04:59:59 UTC the next day
+  function untilUTC(n){ var d=ymd(n+1); return d[0]+pad(d[1]+1)+pad(d[2])+'T045959Z'; }
+  // The calendar file has to stay right after the season turns: a Kiahk-only service repeats only through each
+  // Kiahk (this one and the next two); a service paused in Kiahk repeats every week except those Kiahk days.
+  function seasonal(o){
+    if (o.rule==='k') return seasons(o.day,3).map(function(z,j){
+      var d=j? first(dow(o.day), z[0]) : o.day; return {o:o, day:d, rr:'RRULE:FREQ=WEEKLY;UNTIL='+untilUTC(z[1])};
+    });
+    var ex=[];
+    if (o.rule==='n') seasons(o.day,3).forEach(function(z){ for (var d=first(dow(o.day), Math.max(z[0],o.day)); d<=z[1]; d+=7) ex.push(stamp(d,o.s)); });
+    return [{o:o, day:o.day, rr:'RRULE:FREQ=WEEKLY', ex:ex}];
+  }
+  // the whole week, plus the services of the other season, starting on the first week they are held
+  function weekAll(a){
+    var all=[], have={};
+    for (var k=0;k<7;k++) on(a+k).forEach(function(o){ all.push(o); have[o.i]=1; });
+    W.forEach(function(r,i){
+      if (have[i] || !r[4]) return;
+      for (var d=first(r[0],a); d<a+400; d+=7){ var o=on(d).filter(function(x){ return x.i===i; })[0]; if (o){ all.push(o); return; } }
+    });
+    return all;
+  }
   function icsFor(list, name){
     var z=new Date(), u=z.getUTCFullYear()+pad(z.getUTCMonth()+1)+pad(z.getUTCDate())+'T'+pad(z.getUTCHours())+pad(z.getUTCMinutes())+'00Z';
     var L2=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Saint Mina Holmdel//Weekly schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsEsc(name),
       'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
       'BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
-    list.forEach(function(o){
-      var rr='RRULE:FREQ=WEEKLY'; if (o.rule==='k'){ var e=ymd(kiahkEnd(o.day)); rr+=';UNTIL='+e[0]+pad(e[1]+1)+pad(e[2])+'T235959'; }
-      var sum=o.ty.n[0]+(o.ty.p?' ('+o.ty.p[0]+')':'');
-      L2.push('BEGIN:VEVENT','UID:svx-'+o.key+'-'+o.i+'-'+stamp(o.day,o.s)+'@stminacoc.com','DTSTAMP:'+u,'DTSTART;TZID=America/New_York:'+stamp(o.day,o.s),'DTEND;TZID=America/New_York:'+stamp(o.day,o.e),rr,
-        'SUMMARY:'+icsEsc(sum+' · Saint Mina'),'LOCATION:'+icsEsc(ADDR),'DESCRIPTION:'+icsEsc(o.ty.d[0]+(o.ty.live?'\nWatch live: '+YTL:'')+'\nTimes can change for feasts and fasts; see the parish calendar.'),'END:VEVENT');
-    });
+    list.forEach(function(o0){ seasonal(o0).forEach(function(v){
+      var o=v.o, d=v.day, sum=o.ty.n[0]+(o.ty.p?' ('+o.ty.p[0]+')':''), note=o.rule==='k'?'\nHeld during Kiahk (Dec 12 to Jan 6).':o.rule==='n'?'\nNot held during Kiahk (Dec 12 to Jan 6).':'';
+      L2.push('BEGIN:VEVENT','UID:svx-'+o.key+'-'+o.i+'-'+stamp(d,o.s)+'@stminacoc.com','DTSTAMP:'+u,'DTSTART;TZID=America/New_York:'+stamp(d,o.s),'DTEND;TZID=America/New_York:'+stamp(d,o.e),v.rr);
+      if (v.ex && v.ex.length) L2.push('EXDATE;TZID=America/New_York:'+v.ex.join(','));
+      L2.push('SUMMARY:'+icsEsc(sum+' · Saint Mina'),'LOCATION:'+icsEsc(ADDR),'DESCRIPTION:'+icsEsc(o.ty.d[0]+(o.ty.live?'\nWatch live: '+YTL:'')+note+'\nTimes can change for feasts and fasts; see the parish calendar.'),'END:VEVENT');
+    }); });
     L2.push('END:VCALENDAR');
-    return L2.map(function(l){ var out=[]; while (l.length>74){ out.push(l.slice(0,74)); l=' '+l.slice(74); } out.push(l); return out.join('\r\n'); }).join('\r\n')+'\r\n';
+    // fold at 74 bytes (UTF-8), never inside a character, so calendar apps read names like "Men’s meeting · Saint Mina" whole
+    return L2.map(function(l){ var out=[], cur='', n=0; for (var i=0;i<l.length;i++){ var c=l.charCodeAt(i), w=c<128?1:c<2048?2:3; if (n+w>74){ out.push(cur); cur=' '; n=1; } cur+=l[i]; n+=w; } out.push(cur); return out.join('\r\n'); }).join('\r\n')+'\r\n';
   }
   function download(text, file){
     var b=new Blob([text],{type:'text/calendar;charset=utf-8'}), a=document.createElement('a'), url=URL.createObjectURL(b);
@@ -3962,7 +3995,7 @@ Midnight Praises</span>
     var b=e.target.closest('[data-day],[data-tog],[data-cat],[data-wk],[data-ics],[data-icsweek],[data-print],[data-agp],[data-today],[data-goto],.svx-rib .b'); if (!b) return;
     if (b.matches('.svx-day,[data-wk],[data-today],[data-goto]')) st.auto=false;
     if (b.hasAttribute('data-ics')){ var i=+b.getAttribute('data-ics'), day=+b.getAttribute('data-day'), o=on(day).filter(function(x){return x.i===i;})[0]; if (o) download(icsFor([o], 'Saint Mina'), 'saint-mina-'+slug(o.ty.n[0])+'.ics'); return; }
-    if (b.hasAttribute('data-icsweek')){ var all=[]; for (var k=0;k<7;k++) all=all.concat(on(st.week+k)); download(icsFor(all,'Saint Mina, Holmdel'), 'saint-mina-weekly-schedule.ics'); return; }
+    if (b.hasAttribute('data-icsweek')){ download(icsFor(weekAll(st.week),'Saint Mina, Holmdel'), 'saint-mina-weekly-schedule.ics'); return; }
     if (b.hasAttribute('data-print')){ if (window.__svxClose) window.__svxClose(); setTimeout(function(){ window.print(); },50); return; }
     if (b.hasAttribute('data-agp')){ openAgpeya(); return; }
     if (b.hasAttribute('data-today')){ st.week=N.day-dow(N.day); st.sel=N.day; st.open=null; render(); var t=root.querySelector('.svx-day[aria-selected="true"]'); if (t) t.focus({preventScroll:true}); return; }
