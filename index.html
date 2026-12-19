@@ -1222,6 +1222,8 @@ Midnight Praises</span>
   // the sanctuary floor is raised a step behind the iconostasis, red carpet (livestream, Dec 11)
   add([[9.05, 0.5, -12.9], [14.9, 0.5, -12.9], [14.9, 0.5, 12.9], [9.05, 0.5, 12.9]], '#B33A33', { bias: 940, ds: 1 });
   add([[9.05, 0, 12.9], [9.05, 0, -12.9], [9.05, 0.5, -12.9], [9.05, 0.5, 12.9]], '#8E2A2A', { bias: 945, ds: 1 });
+  // two red-carpeted steps up to the central door, between the rail ends (Friday Liturgy livestream, Dec 18)
+  box(8.35, 9.05, 0, 0.17, -1.7, 1.7, '#6E1E1E', null, '#B8403A'); box(8.7, 9.05, 0.17, 0.34, -1.7, 1.7, '#6E1E1E', null, '#BE4640');
   for (var px = -12.5; px <= 4.5; px += 1.7) {
     box(px, px + 0.55, 0, 1.3, -11.6, -2.2, '#7A4A2A');
     box(px, px + 0.55, 0, 1.3, 2.2, 11.6, '#7A4A2A');
@@ -1390,7 +1392,7 @@ Midnight Praises</span>
     ar: ['نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة، وN لتسمية الأجزاء، وL لتغيير الإضاءة.',
       'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، وقبة المذبح والثريات النحاسية وسقف القبة الأزرق المحاط بالقديسين. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وC لإيقاد شمعة أمام الأيقونات، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في الوسط، وحوله دائرة من القديسين، ونوافذ الرقبة المستديرة. اضغط U للنظر إلى أسفل.']
   };
-  function announce() { var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : '') + tourText(); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + '.'); }
+  function announce() { if (lit) updateLight(); var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : '') + tourText(); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + (lit.n > 0.5 && lit.mo ? ', ' + phaseName(lit.mo) : '') + '.'); }
   function select(t) { sel = t; focusOn(t); announce(); frame(); }
   // guided tour (Dec 17): a "Guided tour" pill under the light chip (or T; Shift+T goes back) walks through eight stops,
   // easing the camera to each and naming it: west front, towers, dome, the three altars, then inside the nave, the
@@ -1470,6 +1472,24 @@ Midnight Praises</span>
     var az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat));   // from south, + toward west
     return [el, az];
   }
+  // the moon (Dec 19): its real place and phase over Holmdel (low-precision lunar theory, good to about a degree).
+  // At night it sets the light direction, hangs in the sky in its real direction (drag to find it) with its real
+  // phase, and casts faint cool shafts through the south windows inside. Azimuth as sunNow: from south, + toward west.
+  function moonNow(now) {
+    var R1 = PI / 180, d = now.getTime() / 864e5 - 10957.5, lat = 40.367 * R1;
+    var Lm = R1 * (218.316 + 13.176396 * d), Mm = R1 * (134.963 + 13.064993 * d), Fm = R1 * (93.272 + 13.22935 * d);
+    var lo = Lm + R1 * 6.289 * Math.sin(Mm), b = R1 * 5.128 * Math.sin(Fm), dist = 385001 - 20905 * Math.cos(Mm), e = R1 * 23.4397;
+    var ra = Math.atan2(Math.sin(lo) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(lo)), dec = Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(lo));
+    var H = R1 * (280.16 + 360.9856235 * d) - R1 * 74.199 - ra;
+    var el = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H));
+    var az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat));
+    var Ms = R1 * (357.5291 + 0.98560028 * d), Ls = Ms + R1 * (1.9148 * Math.sin(Ms) + 0.02 * Math.sin(2 * Ms) + 0.0003 * Math.sin(3 * Ms)) + R1 * 102.9372 + PI;
+    var el2 = Math.acos(Math.max(-1, Math.min(1, Math.cos(b) * Math.cos(lo - Ls)))), inc = Math.atan2(149598000 * Math.sin(el2), dist - 149598000 * Math.cos(el2));
+    return { el: el, az: az, f: (1 + Math.cos(inc)) / 2, wax: Math.sin(lo - Ls) > 0 };
+  }
+  var PHASES = { en: ['new moon', 'waxing crescent moon', 'first quarter moon', 'waxing gibbous moon', 'full moon', 'waning gibbous moon', 'last quarter moon', 'waning crescent moon'],
+    ar: ['المحاق', 'هلال متزايد', 'التربيع الأول', 'قمر أحدب متزايد', 'البدر', 'قمر أحدب متناقص', 'التربيع الأخير', 'هلال متناقص'] };
+  function phaseName(mo) { var f = mo.f, i = f < 0.03 ? 0 : f > 0.97 ? 4 : Math.abs(f - 0.5) < 0.06 ? 2 : f < 0.5 ? 1 : 3; if (!mo.wax && i && i !== 4) i = 8 - i; return PHASES[isAr() ? 'ar' : 'en'][i]; }
   function smooth(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   function updateLight() {
     var now = new Date(), m = LMODES[lmode], sa = m === 'day' ? [0.55, -0.35] : m === 'eve' ? [0.05, 1.05] : m === 'night' ? [-0.45, 2] : sunNow(now);
@@ -1479,12 +1499,16 @@ Midnight Praises</span>
     lit.n = 1 - smooth(-7, 5, deg);                       // 0 by day, 1 at night
     lit.w = Math.max(0, 1 - Math.abs(deg - 3) / 11) * (1 - lit.n * 0.6);   // warm glow near sunrise and sunset
     lit.el = el;
+    // the moon: its real place in "Holmdel now"; for the chosen Night, its real phase high in the south-east
+    var mo = moonNow(now); if (m === 'night') { mo.el = 0.62; mo.az = -0.55; } else if (m !== 'now') mo.el = -1;
+    lit.mo = mo; lit.m = lit.n * smooth(-0.02, 0.12, mo.el) * (0.35 + 0.65 * mo.f);   // moonlight strength, 0..1
+    if (lit.n > 0.5 && mo.el > 0) { var me = Math.max(mo.el, 0.42); lit.L = norm([-Math.sin(mo.az) * Math.cos(me), Math.sin(me), Math.cos(mo.az) * Math.cos(me)]); }
     var md = now.getMonth() + 1, dd = now.getDate();
     nativity = (md === 11 && dd >= 25) || md === 12 || (md === 1 && dd <= 7);
   }
   function tone(c) {
-    var k = 1 - 0.5 * lit.n, w = lit.w;
-    return [c[0] * k * (1 - 0.22 * lit.n) + 34 * w, c[1] * k * (1 - 0.12 * lit.n) + 10 * w, c[2] * k * (1 + 0.04 * lit.n) - 16 * w];
+    var k = 1 - 0.5 * lit.n + 0.07 * (lit.m || 0), w = lit.w;   // moonlight lifts the night walls a little, cooler
+    return [c[0] * k * (1 - 0.22 * lit.n) + 34 * w, c[1] * k * (1 - 0.12 * lit.n) + 10 * w, c[2] * k * (1 + 0.04 * lit.n + 0.05 * (lit.m || 0)) - 16 * w];
   }
   function lightText() {
     var l = LNAMES[isAr() ? 'ar' : 'en'], m = LMODES[lmode];
@@ -1701,6 +1725,31 @@ Midnight Praises</span>
     }
   }
 
+  // the moon in the night sky (Dec 19): placed by its real azimuth relative to the camera (it moves as you drag) and its
+  // altitude in the upper band; real phase, the lit limb turned toward the sun; a soft halo. Drawn behind the model.
+  function drawMoon(W, H, cy, sy) {
+    var mo = lit.mo, ce = Math.cos(mo.el), v = [-Math.sin(mo.az) * ce, Math.cos(mo.az) * ce];
+    var rx = v[0] * cy - v[1] * sy, rz = v[0] * sy + v[1] * cy; if (rz < 0.05) return;   // behind the camera
+    var ax = Math.atan2(rx, rz), x = W / 2 + ax / (PI / 2) * W * 0.5, y = H * (0.4 - 0.32 * Math.min(1, mo.el / 1.1));
+    var r = Math.max(4, Math.min(W, H) * 0.032), a = lit.m;
+    if (x < -r || x > W + r) return;
+    var sn = sunNow(new Date()), sv = [-Math.sin(sn[1]), Math.cos(sn[1])], srx = sv[0] * cy - sv[1] * sy, sx = Math.atan2(srx, sv[0] * sy + sv[1] * cy) / (PI / 2) * W * 0.5 + W / 2;
+    var rot = Math.atan2(-(sn[0] - mo.el) * H, sx - x);   // turn the lit limb toward the sun
+    if (LMODES[lmode] === 'night') rot = mo.wax ? 0 : PI;
+    ctx.save(); ctx.translate(x, y);
+    var hg = ctx.createRadialGradient(0, 0, r * 0.8, 0, 0, r * 4.2); hg.addColorStop(0, 'rgba(230,236,255,' + (0.22 * a * mo.f).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(230,236,255,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, r * 4.2, 0, 2 * PI); ctx.fill();
+    ctx.fillStyle = 'rgba(70,82,118,' + (0.55 * a).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * PI); ctx.fill();
+    ctx.rotate(rot); moonShape(r, mo.f); ctx.fillStyle = 'rgba(246,242,224,' + (0.35 + 0.6 * a).toFixed(2) + ')'; ctx.fill();
+    ctx.restore();
+  }
+  // lit part of a moon of radius r, phase fraction f, lit limb toward +x (the limb, then the terminator back)
+  function moonShape(r, f) {
+    var t = 1 - 2 * f; ctx.beginPath();
+    for (var i = 0; i <= 16; i++) { var a = -PI / 2 + i / 16 * PI; ctx.lineTo(r * Math.cos(a), r * Math.sin(a)); }
+    for (var j = 16; j >= 0; j--) { var b = -PI / 2 + j / 16 * PI; ctx.lineTo(t * r * Math.cos(b), r * Math.sin(b)); }
+    ctx.closePath();
+  }
   function draw() {
     // cap the pixel ratio at 2 (phones at 3x cost 2.25x more to draw for no visible gain); follow page zoom on large screens
     var dpr = Math.min(window.devicePixelRatio || 1, 2) * (canvas.currentCSSZoom || 1), W = canvas.clientWidth, H = canvas.clientHeight;
@@ -1755,6 +1804,7 @@ Midnight Praises</span>
     gx.globalCompositeOperation = 'destination-in'; gx.setTransform(1, 0, 0, 1, 0, 0); gx.scale(dpr, dpr); gx.fillStyle = fade; gx.fillRect(0, 0, W, H);
     gx.globalCompositeOperation = 'source-over';
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gcv, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (lit.m > 0.02 && !inside && lit.mo.f > 0.02) drawMoon(W, H, cy, sy);   // over the faded ground, behind the model
 
     var list = [], active = hover || sel, box2 = null; drawn = []; icBox = null;
     for (var j = 0; j < faces.length; j++) {
@@ -1797,22 +1847,25 @@ Midnight Praises</span>
     // sunlight through the south windows (Dec 16): by day, inside, each of the four big south windows casts a soft
     // shaft and a warm patch on the nave floor, placed from the sun's real direction over Holmdel (or the chosen
     // Day / Evening light), so the patches move across the floor through the day. Still, no animation.
-    var sunD = lit.L, sunEl = lit.el;
-    if (inside && cur.look < 0.5 && !(focused && cur.zoom > 2.2) && lit.n < 0.5 && sunEl > 0.03 && sunD[2] > 0.12) {
+    // Moonlight (Dec 19): at night the moon, when it is up on the south side, does the same in faint cool silver.
+    var sunD = lit.L, sunEl = lit.el, moonSh = lit.n >= 0.5 && lit.m > 0.08 && lit.mo.el > 0.05;
+    if (moonSh) { var mce = Math.cos(lit.mo.el); sunD = [-Math.sin(lit.mo.az) * mce, Math.sin(lit.mo.el), Math.cos(lit.mo.az) * mce]; sunEl = lit.mo.el; }
+    if (inside && cur.look < 0.5 && !(focused && cur.zoom > 2.2) && (lit.n < 0.5 || moonSh) && sunEl > 0.03 && sunD[2] > 0.12) {
       var tanE = Math.tan(Math.max(0.12, Math.min(1.1, sunEl))), hz = Math.sqrt(sunD[0] * sunD[0] + sunD[2] * sunD[2]) || 1;
       var dx = -sunD[0] / hz / tanE, dz = -sunD[2] / hz / tanE;   // floor offset per unit of window height
-      var shA = (0.5 - lit.n) * 2 * (1 - 0.35 * lit.w), warm = Math.round(214 - 60 * lit.w);
+      var shA = moonSh ? 0.8 * lit.m : (0.5 - lit.n) * 2 * (1 - 0.35 * lit.w), warm = Math.round(214 - 60 * lit.w);
+      var sc = moonSh ? function (al) { return 'rgba(150,170,230,' + al.toFixed(3) + ')'; } : function (al) { return 'rgba(255,' + warm + ',150,' + al.toFixed(3) + ')'; };
       var backWall = cp * cy > 0.02;   // the south wall is the far wall, so the shafts can be seen coming in
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       [-11.25, -3.75, 3.75, 11.25].forEach(function (wx) {
         function fl(x, y) { return [Math.max(-14.8, Math.min(8.9, x + dx * y)), 0.1, Math.max(-12.8, Math.min(12.8, 12.95 + dz * y))]; }
         var q = [fl(wx - 1.5, 2.2), fl(wx + 1.5, 2.2), fl(wx + 1.5, 9), fl(wx - 1.5, 9)].map(function (v) { return proj(view(v)); });
-        ctx.fillStyle = 'rgba(255,' + warm + ',140,' + (0.22 * shA).toFixed(3) + ')';
+        ctx.fillStyle = moonSh ? sc(0.22 * shA) : 'rgba(255,' + warm + ',140,' + (0.22 * shA).toFixed(3) + ')';
         ctx.beginPath(); q.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill();
         if (backWall) {
           var w0 = proj(view([wx - 1.5, 9, 12.95])), w1 = proj(view([wx + 1.5, 9, 12.95])), mc = proj(view([wx, 5.6, 12.95])), fc = proj(view(fl(wx, 5.6)));
           var gb = ctx.createLinearGradient(mc[0], mc[1], fc[0], fc[1]);
-          gb.addColorStop(0, 'rgba(255,' + warm + ',150,' + (0.12 * shA).toFixed(3) + ')'); gb.addColorStop(1, 'rgba(255,' + warm + ',150,0)');
+          gb.addColorStop(0, sc(0.12 * shA)); gb.addColorStop(1, sc(0));
           ctx.fillStyle = gb; ctx.beginPath(); ctx.moveTo(w0[0], w0[1]); ctx.lineTo(w1[0], w1[1]); ctx.lineTo(q[2][0], q[2][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.lineTo(q[0][0], q[0][1]); ctx.lineTo(q[3][0], q[3][1]); ctx.closePath(); ctx.fill();
         }
       });
@@ -1951,7 +2004,11 @@ Midnight Praises</span>
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx2, ly2, lw2, lh, 8.5); else ctx.rect(lx2, ly2, lw2, lh); ctx.fill(); ctx.stroke();
     var icx = ar ? lx2 + lw2 - 10 : lx2 + 10, icy = ly2 + lh / 2;
     ctx.fillStyle = night ? '#EDE6CF' : lit.w > 0.4 ? '#F2A65A' : '#F3D58A'; ctx.beginPath(); ctx.arc(icx, icy, 4, 0, 2 * PI); ctx.fill();
-    if (night) { ctx.fillStyle = 'rgb(14,28,60)'; ctx.beginPath(); ctx.arc(icx + 1.9, icy - 1.2, 3.4, 0, 2 * PI); ctx.fill(); }
+    if (night && lit.mo) {   // the moon's real phase (Dec 19); waxing lit on the right, as seen from Holmdel
+      ctx.fillStyle = 'rgb(14,28,60)'; ctx.beginPath(); ctx.arc(icx, icy, 4.2, 0, 2 * PI); ctx.fill();
+      ctx.fillStyle = 'rgba(237,230,207,.28)'; ctx.beginPath(); ctx.arc(icx, icy, 4, 0, 2 * PI); ctx.fill();
+      ctx.save(); ctx.translate(icx, icy); if (!lit.mo.wax) ctx.rotate(PI); moonShape(4, Math.max(0.12, lit.mo.f)); ctx.fillStyle = '#EDE6CF'; ctx.fill(); ctx.restore();
+    }
     else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.9; ctx.beginPath(); for (var ra = 0; ra < 8; ra++) { var an = ra * PI / 4; ctx.moveTo(icx + 5 * Math.cos(an), icy + 5 * Math.sin(an)); ctx.lineTo(icx + 6.4 * Math.cos(an), icy + 6.4 * Math.sin(an)); } ctx.stroke(); }
     ctx.fillStyle = '#F3D58A'; ctx.textBaseline = 'middle';
     if (ar) { ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.fillText(ltx, lx2 + lw2 - 19, icy + 0.5); ctx.direction = 'ltr'; ctx.textAlign = 'left'; } else ctx.fillText(ltx, lx2 + 19, icy + 0.5);
@@ -4410,6 +4467,7 @@ Midnight Praises</span>
   '@media (max-width:760px){.kdx-sky .kdx-ao.h1{top:10px;left:auto;right:132px;width:44px;height:44px}.kdx-sky .kdx-ao.h2{top:14px;left:20px;right:auto;width:38px;height:38px}html.ar .kdx-sky .kdx-ao.h1{right:auto;left:132px}html.ar .kdx-sky .kdx-ao.h2{left:auto;right:20px}}',
   '.kdx-ang svg{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}',
   '.kdx-ao.kdx-near .wl,.kdx-ao.kdx-near .wr{animation-duration:.22s}',
+  '.kdx-ao.kdx-joy .wl,.kdx-ao.kdx-joy .wr{animation-duration:.2s}.kdx-glow{position:absolute;left:-40%;top:-40%;width:180%;height:180%;border-radius:50%;background:radial-gradient(circle,rgba(243,213,138,.8),rgba(243,213,138,.25) 40%,rgba(243,213,138,0) 66%);opacity:0;pointer-events:none;z-index:-1}',
   '.kdx-sky .kdx-ao{pointer-events:auto;cursor:default;-webkit-tap-highlight-color:transparent}',
   '@media (prefers-reduced-motion:reduce){.kdx-ang,.kdx-ang .wl,.kdx-ang .wr,.kdx-ang .hl,.kdx-ang .ns{animation:none!important}.kdx-ao,.kdx-ang svg{transition:none}}',
   '@media print{.kdx-entry{display:none!important}}'
@@ -4639,7 +4697,25 @@ Midnight Praises</span>
   setTimeout(place,0); if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(place,0); }); window.addEventListener('load',function(){ setTimeout(place,0); });
   var mq=window.matchMedia?matchMedia('(max-width:700px)'):null; if (mq){ var pl=function(){ setTimeout(place,0); }; if (mq.addEventListener) mq.addEventListener('change',pl); else mq.addListener(pl); }
   if (location.hash==='#kids'){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({kdx:1},'',location.pathname+location.search+'#kids'); }catch(e){} openFull(false); }
-  new MutationObserver(function(){ var l=document.documentElement.classList.contains('ar')?'ar':'en'; if (l!==L){ st.hid=[]; entry(); if (full) render(); } }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  // the angels rejoice when the language changes (Dec 19): when a visitor switches English / Arabic, each angel in view
+  // (on the card, or in the Kids page header) glows with a soft gold light behind it, its halo swells a little and its
+  // wings flutter faster for a moment, one after another. Only on a real tap of the language button, never on load;
+  // opacity and transform only; never with reduced motion.
+  var langT=0;
+  document.addEventListener('click',function(e){ if (e.target.closest&&e.target.closest('.langbtn')) langT=Date.now(); },true);
+  function rejoice(){
+    if (still() || !document.body.animate) return;
+    var vh=innerHeight, vw=innerWidth, n=0;
+    [].forEach.call(document.querySelectorAll(full?'.kdx-sky .kdx-ao':'.kdx-entry .kdx-ao'),function(a){
+      var r=a.getBoundingClientRect(); if (!(r.width>0 && r.bottom>0 && r.top<vh && r.right>0 && r.left<vw)) return;
+      var d=140*n++, g=document.createElement('span'); g.className='kdx-glow'; a.insertBefore(g,a.firstChild);
+      g.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.1)',offset:.35},{opacity:0,transform:'scale(1.3)'}],{duration:1300,delay:d,easing:'ease-out'}).onfinish=function(){ g.remove(); };
+      setTimeout(function(){ g.parentNode&&g.remove(); },1300+d+400);
+      var hl=a.querySelector('.hl'); if (hl){ hl.style.transformBox='fill-box'; hl.style.transformOrigin='50% 50%'; hl.animate([{transform:'scale(1)'},{transform:'scale(1.35)',offset:.4},{transform:'scale(1)'}],{duration:1000,delay:d,easing:'ease-in-out'}); }
+      setTimeout(function(){ a.classList.add('kdx-joy'); setTimeout(function(){ a.classList.remove('kdx-joy'); },1100); },d);
+    });
+  }
+  new MutationObserver(function(){ var l=document.documentElement.classList.contains('ar')?'ar':'en'; if (l!==L){ st.hid=[]; entry(); if (full) render(); if (Date.now()-langT<1500) rejoice(); } }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   var lastMin=now().t;
   setInterval(function(){ var t=now().t; if (t===lastMin||document.hidden) return; lastMin=t; entry();
     if (full){ if (root.contains(document.activeElement)){ var cd=root.querySelector('.kdx-cd'), x=nowNext(); if (cd&&x.next) cd.textContent=until(x.next.day*1440+x.next.s-x.T.t); } else render(); } },20000);
@@ -5133,7 +5209,20 @@ Midnight Praises</span>
       });
     }).observe(document.body, { childList: true });
   }
-  overlays();
+  // A soft change of language (Dec 19): when a visitor taps the English / Arabic button, the page dims slightly for a
+  // moment and comes back in the other language (opacity only, 340ms), so the swap of every word reads as one calm
+  // change rather than a jolt. Only after a real tap of the button, never when an Arabic visitor first arrives.
+  // Skipped with reduced motion (returned above).
+  function language() {
+    if (!window.MutationObserver) return;
+    var t = 0, was = document.documentElement.classList.contains('ar');
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.langbtn')) t = Date.now(); }, true);
+    new MutationObserver(function () {
+      var now = document.documentElement.classList.contains('ar'); if (now === was) return; was = now;
+      if (Date.now() - t < 1500) document.body.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
+  overlays(); language();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rules); else rules();
   if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); road(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); road(); });
 })(); // motion:end
