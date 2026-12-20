@@ -3806,6 +3806,35 @@ Midnight Praises</span>
     setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1500);
   }
   function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  // ---- share one service: a link that opens the full schedule on that day with the service open (#schedule-20261221-1st-divine-liturgy)
+  function shareLink(o){ var d=ymd(o.day); return location.origin+location.pathname+(ar()?'?lang=ar':'')+'#schedule-'+d[0]+pad(d[1]+1)+pad(d[2])+'-'+slug(o.ty.n[0]); }
+  function say(msg){ var host=full||sec, r=host.querySelector('.svx-said'); if (!r){ r=document.createElement('div'); r.className='svx-said svx-sr skip-ar'; r.setAttribute('role','status'); host.appendChild(r); } r.textContent=''; setTimeout(function(){ r.textContent=msg; },60); }
+  function copied(btn, ok){
+    var lab=btn.querySelector('span'); if (!lab) return; var was=ar()?'ادعُ صديقًا':'Invite a friend', msg=ok?(ar()?'تم نسخ الرابط':'Link copied'):(ar()?'تعذّر النسخ':'Could not copy');
+    lab.textContent=msg; btn.classList.add('done'); say(ok?(ar()?'تم نسخ رابط هذه الصلاة. الصقه في رسالة لتدعو صديقًا.':'Link to this service copied. Paste it in a message to invite a friend.'):msg);
+    setTimeout(function(){ if (lab.isConnected){ lab.textContent=was; btn.classList.remove('done'); } },2600);
+  }
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok, no){ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); var r=false; try{ r=document.execCommand('copy'); }catch(e){} a.remove(); r?ok():no(); });
+  }
+  function share(o, btn){
+    var url=shareLink(o), when=longDate(o.day)+(ar()?'، ':', ')+tm(o.s);
+    var title=tx(o.ty.n)+' · '+(ar()?'كنيسة مارمينا، هولمدل':'Saint Mina, Holmdel');
+    var text=ar()? 'تعالَ صلِّ معنا: '+tx(o.ty.n)+'، '+when+'، كنيسة مارمينا القبطية الأرثوذكسية، هولمدل، نيوجيرسي.' : 'Come and pray with us: '+tx(o.ty.n)+', '+when+', at Saint Mina Coptic Orthodox Church, Holmdel NJ.';
+    var touch=matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.share){ navigator.share({title:title, text:text, url:url}).catch(function(e){ if (e && e.name!=='AbortError') copyText(text+' '+url).then(function(){ copied(btn,true); },function(){ copied(btn,false); }); }); return; }
+    copyText(text+' '+url).then(function(){ copied(btn,true); },function(){ copied(btn,false); }).then(function(){ if (btn.isConnected && document.activeElement!==btn) btn.focus({preventScroll:true}); });
+  }
+  // a shared link: the date it names, or (if that day has passed) the next day the same service is held
+  function fromLink(h){
+    var m=/^#schedule-(\d{4})(\d{2})(\d{2})-([a-z0-9-]+)$/.exec(h||''); if (!m) return null;
+    var n=dn(+m[1],+m[2]-1,+m[3]), today=now().day, pick=function(d){ return on(d).filter(function(o){ return slug(o.ty.n[0])===m[4]; })[0]; };
+    if (isNaN(n)) return null;
+    if (n<today){ n+=Math.ceil((today-n)/7)*7; for (var k=0;k<10 && !pick(n);k++) n+=7; }
+    if (n>today+62) return null;
+    var o=pick(n); return o ? {day:n, open:o.i} : {day:n, open:null};
+  }
 
   // ---- styles
   var css = [
@@ -3838,6 +3867,7 @@ Midnight Praises</span>
   '.svx-btn.gold{background:#C9A04A;border-color:#C9A04A;color:#14264A}.svx-btn.gold:hover{background:#F3D58A}',
   '.svx-btn.ghost{background:transparent;color:#F6EFE2;border-color:rgba(243,213,138,.7)}.svx-btn.ghost:hover{background:rgba(243,213,138,.12);color:#fff}',
   '.svx-btn svg{width:16px;height:16px;flex:none}',
+  '.svx-btn.done{background:#F3E6C8;border-color:#8A6214}',
   '.svx-season{display:flex;gap:10px;align-items:center;color:#F3D58A;font-size:15px;margin:-8px 0 18px}',
   '.svx-season b{color:#fff;font-weight:600}',
   '.svx-card{background:#FBF7EF;border:1px solid #E4D6BC;border-radius:18px;box-shadow:0 18px 40px rgba(20,38,74,.16);overflow:hidden}',
@@ -3951,6 +3981,7 @@ Midnight Praises</span>
   var CHEV='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></g></svg>';
   var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>';
+  var SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H16"/></g></svg>';
   var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></svg>';
   var PRINT='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z"/></g></svg>';
 
@@ -4026,6 +4057,7 @@ Midnight Praises</span>
       if (o.ty.live) h+='<a class="svx-btn" href="'+YTL+'">'+PLAY+(ar()?'شاهد على يوتيوب':'Watch on YouTube')+'</a>';
       if (o.ty.agp) h+='<button type="button" class="svx-btn" data-agp="1">'+icon('candle','#8A6214')+(ar()?'صلِّ الأجبية الآن':'Pray the Agpeya now')+'</button>';
       if (o.ty.c==='lit' && document.getElementById('first-visit')) h+='<a class="svx-btn" href="#first-visit">'+(ar()?'قداسك الأول':'Your first Liturgy')+'</a>';
+      h+='<button type="button" class="svx-btn" data-share="'+o.i+'" data-day="'+st.sel+'">'+SHARE+'<span>'+(ar()?'ادعُ صديقًا':'Invite a friend')+'</span></button>';
       h+='<a class="svx-btn" href="#getting-here">'+PIN+(ar()?'الاتجاهات':'Directions')+'</a></div></div></li>';
     });
     h+='</ol></div></div>';
@@ -4049,9 +4081,10 @@ Midnight Praises</span>
   // ---- interaction
   function openAgpeya(){ var a=document.getElementById('agpeya-link'); if (a) a.click(); else location.href='https://agpeya.org/'; }
   root.addEventListener('click',function(e){
-    var b=e.target.closest('[data-day],[data-tog],[data-cat],[data-wk],[data-ics],[data-icsweek],[data-print],[data-agp],[data-today],[data-goto],.svx-rib .b'); if (!b) return;
+    var b=e.target.closest('[data-day],[data-tog],[data-cat],[data-wk],[data-ics],[data-share],[data-icsweek],[data-print],[data-agp],[data-today],[data-goto],.svx-rib .b'); if (!b) return;
     if (b.matches('.svx-day,[data-wk],[data-today],[data-goto]')) st.auto=false;
     if (b.hasAttribute('data-ics')){ var i=+b.getAttribute('data-ics'), day=+b.getAttribute('data-day'), o=on(day).filter(function(x){return x.i===i;})[0]; if (o) download(icsFor([o], 'Saint Mina'), 'saint-mina-'+slug(o.ty.n[0])+'.ics'); return; }
+    if (b.hasAttribute('data-share')){ var si=+b.getAttribute('data-share'), sd=+b.getAttribute('data-day'), so=on(sd).filter(function(x){return x.i===si;})[0]; if (so) share(so, b); return; }
     if (b.hasAttribute('data-icsweek')){ download(icsFor(weekAll(st.week),'Saint Mina, Holmdel'), 'saint-mina-weekly-schedule.ics'); return; }
     if (b.hasAttribute('data-print')){ if (window.__svxClose) window.__svxClose(); setTimeout(function(){ window.print(); },50); return; }
     if (b.hasAttribute('data-agp')){ openAgpeya(); return; }
@@ -4145,7 +4178,10 @@ Midnight Praises</span>
   if (rightRing) rightRing.classList.add('svx-ring');
   place(); if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(place,0); }); window.addEventListener('load', place);
   if (phoneMq){ if (phoneMq.addEventListener) phoneMq.addEventListener('change',place); else phoneMq.addListener(place); }
-  if (location.hash==='#schedule'){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({svx:1},'',location.pathname+location.search+'#schedule'); }catch(e){} openFull(false); }
+  var lk=fromLink(location.hash);
+  if (lk || /^#schedule-/.test(location.hash)){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} if (lk){ st.auto=false; st.cat='all'; st.week=lk.day-dow(lk.day); st.sel=lk.day; st.open=lk.open; } try{ history.pushState({svx:1},'',location.pathname+location.search+'#schedule'); }catch(e){} openFull(false);
+    if (lk && lk.open!=null){ var goRow=function(){ var r0=root.querySelector('[data-tog="'+lk.open+'"]'); if (r0 && full){ r0.focus({preventScroll:true}); r0.scrollIntoView({block:'center'}); } }; if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(goRow,0); }); else setTimeout(goRow,0); window.addEventListener('load', function(){ if (full && !full.contains(document.activeElement) || document.activeElement===full.querySelector('.svx-x')) goRow(); }, {once:true}); } }
+  else if (location.hash==='#schedule'){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({svx:1},'',location.pathname+location.search+'#schedule'); }catch(e){} openFull(false); }
 
   render();
   // follow the page language, and keep "now" fresh
