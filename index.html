@@ -347,6 +347,9 @@ html.ar-wait body{visibility:hidden}
 html.hx-wait #top .hero-wrap{visibility:hidden}
 @media (prefers-reduced-motion:no-preference){#top .hero-wrap{animation:hxShow .35s ease-out backwards}html.hx-wait #top .hero-wrap{animation:none}}
 @keyframes hxShow{from{opacity:0}to{opacity:1}}
+/* nightly Dec 21: the laptop header stays on one row. At 1200-1299px wide the menu needed 15px more than the row had and dropped to a second row; and on a slow load, while the fonts arrive one by one, it jumped to two rows and back (layout shift 0.6-0.7). Slightly tighter gaps there, and no wrapping from 1200px up (901-1199px already had this). */
+@media (min-width:1200px){.hdr,.dnav{flex-wrap:nowrap!important}.brand-name,.dnav>*{white-space:nowrap}}
+@media (min-width:1200px) and (max-width:1299px){.hdr{gap:16px 20px!important}.dnav{gap:4px 16px!important}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
