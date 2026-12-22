@@ -350,6 +350,8 @@ html.hx-wait #top .hero-wrap{visibility:hidden}
 /* nightly Dec 21: the laptop header stays on one row. At 1200-1299px wide the menu needed 15px more than the row had and dropped to a second row; and on a slow load, while the fonts arrive one by one, it jumped to two rows and back (layout shift 0.6-0.7). Slightly tighter gaps there, and no wrapping from 1200px up (901-1199px already had this). */
 @media (min-width:1200px){.hdr,.dnav{flex-wrap:nowrap!important}.brand-name,.dnav>*{white-space:nowrap}}
 @media (min-width:1200px) and (max-width:1299px){.hdr{gap:16px 20px!important}.dnav{gap:4px 16px!important}}
+/* phones: a control reached with the keyboard stops above the fixed quick bar, not under it */
+@media (max-width:700px){html{scroll-padding-bottom:88px}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22}</style>
@@ -3723,6 +3725,10 @@ Midnight Praises</span>
     hymns:{c:'adult',g:'note',n:['Hymns class','فصل الألحان'],a:['All ages','لكل الأعمار'],d:['Learn the Coptic hymns of the Liturgy and the Praises with the cantors.','تعلّم الألحان القبطية للقداس والتسبحة مع المرتلين.']},
     follow:{c:'adult',g:'book',n:['Follow Me servants preparation','إعداد الخدام «اتبعني»'],a:['Future servants','الخدام الجدد'],d:['The St. Paul Disciples class that prepares new Sunday School servants.','فصل تلاميذ القديس بولس لإعداد خدام مدارس الأحد الجدد.']}
   };
+  // dated services that are not weekly
+  TY.nye={c:'pray',g:'star',n:['New Year’s Eve Celebration','احتفال ليلة رأس السنة'],s:['Then the Midnight Liturgy at 12:00 AM','يليه قداس منتصف الليل 12:00 ص'],d:['Ring in the New Year together as one parish family, then stay for the Midnight Divine Liturgy at 12 AM.','نستقبل العام الجديد معًا كعائلة واحدة في الكنيسة، ثم القداس الإلهي في منتصف الليل.']};
+  TY.litny={c:'lit',g:'chalice',n:['New Year’s Midnight Liturgy','قداس منتصف ليلة رأس السنة'],s:['The night of December 31 into January 1','ليلة 31 ديسمبر إلى 1 يناير'],d:LIT_D,live:1};
+  TY.elders={c:'adult',g:'people',n:['St. Joseph the Carpenter meeting','اجتماع القديس يوسف النجار'],a:['Elders','كبار السن'],d:['A gathering for the elders of the parish after the Saturday Liturgy.','لقاء لكبار السن في الكنيسة بعد قداس السبت.']};
   // ---- the week: [day 0=Sun, start, end (minutes after midnight), type, season rule]
   // season rule: 'k' only during Kiahk praises, 'n' not during Kiahk praises
   var W = [
@@ -3733,12 +3739,23 @@ Midnight Praises</span>
     [5,435,600,'lit'],[5,1110,1140,'agp'],[5,1140,1190,'adultar'],[5,1140,1190,'kidsbible'],[5,1140,1200,'hsyouth'],[5,1140,1230,'men'],[5,1200,1290,'college'],
     [6,465,630,'lit'],[6,960,1050,'vesp','n'],[6,930,1050,'vesp','k'],[6,1050,1140,'msss'],[6,1050,1140,'hsbible'],[6,1050,1140,'follow'],[6,1140,1260,'midn','n'],[6,1050,1380,'kiahk','k']
   ];
+  // One date only: [year, month 0-11, day, start, end, type, 1 = list it under "Special days ahead"]. Read from the parish calendar Dec 22 2026.
+  var ONE = [[2026,11,31,1170,1440,'nye',1],[2027,0,1,0,150,'litny',1],[2027,0,2,630,750,'elders']];
+  // Weekly services the parish calendar leaves out on one date: [year, month, day, type]
+  var SKIP = [[2026,11,31,'kiahk']];
+  // Great feasts whose Liturgy times the parish has not posted yet: eve, then the feast. Once posted: add the services to ONE and remove the entry here.
+  var FEASTS = [
+    {eve:[2027,0,6],day:[2027,0,7],n:['The Feast of the Nativity','عيد الميلاد المجيد'],l:['The Nativity Liturgy is traditionally prayed on the night of January 6.','يُصلّى قداس عيد الميلاد عادةً ليلة 6 يناير.']},
+    {eve:[2027,0,18],day:[2027,0,19],n:['The Feast of the Theophany','عيد الغطاس المجيد'],l:['The Theophany Liturgy is traditionally prayed on the night of January 18.','يُصلّى قداس عيد الغطاس عادةً ليلة 18 يناير.']}
+  ];
+  var CHECKED = [2026,11,22]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
   var DAYS = [['Sunday','الأحد'],['Monday','الاثنين'],['Tuesday','الثلاثاء'],['Wednesday','الأربعاء'],['Thursday','الخميس'],['Friday','الجمعة'],['Saturday','السبت']];
   var MON = [['January','يناير'],['February','فبراير'],['March','مارس'],['April','أبريل'],['May','مايو'],['June','يونيو'],['July','يوليو'],['August','أغسطس'],['September','سبتمبر'],['October','أكتوبر'],['November','نوفمبر'],['December','ديسمبر']];
   var GL = {
+    star:'<path d="M12 2.5l1.9 7.6 7.6 1.9-7.6 1.9L12 21.5l-1.9-7.6L2.5 12l7.6-1.9z"/>',
     chalice:'<path d="M7 4h10c0 5-2 8-5 8s-5-3-5-8zM12 12v6M8.5 20h7" /><path d="M9.5 7.5h5" opacity=".6"/>',
     censer:'<path d="M12 2v5M7 9h10l-1.5 6h-7zM9 15l-1 5M15 15l1 5M8 20h8"/><path d="M10 12h4" opacity=".6"/>',
     lamp:'<path d="M12 3c2 2.6 3 4 3 5.6a3 3 0 0 1-6 0C9 7 10 5.6 12 3z"/><path d="M6 14h12l-2 6H8zM12 11.6V14"/>',
@@ -3765,9 +3782,13 @@ Midnight Praises</span>
     var last=KIAHK[KIAHK.length-1]; if (n<=dn(last[3],last[4],last[5])) return false;
     return (y[1]===11 && y[2]>=12) || (y[1]===0 && y[2]<=6);
   }
+  function skipped(n,key){ return SKIP.some(function(x){ return x[3]===key && dn(x[0],x[1],x[2])===n; }); }
+  function feast(n){ for (var i=0;i<FEASTS.length;i++){ var f=FEASTS[i]; if (n===dn.apply(null,f.eve) || n===dn.apply(null,f.day)) return f; } return null; }
+  function special(n){ return !!feast(n) || ONE.some(function(x){ return x[6] && dn(x[0],x[1],x[2])===n; }); }
   function on(n){ // services on day n, in order
     var w=dow(n), k=inKiahk(n), out=[];
-    W.forEach(function(r,i){ if (r[0]!==w) return; if (r[4]==='k'&&!k) return; if (r[4]==='n'&&k) return; out.push({i:i,day:n,s:r[1],e:r[2],ty:TY[r[3]],key:r[3],rule:r[4]}); });
+    W.forEach(function(r,i){ if (r[0]!==w) return; if (r[4]==='k'&&!k) return; if (r[4]==='n'&&k) return; if (skipped(n,r[3])) return; out.push({i:i,day:n,s:r[1],e:r[2],ty:TY[r[3]],key:r[3],rule:r[4]}); });
+    ONE.forEach(function(x,j){ if (dn(x[0],x[1],x[2])===n) out.push({i:W.length+j,day:n,s:x[3],e:x[4],ty:TY[x[5]],key:x[5],once:1}); });
     return out.sort(function(a,b){ return a.s-b.s || a.e-b.e; });
   }
 
@@ -3821,7 +3842,7 @@ Midnight Praises</span>
 
   // ---- calendar file (.ics)
   function pad(x){ return (x<10?'0':'')+x; }
-  function stamp(n,m){ var d=ymd(n); return d[0]+pad(d[1]+1)+pad(d[2])+'T'+pad(Math.floor(m/60)%24)+pad(m%60)+'00'; }
+  function stamp(n,m){ if (m>=1440){ n+=1; m-=1440; } var d=ymd(n); return d[0]+pad(d[1]+1)+pad(d[2])+'T'+pad(Math.floor(m/60)%24)+pad(m%60)+'00'; }
   function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
   // Kiahk seasons that end on or after day n (the listed years, then Dec 12 to Jan 6), as [first, last] day numbers
   function seasons(n, count){
@@ -3839,10 +3860,12 @@ Midnight Praises</span>
   // The calendar file has to stay right after the season turns: a Kiahk-only service repeats only through each
   // Kiahk (this one and the next two); a service paused in Kiahk repeats every week except those Kiahk days.
   function seasonal(o){
+    if (o.once) return [{o:o, day:o.day}];
+    var sk=SKIP.filter(function(x){ return x[3]===o.key && dow(dn(x[0],x[1],x[2]))===dow(o.day) && dn(x[0],x[1],x[2])>=o.day; }).map(function(x){ return stamp(dn(x[0],x[1],x[2]),o.s); });
     if (o.rule==='k') return seasons(o.day,3).map(function(z,j){
-      var d=j? first(dow(o.day), z[0]) : o.day; return {o:o, day:d, rr:'RRULE:FREQ=WEEKLY;UNTIL='+untilUTC(z[1])};
+      var d=j? first(dow(o.day), z[0]) : o.day; return {o:o, day:d, rr:'RRULE:FREQ=WEEKLY;UNTIL='+untilUTC(z[1]), ex:j?[]:sk};
     });
-    var ex=[];
+    var ex=sk;
     if (o.rule==='n') seasons(o.day,3).forEach(function(z){ for (var d=first(dow(o.day), Math.max(z[0],o.day)); d<=z[1]; d+=7) ex.push(stamp(d,o.s)); });
     return [{o:o, day:o.day, rr:'RRULE:FREQ=WEEKLY', ex:ex}];
   }
@@ -3851,7 +3874,7 @@ Midnight Praises</span>
     var all=[], have={};
     for (var k=0;k<7;k++) on(a+k).forEach(function(o){ all.push(o); have[o.i]=1; });
     W.forEach(function(r,i){
-      if (have[i] || !r[4]) return;
+      if (have[i] || (!r[4] && !SKIP.some(function(x){ return x[3]===r[3]; }))) return;
       for (var d=first(r[0],a); d<a+400; d+=7){ var o=on(d).filter(function(x){ return x.i===i; })[0]; if (o){ all.push(o); return; } }
     });
     return all;
@@ -3863,7 +3886,7 @@ Midnight Praises</span>
       'BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
     list.forEach(function(o0){ seasonal(o0).forEach(function(v){
       var o=v.o, d=v.day, sum=o.ty.n[0]+(o.ty.p?' ('+o.ty.p[0]+')':''), note=o.rule==='k'?'\nHeld during Kiahk (Dec 12 to Jan 6).':o.rule==='n'?'\nNot held during Kiahk (Dec 12 to Jan 6).':'';
-      L2.push('BEGIN:VEVENT','UID:svx-'+o.key+'-'+o.i+'-'+stamp(d,o.s)+'@stminacoc.com','DTSTAMP:'+u,'DTSTART;TZID=America/New_York:'+stamp(d,o.s),'DTEND;TZID=America/New_York:'+stamp(d,o.e),v.rr);
+      L2.push('BEGIN:VEVENT','UID:svx-'+o.key+'-'+o.i+'-'+stamp(d,o.s)+'@stminacoc.com','DTSTAMP:'+u,'DTSTART;TZID=America/New_York:'+stamp(d,o.s),'DTEND;TZID=America/New_York:'+stamp(d,o.e)); if (v.rr) L2.push(v.rr);
       if (v.ex && v.ex.length) L2.push('EXDATE;TZID=America/New_York:'+v.ex.join(','));
       L2.push('SUMMARY:'+icsEsc(sum+' · Saint Mina'),'LOCATION:'+icsEsc(ADDR),'DESCRIPTION:'+icsEsc(o.ty.d[0]+(o.ty.live?'\nWatch live: '+YTL:'')+note+'\nTimes can change for feasts and fasts; see the parish calendar.'),'END:VEVENT');
     }); });
@@ -3976,7 +3999,7 @@ Midnight Praises</span>
   '.svx-row:hover{background:#F6EFE2}',
   '.svx-row .t{font-weight:700;color:#1E3A6E;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}',
   '.svx-row .t small{display:block;font-weight:400;color:#6E5F45;font-size:13px}',
-  '.svx-g{width:30px;height:30px}',
+  '.svx-g{width:30px;height:30px;flex:none}',
   '.svx-row .nm{font-weight:700;font-size:18px;line-height:1.25}',
   '.svx-row .sub{display:block;font-weight:400;font-size:15px;color:#6B5A3E}',
   '.svx-row .chev{color:#B8862B;transition:transform .2s}',
@@ -3990,6 +4013,20 @@ Midnight Praises</span>
   '.svx-more p{margin:0 0 12px;max-width:640px}',
   '.svx-more .acts{display:flex;flex-wrap:wrap;gap:8px}',
   '.svx-empty{padding:26px 6px;color:#6B5A3E;font-style:italic}',
+  '.svx-dots-s{position:absolute;top:36px;inset-inline-end:calc(50% - 27px);font-size:13px;line-height:1;color:#8A6214;font-style:normal}','@media (max-width:760px){.svx-dots-s{top:32px;inset-inline-end:calc(50% - 21px);font-size:11px}}','@media (min-width:761px){html.ar .svx-day{padding-top:20px}html.ar .svx-day .tt{top:1px;font-size:12px;letter-spacing:0;line-height:1.5}html.ar .svx-dots-s{top:46px}}',
+  '.svx-feast{display:flex;gap:14px;align-items:flex-start;border:1px solid #C9A04A;border-radius:12px;background:#fff;padding:14px 16px;margin:8px 0 16px;color:#3D3426;font-size:16px}',
+  '.svx-feast:focus{outline:none}.svx-feast:focus-visible{outline:2px solid #B8862B;outline-offset:3px}',
+  '.svx-feast b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.15;color:#1E3A6E;margin-bottom:3px}',
+  '.svx-feast a{color:#8E2A22;font-weight:700;white-space:nowrap}',
+  '.svx-ahead{margin-top:24px}',
+  '.svx-ahead h4{margin:0 0 6px;font:700 13px/1.4 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6214}',
+  '.svx-ahead ul{list-style:none;margin:0;padding:0;border-top:1px solid #B8862B}',
+  '.svx-ahead li{border-bottom:1px solid #E4D6BC}',
+  '.svx-ahead button{font:inherit;width:100%;background:none;border:0;cursor:pointer;text-align:start;display:grid;grid-template-columns:198px minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:11px 6px;color:#1F1A14}',
+  '.svx-ahead button:hover{background:#F6EFE2}',
+  '.svx-ahead .ad{font-weight:700;color:#1E3A6E;font-size:16px}.svx-ahead .an{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;line-height:1.2}.svx-ahead .at{font-size:15px;color:#6B5A3E}',
+  '@media (max-width:760px){.svx-ahead button{grid-template-columns:minmax(0,1fr) auto}.svx-ahead .an{grid-column:1/-1;grid-row:1}}',
+  'html.ar .svx-feast b,html.ar .svx-ahead .an{font-family:"Amiri",serif}html.ar .svx-ahead h4{letter-spacing:0;font-size:15px;font-family:"Noto Naskh Arabic",sans-serif}',
   '.svx-foot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}',
   '.svx-foot .nt{flex:1 1 280px;font-size:14px;color:#6B5A3E;min-width:0}',
   '#services>.svx-coming{max-width:1200px;margin:18px auto 0;padding:0 24px;box-sizing:border-box}',
@@ -4081,6 +4118,7 @@ Midnight Praises</span>
   function ribbon(n, list){
     var A=240, B=1440, R=B-A, lanes=[], bars='';
     list.forEach(function(o){
+      if (o.e<=A) return; // after midnight: before the line starts
       var lane=0; while (lanes[lane]!=null && lanes[lane]>o.s) lane++; lanes[lane]=o.e;
       var l=(Math.max(o.s,A)-A)/R*100, w=Math.max((Math.min(o.e,B)-Math.max(o.s,A))/R*100,1.2), past=(n*1440+o.e)<=now().t;
       bars+='<span class="b'+(past?' past':'')+'" data-open="'+o.i+'" style="left:'+l+'%;width:'+w+'%;top:'+(lane*10)+'px;background:'+COL[o.ty.c]+'"></span>';
@@ -4089,6 +4127,20 @@ Midnight Praises</span>
     [360,720,1080].forEach(function(m){ h+='<span class="tk" style="top:'+(hgt+12)+'px;left:'+((m-A)/R*100)+'%">'+(m===720?(ar()?'الظهر':'Noon'):tm(m).replace(':00',''))+'</span>'; });
     var T=now(); if (n===T.day && T.min>=A) h+='<span class="nw" style="height:'+(hgt+6)+'px;left:'+((T.min-A)/R*100)+'%"></span>';
     return h+'</div>';
+  }
+  function feastNote(n){
+    var f=feast(n); if (!f) return '';
+    return '<div class="svx-feast" tabindex="-1">'+icon('star','#8A6214')+'<div><b>'+esc(tx(f.n))+(n===dn.apply(null,f.eve)?(ar()?' · ليلة العيد':' · the eve'):'')+'</b>'+esc(tx(f.l))+' '+(ar()?'لم تُعلن الكنيسة موعده بعد، وقد تتغير المواعيد المعتادة أدناه. اتصل بالمكتب قبل الحضور: ':'The parish has not posted its time yet, and the regular times below may change. Please call before you come: ')+'<a href="tel:+17323321052" dir="ltr">(732) 332-1052</a></div></div>';
+  }
+  // the next four weeks' special days, each a tap away from its place in the schedule
+  function ahead(){
+    var T=now(), a=[];
+    ONE.forEach(function(x,j){ var n=dn(x[0],x[1],x[2]); if (x[6] && n*1440+x[4]>T.t && n<=T.day+28) a.push({n:n,s:x[3],i:W.length+j,nm:TY[x[5]].n,d:longDate(n),t:tm(x[3])}); });
+    FEASTS.forEach(function(f){ var e=dn.apply(null,f.eve), n=dn.apply(null,f.day), y=ymd(e), z=ymd(n);
+      if (n>=T.day && e<=T.day+28) a.push({n:Math.max(e,T.day),s:1441,i:-1,nm:f.n,d:ar()?y[2]+' و'+z[2]+' '+tx(MON[z[1]]):tx(MON[y[1]])+' '+y[2]+' and '+z[2],t:ar()?'يُعلن الموعد قريبًا':'Time to be posted'}); });
+    if (!a.length) return '';
+    a.sort(function(p,q){ return p.n-q.n || p.s-q.s; });
+    return '<div class="svx-ahead"><h4>'+(ar()?'أيام مميزة قادمة':'Special days ahead')+'</h4><ul>'+a.map(function(o){ return '<li><button type="button" data-goto="'+o.n+'" data-open="'+o.i+'"><span class="ad">'+esc(o.d)+' </span><span class="an">'+esc(tx(o.nm))+' </span><span class="at">'+esc(o.t)+'</span></button></li>'; }).join('')+'</ul></div>';
   }
   function render(){
     L = document.documentElement.classList.contains('ar') ? 'ar' : 'en';
@@ -4099,16 +4151,17 @@ Midnight Praises</span>
     h+='<h2 id="svx-h">'+(ar()?'مواعيد الصلوات والاجتماعات':'Services and meetings')+'</h2>';
     h+='<p class="svx-ps">'+(ar()?'«فرحت بالقائلين لي: إلى بيت الرب نذهب»<span>مزمور 122: 1</span>':'“I was glad when they said unto me, Let us go into the house of the Lord.”<span>Psalm 122:1</span>')+'</p></div>';
     h+='<div class="svx-now" role="status" aria-live="polite">'+nowCard()+'</div></div>';
-    if (inKiahk(st.week) || inKiahk(st.week+6)) h+='<div class="svx-season">'+icon('lamp','#F3D58A')+'<span>'+(ar()?'<b>شهر كيهك:</b> تسبحة كيهك مساء الثلاثاء والخميس، وسهرة السبت حتى 11 مساءً.':'<b>The month of Kiahk:</b> Kiahk Praises on Tuesday and Thursday evenings, and a vigil every Saturday until 11 PM.')+'</span></div>';
+    if (inKiahk(st.week) || inKiahk(st.week+6)) h+='<div class="svx-season">'+icon('lamp','#F3D58A')+'<span>'+(ar()?'<b>شهر كيهك:</b> تسبحة كيهك مساء الثلاثاء والخميس، وسهرة السبت حتى 11 مساءً.':'<b>The month of Kiahk:</b> Kiahk Praises on Tuesday and Thursday evenings, and a vigil every Saturday until 11 PM.')+SKIP.filter(function(x){ var n=dn(x[0],x[1],x[2]); return x[3]==='kiahk' && n>=st.week && n<st.week+7; }).map(function(x){ var d=longDate(dn(x[0],x[1],x[2])); return ar()?' لا توجد تسبحة كيهك يوم '+d+'.':' No Praises on '+d+'.'; }).join('')+'</span></div>';
     h+='<div class="svx-card"><div class="svx-days">';
     h+='<button type="button" class="svx-wk" data-wk="-1" aria-label="'+(ar()?'الأسبوع السابق':'Previous week')+'"'+(rel<=-1?' disabled':'')+'>‹</button><div class="svx-tabs" role="tablist" aria-label="'+(ar()?'أيام الأسبوع':'Days of the week')+'">';
     for (var k=0;k<7;k++){
       var n=st.week+k, d=ymd(n), sel=n===st.sel, isT=n===N.day;
-      h+='<button type="button" role="tab" id="svx-t'+k+'" aria-controls="svx-p" class="svx-day'+(isT?' is-today':'')+(n<N.day?' is-past':'')+'" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-day="'+n+'">'+(isT?'<span class="tt">'+(ar()?'اليوم':'Today')+' </span>':'')+'<span class="dw">'+esc(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(n)]:DAYS[dow(n)][0].slice(0,3))+' </span><span class="dd">'+d[2]+'</span><span class="svx-sr"> '+esc(tx(MON[d[1]]))+'</span><span class="dots" aria-hidden="true">'+dots(n)+'</span></button>';
+      h+='<button type="button" role="tab" id="svx-t'+k+'" aria-controls="svx-p" class="svx-day'+(isT?' is-today':'')+(n<N.day?' is-past':'')+'" aria-selected="'+sel+'" tabindex="'+(sel?0:-1)+'" data-day="'+n+'">'+(isT?'<span class="tt">'+(ar()?'اليوم':'Today')+' </span>':'')+'<span class="dw">'+esc(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(n)]:DAYS[dow(n)][0].slice(0,3))+' </span><span class="dd">'+d[2]+'</span><span class="svx-sr"> '+esc(tx(MON[d[1]]))+'</span><span class="dots" aria-hidden="true">'+dots(n)+'</span>'+(special(n)?'<em class="svx-dots-s" aria-hidden="true">✦</em><span class="svx-sr"> '+(ar()?'يوم مميز':'special day')+'</span>':'')+'</button>';
     }
     h+='</div><button type="button" class="svx-wk" data-wk="1" aria-label="'+(ar()?'الأسبوع التالي':'Next week')+'"'+(rel>=8?' disabled':'')+'>›</button></div>';
     var selK=(st.sel-st.week);
     h+='<div class="svx-body" id="svx-p" role="tabpanel" aria-labelledby="svx-t'+selK+'"><div class="svx-dh"><h3>'+(st.sel===N.day+1?esc(ar()?'غدًا · ':'Tomorrow · '):'')+esc(longDate(st.sel))+'</h3>'+(st.sel!==N.day?'<button type="button" class="today-back" data-today="1">'+(ar()?'العودة إلى اليوم':'Back to today')+'</button>':'')+'</div>';
+    h+=feastNote(st.sel);
     h+='<div class="svx-cats" role="group" aria-label="'+(ar()?'اعرض':'Show')+'">';
     CATS.forEach(function(c){ h+='<button type="button" class="svx-cat" data-cat="'+c[0]+'" aria-pressed="'+(st.cat===c[0])+'">'+(c[0]!=='all'?'<i style="background:'+COL[c[0]]+'"></i>':'')+esc(tx(c[1]))+'</button>'; });
     h+='</div>';
@@ -4124,20 +4177,21 @@ Midnight Praises</span>
       h+='<span class="t">'+tm(o.s)+'<small>'+(ar()?'حتى ':'to ')+tm(o.e)+'</small></span>'+icon(o.ty.g,COL[o.ty.c]);
       h+='<span><span class="nm">'+esc(tx(o.ty.n))+(isLive?'<span class="svx-badge"><span class="svx-pulse" aria-hidden="true" style="width:7px;height:7px;background:#fff"></span>'+(ar()?'الآن':'Now')+'</span>':'')+(soon?'<span class="svx-badge soon">'+(ar()?'قريبًا':'Soon')+'</span>':'')+(o.ty.live&&!isLive&&!past?'<span class="svx-badge str">'+(ar()?'بث مباشر':'Streamed')+'</span>':'')+'</span>'+(sub.length?'<span class="sub">'+esc(sub.join(' · '))+'</span>':'')+'</span><span class="chev">'+CHEV+'</span></button>';
       h+='<div class="svx-more" id="'+id+'"'+(open?'':' hidden')+'><p>'+esc(tx(o.ty.d))+' <span style="color:#6E5F44">('+(ar()?'المدة ':'About ')+dur(o.e-o.s)+')</span></p><div class="acts">';
-      h+='<button type="button" class="svx-btn" data-ics="'+o.i+'" data-day="'+st.sel+'">'+CAL+(ar()?'أضف إلى تقويمي (كل أسبوع)':'Add to my calendar (weekly)')+'</button>';
+      h+='<button type="button" class="svx-btn" data-ics="'+o.i+'" data-day="'+st.sel+'">'+CAL+(o.once?(ar()?'أضف إلى تقويمي':'Add to my calendar'):ar()?'أضف إلى تقويمي (كل أسبوع)':'Add to my calendar (weekly)')+'</button>';
       if (o.ty.live) h+='<a class="svx-btn" href="'+YTL+'">'+PLAY+(ar()?'شاهد على يوتيوب':'Watch on YouTube')+'</a>';
       if (o.ty.agp) h+='<button type="button" class="svx-btn" data-agp="1">'+icon('candle','#8A6214')+(ar()?'صلِّ الأجبية الآن':'Pray the Agpeya now')+'</button>';
       if (o.ty.c==='lit' && document.getElementById('first-visit')) h+='<a class="svx-btn" href="#first-visit">'+(ar()?'قداسك الأول':'Your first Liturgy')+'</a>';
       h+='<button type="button" class="svx-btn" data-share="'+o.i+'" data-day="'+st.sel+'">'+SHARE+'<span>'+(ar()?'ادعُ صديقًا':'Invite a friend')+'</span></button>';
       h+='<a class="svx-btn" href="#getting-here">'+PIN+(ar()?'الاتجاهات':'Directions')+'</a></div></div></li>';
     });
-    h+='</ol></div></div>';
+    h+='</ol>'+ahead()+'</div></div>';
     h+='<div class="svx-foot"><button type="button" class="svx-btn" data-icsweek="1">'+CAL+(ar()?'أضف الأسبوع كله إلى تقويمي':'Add the whole week to my calendar')+'</button><button type="button" class="svx-btn" data-print="1">'+PRINT+(ar()?'اطبع الأسبوع':'Print this week')+'</button>';
     h+='<a class="svx-btn" href="https://www.saintmina-holmdel.org/index.php/services/calendar">'+(ar()?'تقويم الكنيسة الكامل':'Full parish calendar')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></a>';
-    h+='<span class="nt">'+(ar()?'المواعيد بتوقيت هولمدل، من تقويم الكنيسة. قد تتغير في الأعياد والأصوام.':'Holmdel time, from the parish calendar. Feasts and fasts can change them.')+'</span></div>';
+    var ck=CHECKED;
+    h+='<span class="nt">'+(ar()?'المواعيد بتوقيت هولمدل، روجعت على تقويم الكنيسة في '+ck[2]+' '+tx(MON[ck[1]])+'. قد تتغير في الأعياد والأصوام.':'Holmdel time, checked against the parish calendar on '+tx(MON[ck[1]])+' '+ck[2]+'. Feasts and fasts can change them.')+'</span></div>';
     // print: the whole week as a plain table
     h+='<div class="svx-print"><table>';
-    for (var p=0;p<7;p++){ var pn=st.week+p, pl=on(pn); h+='<tr><th>'+esc(longDate(pn))+'</th><td>'+(pl.length?pl.map(function(o){ return '<div><span>'+esc(tx(o.ty.n))+(o.ty.p?' ('+esc(tx(o.ty.p))+')':'')+'</span><span>'+span(o.s,o.e)+'</span></div>'; }).join(''):'—')+'</td></tr>'; }
+    for (var p=0;p<7;p++){ var pn=st.week+p, pl=on(pn); h+='<tr><th>'+esc(longDate(pn))+'</th><td>'+(feast(pn)?'<div><b>'+esc(tx(feast(pn).n))+'</b><span>'+(ar()?'يُعلن موعد القداس، والمواعيد أدناه قد تتغير':'Liturgy time to be posted; times below may change')+'</span></div>':'')+(pl.length?pl.map(function(o){ return '<div><span>'+esc(tx(o.ty.n))+(o.ty.p?' ('+esc(tx(o.ty.p))+')':'')+'</span><span>'+span(o.s,o.e)+'</span></div>'; }).join(''):'—')+'</td></tr>'; }
     h+='</table></div>';
     var focusSel = root.contains(document.activeElement) ? document.activeElement.getAttribute('data-day') || document.activeElement.getAttribute('data-tog') || document.activeElement.getAttribute('data-cat') || document.activeElement.getAttribute('data-wk') : null, fattr = focusSel==null?null:(document.activeElement.hasAttribute('data-day')&&document.activeElement.getAttribute('role')==='tab'?'data-day':document.activeElement.hasAttribute('data-tog')?'data-tog':document.activeElement.hasAttribute('data-cat')?'data-cat':'data-wk');
     root.innerHTML=h;
@@ -4160,7 +4214,7 @@ Midnight Praises</span>
     if (b.hasAttribute('data-print')){ if (window.__svxClose) window.__svxClose(); setTimeout(function(){ window.print(); },50); return; }
     if (b.hasAttribute('data-agp')){ openAgpeya(); return; }
     if (b.hasAttribute('data-today')){ st.week=N.day-dow(N.day); st.sel=N.day; st.open=null; render(); var t=root.querySelector('.svx-day[aria-selected="true"]'); if (t) t.focus({preventScroll:true}); return; }
-    if (b.hasAttribute('data-goto')){ var gd=+b.getAttribute('data-goto'); st.week=gd-dow(gd); st.sel=gd; st.open=+b.getAttribute('data-open'); render(); var r=root.querySelector('[data-tog="'+st.open+'"]'); if (r){ r.focus({preventScroll:true}); r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } return; }
+    if (b.hasAttribute('data-goto')){ var gd=+b.getAttribute('data-goto'); st.week=gd-dow(gd); st.sel=gd; st.open=+b.getAttribute('data-open'); st.cat='all'; render(); var r=root.querySelector('[data-tog="'+st.open+'"]'); if (r){ r.focus({preventScroll:true}); r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } else { var fe=root.querySelector('.svx-feast'); if (fe){ fe.focus({preventScroll:true}); fe.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } } return; }
     if (b.hasAttribute('data-wk')){ st.week+=7*(+b.getAttribute('data-wk')); var cur=now().day; st.sel = (cur>=st.week&&cur<st.week+7)?cur:st.week; st.open=null; render(); return; }
     if (b.getAttribute('role')==='tab'){ st.sel=+b.getAttribute('data-day'); st.open=null; render(); return; }
     if (b.hasAttribute('data-cat')){ st.cat=b.getAttribute('data-cat'); try{localStorage.setItem('svx-cat',st.cat);}catch(x){} render(); return; }
