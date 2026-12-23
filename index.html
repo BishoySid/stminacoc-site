@@ -3615,7 +3615,8 @@ Midnight Praises</span>
     }
     if (id==='verse-ref'){var k=s.replace(/ \(KJV\)$/,''); if(VERSES[k]) return VERSES[k][1]+' (ترجمة فاندايك)';}
     if (id==='verse-text'){var r=document.getElementById('verse-ref'), rk=r&&(r.__en||r.textContent).replace(/ \(KJV\)$/,''); if(VERSES[rk]) return VERSES[rk][0];}
-    if ((m=s.match(/^Next: (.+), (today|tomorrow|\w+day) at (.+)\.$/))){var when=m[2]==='today'?'اليوم':m[2]==='tomorrow'?'غدًا':'يوم '+(T[m[2]]||m[2]); return 'التالي: '+(T[m[1]]||m[1])+'، '+when+' الساعة '+ampm(m[3])+'.';}
+    if ((m=s.match(/^Next: (.+), (today|tonight|tomorrow|\w+day) at (.+)\.$/))){var when=m[2]==='tonight'?'الليلة':m[2]==='today'?'اليوم':m[2]==='tomorrow'?'غدًا':'يوم '+(T[m[2]]||m[2]); return 'التالي: '+(T[m[1]]||m[1])+'، '+when+' الساعة '+ampm(m[3])+'.';}
+    if ((m=s.match(/^(Next|Today): The Feast of the (Nativity|Theophany)(, time to be posted)?\.$/))) return (m[1]==='Today'?'اليوم: ':'التالي: ')+(m[2]==='Nativity'?'عيد الميلاد المجيد':'عيد الغطاس المجيد')+(m[3]?'، يُعلن الموعد قريبًا':'')+'.';
     if ((m=s.match(/^Live now: (.+)\.$/))) return 'مباشر الآن: '+(T[m[1]]||m[1])+'.';
     if ((m=s.match(/^Text STMINA to (.+)$/))) return 'أرسل STMINA إلى '+m[1];
     if (/^\d{1,2}:\d\d\s?(AM|PM)$/.test(s)) return ampm(s);
@@ -3842,6 +3843,10 @@ Midnight Praises</span>
     {eve:[2027,0,6],day:[2027,0,7],n:['The Feast of the Nativity','عيد الميلاد المجيد'],l:['The Nativity Liturgy is traditionally prayed on the night of January 6.','يُصلّى قداس عيد الميلاد عادةً ليلة 6 يناير.']},
     {eve:[2027,0,18],day:[2027,0,19],n:['The Feast of the Theophany','عيد الغطاس المجيد'],l:['The Theophany Liturgy is traditionally prayed on the night of January 18.','يُصلّى قداس عيد الغطاس عادةً ليلة 18 يناير.']}
   ];
+  // From noon on the eve to the end of the feast, the weekly times cannot be trusted while the feast's own are not posted:
+  // the "next" and "praying now" lines name the feast instead of an ordinary service.
+  function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
+  window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
   var CHECKED = [2026,11,22]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
@@ -3930,7 +3935,11 @@ Midnight Praises</span>
   // ---- now / next across the coming days
   function nowNext(){
     var T=now().t, live=[], next=null;
-    for (var n=N.day-1;n<=N.day+8;n++) on(n).forEach(function(o){ var a=n*1440+o.s, b=n*1440+o.e; if (T>=a && T<b) live.push(o); else if (a>T && (!next || a<next.day*1440+next.s)) next=o; });
+    FEASTS.forEach(function(f){ // a feast without posted times stands in for that evening and day
+      var e=dn.apply(null,f.eve), d=dn.apply(null,f.day), a=e*1440+720, end=on(d).reduce(function(m,o){ return Math.max(m,o.e); },1080);
+      if (T<d*1440+end && e<=N.day+8 && (!next || a<next.day*1440+next.s)) next={feast:f, day:Math.max(e,N.day), s:720, i:-1, today:N.day===d};
+    });
+    for (var n=N.day-1;n<=N.day+8;n++) on(n).forEach(function(o){ if (unsure(o)) return; var a=n*1440+o.s, b=n*1440+o.e; if (T>=a && T<b) live.push(o); else if (a>T && (!next || a<next.day*1440+next.s)) next=o; });
     return {live:live, next:next, t:T};
   }
 
@@ -4187,21 +4196,28 @@ Midnight Praises</span>
   var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></svg>';
   var PRINT='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z"/></g></svg>';
 
-  function dayWord(d){ return d===N.day ? (ar()?'اليوم':'Today') : d===N.day+1 ? (ar()?'غدًا':'Tomorrow') : tx(DAYS[dow(d)]); }
+  function prayer(o){ return /^(lit|pray)$/.test(o.ty.c) && o.key!=='nye'; } // a class or a celebration is "happening", not "praying"
+  function tonight(o){ return o.day===N.day+1 && o.s<180 && now().min>=1020; } // a service just after midnight is still tonight's
+  function dayWord(d, o){ return o && tonight(o) ? (ar()?'الليلة':'Tonight') : d===N.day ? (ar()?'اليوم':'Today') : d===N.day+1 ? (ar()?'غدًا':'Tomorrow') : tx(DAYS[dow(d)]); }
   function nowCard(){
     var x=nowNext(), h='';
     if (x.live.length){
       var o=x.live[0], more=x.live.length-1;
-      h+='<div class="k"><span class="svx-pulse" aria-hidden="true"></span>'+(ar()?'نصلّي الآن':'Praying now')+'</div>';
+      h+='<div class="k"><span class="svx-pulse" aria-hidden="true"></span>'+(prayer(o)?(ar()?'نصلّي الآن':'Praying now'):(ar()?'يُقام الآن':'Happening now'))+'</div>';
       h+='<div class="n">'+esc(tx(o.ty.n))+'</div>';
       h+='<div class="w">'+(o.ty.p?esc(tx(o.ty.p))+' · ':'')+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b>'+(more>0?(ar()?' · '+(more===1?'وخدمة أخرى':more===2?'وخدمتان أخريان':'و'+more+' خدمات أخرى'):' · and '+more+' more'):'')+'</div>';
       h+='<div class="acts">'+(o.ty.live?'<a class="svx-btn gold" href="'+YTL+'">'+PLAY+(ar()?'شاهد مباشرة':'Watch live')+'</a>':'')+'<a class="svx-btn ghost" href="#getting-here">'+PIN+(ar()?'كيف تصل إلينا':'Find us')+'</a></div>';
       if (x.next){ // what comes after the service that is live now
         var t=x.next;
-        h+='<div class="th"><span class="tk">'+(ar()?'ثم':'Then')+'</span><button type="button" class="tl" data-goto="'+t.day+'" data-open="'+t.i+'">'+esc(tx(t.ty.n))+'</button> · '+dayWord(t.day)+(ar()?'، ':', ')+tm(t.s)+'</div>';
+        h+='<div class="th"><span class="tk">'+(ar()?'ثم':'Then')+'</span><button type="button" class="tl" data-goto="'+t.day+'" data-open="'+t.i+'">'+esc(tx(t.feast?t.feast.n:t.ty.n))+'</button> · '+(t.feast?(t.today?dayWord(t.day):feastDates(t.feast))+' · '+(ar()?'يُعلن الموعد قريبًا':'time to be posted'):dayWord(t.day,t)+(ar()?'، ':', ')+tm(t.s))+'</div>';
       }
+    } else if (x.next && x.next.feast){
+      var q=x.next;
+      h+='<div class="k">'+(q.today?(ar()?'اليوم':'Today'):(ar()?'العيد القادم':'The feast ahead'))+'</div><div class="n">'+esc(tx(q.feast.n))+'</div>';
+      h+='<div class="w"><b>'+feastDates(q.feast)+'</b> · '+(q.today?(ar()?'قد تتغير مواعيد اليوم المعتادة':'Today’s regular times may change'):(ar()?'يُعلن موعد القداس قريبًا':'Liturgy time to be posted'))+'</div>';
+      h+='<div class="acts"><a class="svx-btn gold" href="tel:+17323321052">'+(ar()?'اتصل للتأكد من الموعد':'Call to confirm the time')+'</a><button type="button" class="svx-btn ghost" data-goto="'+q.day+'" data-open="-1">'+(ar()?'التفاصيل':'Details')+'</button></div>';
     } else if (x.next){
-      var n=x.next, delta=n.day*1440+n.s-x.t, when = dayWord(n.day);
+      var n=x.next, delta=n.day*1440+n.s-x.t, when = dayWord(n.day,n);
       h+='<div class="k">'+(ar()?'الخدمة التالية':'Next at Saint Mina')+'</div>';
       h+='<div class="n">'+esc(tx(n.ty.n))+'</div>';
       h+='<div class="w"><b>'+when+(ar()?'، ':', ')+tm(n.s)+'</b>'+(n.ty.p?' · '+esc(tx(n.ty.p)):'')+' · <span class="svx-cd">'+until(delta)+'</span></div>';
@@ -4222,6 +4238,7 @@ Midnight Praises</span>
     var T=now(); if (n===T.day && T.min>=A) h+='<span class="nw" style="height:'+(hgt+6)+'px;left:'+((T.min-A)/R*100)+'%"></span>';
     return h+'</div>';
   }
+  function feastDates(f){ var y=ymd(dn.apply(null,f.eve)), z=ymd(dn.apply(null,f.day)); return ar()?y[2]+' و'+z[2]+' '+tx(MON[z[1]]):tx(MON[y[1]])+' '+y[2]+' and '+z[2]; }
   function feastNote(n){
     var f=feast(n); if (!f) return '';
     return '<div class="svx-feast" tabindex="-1">'+icon('star','#8A6214')+'<div><b>'+esc(tx(f.n))+(n===dn.apply(null,f.eve)?(ar()?' · ليلة العيد':' · the eve'):'')+'</b>'+esc(tx(f.l))+' '+(ar()?'لم تُعلن الكنيسة موعده بعد، وقد تتغير المواعيد المعتادة أدناه. اتصل بالمكتب قبل الحضور: ':'The parish has not posted its time yet, and the regular times below may change. Please call before you come: ')+'<a href="tel:+17323321052" dir="ltr">(732) 332-1052</a></div></div>';
@@ -4230,8 +4247,8 @@ Midnight Praises</span>
   function ahead(){
     var T=now(), a=[];
     ONE.forEach(function(x,j){ var n=dn(x[0],x[1],x[2]); if (x[6] && n*1440+x[4]>T.t && n<=T.day+28) a.push({n:n,s:x[3],i:W.length+j,nm:TY[x[5]].n,d:longDate(n),t:tm(x[3])}); });
-    FEASTS.forEach(function(f){ var e=dn.apply(null,f.eve), n=dn.apply(null,f.day), y=ymd(e), z=ymd(n);
-      if (n>=T.day && e<=T.day+28) a.push({n:Math.max(e,T.day),s:1441,i:-1,nm:f.n,d:ar()?y[2]+' و'+z[2]+' '+tx(MON[z[1]]):tx(MON[y[1]])+' '+y[2]+' and '+z[2],t:ar()?'يُعلن الموعد قريبًا':'Time to be posted'}); });
+    FEASTS.forEach(function(f){ var e=dn.apply(null,f.eve), n=dn.apply(null,f.day);
+      if (n>=T.day && e<=T.day+28) a.push({n:Math.max(e,T.day),s:1441,i:-1,nm:f.n,d:feastDates(f),t:ar()?'يُعلن الموعد قريبًا':'Time to be posted'}); });
     if (!a.length) return '';
     a.sort(function(p,q){ return p.n-q.n || p.s-q.s; });
     return '<div class="svx-ahead"><h4>'+(ar()?'أيام مميزة قادمة':'Special days ahead')+'</h4><ul>'+a.map(function(o){ return '<li><button type="button" data-goto="'+o.n+'" data-open="'+o.i+'"><span class="ad">'+esc(o.d)+' </span><span class="an">'+esc(tx(o.nm))+' </span><span class="at">'+esc(o.t)+'</span></button></li>'; }).join('')+'</ul></div>';
@@ -4265,11 +4282,11 @@ Midnight Praises</span>
     if (!list.length) h+='<li class="svx-empty">'+(ar()?'لا توجد صلوات أو اجتماعات منتظمة يوم الاثنين. الكنيسة تصلي معك في البيت: صلِّ الأجبية.':'No regular services on Monday. Pray with the Church at home: the Agpeya is always open.')+' <button type="button" class="svx-btn" data-agp="1">'+icon('candle','#8A6214')+(ar()?'صلِّ الأجبية':'Pray the Agpeya')+'</button></li>';
     else if (!shown.length) h+='<li class="svx-empty">'+(ar()?'لا شيء من هذا النوع في هذا اليوم.':'Nothing of this kind on this day.')+'</li>';
     shown.forEach(function(o){
-      var a=st.sel*1440+o.s, b=st.sel*1440+o.e, isLive=T>=a&&T<b, past=T>=b, soon=!isLive&&a>T&&a-T<=90, open=st.open===o.i, id='svx-m'+o.i;
+      var a=st.sel*1440+o.s, b=st.sel*1440+o.e, isLive=T>=a&&T<b&&!unsure(o), past=T>=b, soon=!unsure(o)&&!isLive&&a>T&&a-T<=90, open=st.open===o.i, id='svx-m'+o.i;
       var sub=[]; if (o.ty.p) sub.push(tx(o.ty.p)); if (o.ty.s) sub.push(tx(o.ty.s)); if (o.ty.a) sub.push(tx(o.ty.a));
       h+='<li class="svx-it'+(isLive?' live':'')+(past?' past':'')+'"><button type="button" class="svx-row" aria-expanded="'+open+'" aria-controls="'+id+'" data-tog="'+o.i+'">';
       h+='<span class="t">'+tm(o.s)+'<small>'+(ar()?'حتى ':'to ')+tm(o.e)+'</small></span>'+icon(o.ty.g,COL[o.ty.c]);
-      h+='<span><span class="nm">'+esc(tx(o.ty.n))+(isLive?'<span class="svx-badge"><span class="svx-pulse" aria-hidden="true" style="width:7px;height:7px;background:#fff"></span>'+(ar()?'الآن':'Now')+'</span>':'')+(soon?'<span class="svx-badge soon">'+(ar()?'قريبًا':'Soon')+'</span>':'')+(o.ty.live&&!isLive&&!past?'<span class="svx-badge str">'+(ar()?'بث مباشر':'Streamed')+'</span>':'')+'</span>'+(sub.length?'<span class="sub">'+esc(sub.join(' · '))+'</span>':'')+'</span><span class="chev">'+CHEV+'</span></button>';
+      h+='<span><span class="nm">'+esc(tx(o.ty.n))+(isLive?'<span class="svx-badge"><span class="svx-pulse" aria-hidden="true" style="width:7px;height:7px;background:#fff"></span>'+(ar()?'الآن':'Now')+'</span>':'')+(soon?'<span class="svx-badge soon">'+(ar()?'قريبًا':'Soon')+'</span>':'')+(o.ty.live&&!isLive&&!past&&!unsure(o)?'<span class="svx-badge str">'+(ar()?'بث مباشر':'Streamed')+'</span>':'')+'</span>'+(sub.length?'<span class="sub">'+esc(sub.join(' · '))+'</span>':'')+'</span><span class="chev">'+CHEV+'</span></button>';
       h+='<div class="svx-more" id="'+id+'"'+(open?'':' hidden')+'><p>'+esc(tx(o.ty.d))+' <span style="color:#6E5F44">('+(ar()?'المدة ':'About ')+dur(o.e-o.s)+')</span></p><div class="acts">';
       h+='<button type="button" class="svx-btn" data-ics="'+o.i+'" data-day="'+st.sel+'">'+CAL+(o.once?(ar()?'أضف إلى تقويمي':'Add to my calendar'):ar()?'أضف إلى تقويمي (كل أسبوع)':'Add to my calendar (weekly)')+'</button>';
       if (o.ty.live) h+='<a class="svx-btn" href="'+YTL+'">'+PLAY+(ar()?'شاهد على يوتيوب':'Watch on YouTube')+'</a>';
@@ -4361,8 +4378,9 @@ Midnight Praises</span>
     if (!ent) return; var x=nowNext(), d=ymd(N.day), h='';
     h+='<span class="pl" aria-hidden="true"><span class="tp">'+(ar()?['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][dow(N.day)]:DAYS[dow(N.day)][0].slice(0,3))+'</span><span class="dn">'+d[2]+'</span>'+(x.live.length?'<span class="lv"></span>':'')+'</span><span>';
     h+='<span class="mt">'+(ar()?'الجدول والتقويم والخدمات':'Schedule, Calendar and Services')+'</span>';
-    if (x.live.length) h+='<span class="ms">'+(ar()?'نصلّي الآن: ':'Praying now: ')+'<b>'+esc(tx(x.live[0].ty.n))+'</b></span>';
-    else if (x.next){ var n=x.next, when=n.day===N.day?(ar()?'اليوم':'today'):n.day===N.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n.day)]); h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.ty.n))+'</b>'+(ar()?'، ':', ')+when+' '+tm(n.s)+'</span>'; }
+    if (x.live.length) h+='<span class="ms">'+(prayer(x.live[0])?(ar()?'نصلّي الآن: ':'Praying now: '):(ar()?'يُقام الآن: ':'Happening now: '))+'<b>'+esc(tx(x.live[0].ty.n))+'</b></span>';
+    else if (x.next && x.next.feast) h+='<span class="ms">'+(x.next.today?(ar()?'اليوم: ':'Today: '):(ar()?'التالي: ':'Next: '))+'<b>'+esc(tx(x.next.feast.n))+'</b>'+(x.next.today?'':(ar()?'، يُعلن الموعد قريبًا':', time to be posted'))+'</span>';
+    else if (x.next){ var n=x.next, when=tonight(n)?(ar()?'الليلة':'tonight'):n.day===N.day?(ar()?'اليوم':'today'):n.day===N.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n.day)]); h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.ty.n))+'</b>'+(ar()?'، ':', ')+when+' '+tm(n.s)+'</span>'; }
     h+='<span class="go">'+(ar()?'الأسبوع والتقويم':'The week and calendar')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></span></span>';
     if (ent.innerHTML!==h) ent.innerHTML=h;
   }
@@ -4407,7 +4425,7 @@ Midnight Praises</span>
   new MutationObserver(function(){ var l=document.documentElement.classList.contains('ar')?'ar':'en'; if (l!==L) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   var lastMin=now().t;
   setInterval(function(){ var t=now().t; if (t===lastMin || document.hidden) return; lastMin=t;
-    if (root.contains(document.activeElement) && document.activeElement.closest('.svx-more')) { var cd=root.querySelector('.svx-cd'); if (cd) { var x=nowNext(); if (x.next && cd.firstChild) cd.firstChild.nodeValue=until(x.next.day*1440+x.next.s-x.t); } return; }
+    if (root.contains(document.activeElement) && document.activeElement.closest('.svx-more')) { var cd=root.querySelector('.svx-cd'); if (cd) { var x=nowNext(); if (x.next && !x.next.feast && cd.firstChild) cd.firstChild.nodeValue=until(x.next.day*1440+x.next.s-x.t); } return; }
     if (st.auto){ var h2=home(); if (h2!==st.sel){ st.sel=h2; st.week=h2-dow(h2); st.open=null; } } render();
   }, 20000);
 
@@ -4417,9 +4435,10 @@ Midnight Praises</span>
     var pick=function(o){ return o && /^(lit|vesp|midn)/.test(o.key); };
     var lv=x.live.filter(pick)[0];
     if (lv){ lt.textContent='Live now: '+(lv.ty.n[0].replace(/^\d\w+ /,''))+'.'; if (lb) lb.style.display='inline-flex'; return; }
-    var best=null; for (var n=N.day;n<=N.day+8 && !best;n++) on(n).forEach(function(o){ if (!best && pick(o) && n*1440+o.s>x.t) best=o; });
+    var best=null; for (var n=N.day;n<=N.day+8 && !best;n++) on(n).forEach(function(o){ if (!best && pick(o) && !unsure(o) && n*1440+o.s>x.t) best=o; });
     if (!best) return; if (lb) lb.style.display='none';
-    var when = best.day===N.day?'today':best.day===N.day+1?'tomorrow':DAYS[dow(best.day)][0];
+    if (x.next && x.next.feast && (x.next.today || x.next.day*1440+720<best.day*1440+best.s)){ var fn=x.next.feast.n[0]; lt.textContent = x.next.today ? 'Today: '+fn+'.' : 'Next: '+fn+', time to be posted.'; return; }
+    var when = tonight(best)?'tonight':best.day===N.day?'today':best.day===N.day+1?'tomorrow':DAYS[dow(best.day)][0];
     var nm = best.key==='vesp'?'Vespers and Praises':best.key==='midn'?'Midnight Praises':'Divine Liturgy';
     var h=Math.floor(best.s/60), m=best.s%60; lt.textContent='Next: '+nm+', '+when+' at '+((h+11)%12+1)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')+'.';
   })();
@@ -4521,7 +4540,7 @@ Midnight Praises</span>
   function on(n){ var w=dow(n), out=[]; W.forEach(function(r,i){ if (r[0]===w && fits(P[r[3]])) out.push({i:i,day:n,s:r[1],e:r[2],p:P[r[3]],key:r[3]}); }); return out.sort(function(a,b){return a.s-b.s;}); }
   function nowNext(){
     var T=now(), live=[], next=null;
-    for (var n=T.day;n<=T.day+8;n++) on(n).forEach(function(o){ var a=n*1440+o.s, b=n*1440+o.e; if (T.t>=a&&T.t<b) live.push(o); else if (a>T.t && (!next || a<next.day*1440+next.s)) next=o; });
+    for (var n=T.day;n<=T.day+8;n++) on(n).forEach(function(o){ if (window.svxUnsure && window.svxUnsure(o)) return; /* a great feast whose times are not posted (services.js FEASTS) */ var a=n*1440+o.s, b=n*1440+o.e; if (T.t>=a&&T.t<b) live.push(o); else if (a>T.t && (!next || a<next.day*1440+next.s)) next=o; });
     return {live:live,next:next,T:T};
   }
 
@@ -4764,7 +4783,7 @@ Midnight Praises</span>
     for (var k=0;k<7;k++){ var n=sun+k, list=on(n), today=n===T.day;
       h+='<div class="kdx-day'+(today?' kdx-today':'')+(list.length?'':' empty')+'"><div class="dh"><span>'+tx(DAYS[k])+'</span>'+(today?'<span class="td">'+(ar()?'اليوم':'Today')+'</span>':'')+'</div>';
       if (!list.length) h+='<div class="none">'+(ar()?'لا شيء':'Free day')+'</div>';
-      list.forEach(function(o){ var lv=T.t>=n*1440+o.s&&T.t<n*1440+o.e; if (st.open===o.i) sel=o;
+      list.forEach(function(o){ var lv=T.t>=n*1440+o.s&&T.t<n*1440+o.e&&!(window.svxUnsure&&window.svxUnsure(o)); if (st.open===o.i) sel=o;
         h+='<button type="button" class="kdx-prog'+(lv?' live':'')+(st.open===o.i?' sel':'')+'" style="--c:'+o.p.c+'" data-pick="'+o.i+'" aria-expanded="'+(st.open===o.i)+'"><span class="t">'+span(o.s,o.e)+'</span><span class="nm">'+esc(tx(o.p.n))+'</span></button>'; });
       h+='</div>';
     }
