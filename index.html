@@ -3920,7 +3920,7 @@ Midnight Praises</span>
   // One date only: [year, month 0-11, day, start, end, type, 1 = list it under "Special days ahead"]. Read from the parish calendar Dec 22 2026.
   var ONE = [[2026,11,31,1170,1440,'nye',1],[2027,0,1,0,150,'litny',1],[2027,0,2,630,750,'elders']];
   // Weekly services the parish calendar leaves out on one date: [year, month, day, type]
-  var SKIP = [[2026,11,31,'kiahk']];
+  var SKIP = [[2026,11,24,'lit'],[2026,11,31,'lit'],[2026,11,31,'kiahk']];
   // Great feasts whose Liturgy times the parish has not posted yet: eve, then the feast. Once posted: add the services to ONE and remove the entry here.
   var FEASTS = [
     {eve:[2027,0,6],day:[2027,0,7],n:['The Feast of the Nativity','عيد الميلاد المجيد'],l:['The Nativity Liturgy is traditionally prayed on the night of January 6.','يُصلّى قداس عيد الميلاد عادةً ليلة 6 يناير.']},
@@ -3930,7 +3930,7 @@ Midnight Praises</span>
   // the "next" and "praying now" lines name the feast instead of an ordinary service.
   function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
   window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
-  var CHECKED = [2026,11,22]; // the last day the times above were compared with the parish calendar
+  var CHECKED = [2026,11,24]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
