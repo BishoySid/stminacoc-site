@@ -3604,7 +3604,7 @@ Midnight Praises</span>
 "Sunday School (Pre-K to 5th)":"مدارس الأحد (من الحضانة إلى الصف الخامس)",
 "Divine Liturgy":"القداس الإلهي","Hymns class · Ladies’ meeting":"فصل الألحان · اجتماع السيدات","Graduate fellowship":"اجتماع الخريجين",
 "Agpeya prayer":"صلاة الأجبية","Men’s meeting · Bible studies":"اجتماع الرجال · دراسة الكتاب المقدس","High school youth meeting":"اجتماع شباب المدرسة الثانوية",
-"College fellowship":"اجتماع الجامعيين","Vespers and Praises":"عشية والتسبحة","Midnight Praises":"تسبحة نصف الليل",
+"College fellowship":"اجتماع الجامعيين","Vespers and Praises":"عشية والتسبحة","Midnight Praises":"تسبحة نصف الليل","Kiahk Praises":"تسبحة كيهك","New Year’s Midnight Liturgy":"قداس منتصف ليلة رأس السنة",
 "Coming up:":"قريبًا:","Kiahk Praises begin Saturday, December 12 at 5:30 PM.":"تبدأ تسبحة كيهك يوم السبت 12 ديسمبر في 5:30 مساءً.",
 "Full parish calendar":"تقويم الكنيسة الكامل",
 "Pray with us from home":"صلِّ معنا من البيت","Every Liturgy is streamed on the parish YouTube channel.":"كل قداس يُبث مباشرة على قناة الكنيسة على يوتيوب.",
@@ -3974,7 +3974,7 @@ Midnight Praises</span>
   // the "next" and "praying now" lines name the feast instead of an ordinary service.
   function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
   window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
-  var CHECKED = [2026,11,24]; // the last day the times above were compared with the parish calendar
+  var CHECKED = [2026,11,25]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
@@ -4075,6 +4075,7 @@ Midnight Praises</span>
       if (T<d*1440+end && e<=N.day+8 && (!next || a<next.day*1440+next.s)) next={feast:f, day:Math.max(e,N.day), s:720, i:-1, today:N.day===d};
     });
     for (var n=N.day-1;n<=N.day+8;n++) on(n).forEach(function(o){ if (unsure(o)) return; var a=n*1440+o.s, b=n*1440+o.e; if (T>=a && T<b) live.push(o); else if (a>T && (!next || a<next.day*1440+next.s)) next=o; });
+    live.sort(function(a,b){ return prayer(b)-prayer(a); }); // on a busy evening the prayer in church leads, then the classes
     return {live:live, next:next, t:T};
   }
 
@@ -4564,30 +4565,39 @@ Midnight Praises</span>
   var lk=fromLink(location.hash);
   if (lk || /^#schedule-/.test(location.hash)){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} if (lk){ st.auto=false; st.cat='all'; st.week=lk.day-dow(lk.day); st.sel=lk.day; st.open=lk.open; } try{ history.pushState({svx:1},'',location.pathname+location.search+'#schedule'); }catch(e){} openFull(false);
     if (lk && lk.open!=null){ var goRow=function(){ var r0=root.querySelector('[data-tog="'+lk.open+'"]'); if (r0 && full){ r0.focus({preventScroll:true}); r0.scrollIntoView({block:'center'}); } }; if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(goRow,0); }); else setTimeout(goRow,0); window.addEventListener('load', function(){ if (full && !full.contains(document.activeElement) || document.activeElement===full.querySelector('.svx-x')) goRow(); }, {once:true}); } }
-  else if (location.hash==='#schedule'){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({svx:1},'',location.pathname+location.search+'#schedule'); }catch(e){} openFull(false); }
+  else if (location.hash==='#schedule'){ if (!(history.state && history.state.svx)) try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({svx:1},'',location.pathname+location.search+'#schedule'); }catch(e){} openFull(false); }
 
   render();
   // follow the page language, and keep "now" fresh
   new MutationObserver(function(){ var l=document.documentElement.classList.contains('ar')?'ar':'en'; if (l!==L) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   var lastMin=now().t;
-  setInterval(function(){ var t=now().t; if (t===lastMin || document.hidden) return; lastMin=t;
+  function tick(){ var t=now().t; if (t===lastMin || document.hidden) return; lastMin=t; N=now(); strip();
     if (root.contains(document.activeElement) && document.activeElement.closest('.svx-more')) { var cd=root.querySelector('.svx-cd'); if (cd) { var x=nowNext(); if (x.next && !x.next.feast && cd.firstChild) cd.firstChild.nodeValue=until(x.next.day*1440+x.next.s-x.t); } return; }
     if (st.auto){ var h2=home(); if (h2!==st.sel){ st.sel=h2; st.week=h2-dow(h2); st.open=null; } } render();
-  }, 20000);
+  }
+  setInterval(tick, 20000);
+  document.addEventListener('visibilitychange', tick); // someone coming back to the tab sees the right line at once
 
-  // the blue strip at the top: next Liturgy, Vespers or Praises from the same times (including the Kiahk changes)
-  (function(){
-    var x=nowNext(), lt=document.getElementById('live-text'), lb=document.getElementById('live-badge'); if (!lt) return;
-    var pick=function(o){ return o && /^(lit|vesp|midn)/.test(o.key); };
+  // the blue strip at the top: next Liturgy, Vespers or Praises from the same times (including the Kiahk changes), kept fresh by tick()
+  var stripWas;
+  function strip(){
+    var lt=document.getElementById('live-text'), lb=document.getElementById('live-badge'), w=stripLine(); if (!lt || !w) return;
+    if (lb) lb.style.display=w.live?'inline-flex':'none';
+    if (w.text!==stripWas){ stripWas=w.text; lt.textContent=w.text; } // English; arabic.js translates it when it changes
+  }
+  function stripLine(){
+    var x=nowNext();
+    var pick=function(o){ return o && /^(lit|vesp|midn|kiahk)/.test(o.key); };
     var lv=x.live.filter(pick)[0];
-    if (lv){ lt.textContent='Live now: '+(lv.ty.n[0].replace(/^\d\w+ /,''))+'.'; if (lb) lb.style.display='inline-flex'; return; }
+    if (lv) return {live:1, text:'Live now: '+(lv.ty.n[0].replace(/^\d\w+ /,''))+'.'};
     var best=null; for (var n=N.day;n<=N.day+8 && !best;n++) on(n).forEach(function(o){ if (!best && pick(o) && !unsure(o) && n*1440+o.s>x.t) best=o; });
-    if (!best) return; if (lb) lb.style.display='none';
-    if (x.next && x.next.feast && (x.next.today || x.next.day*1440+720<best.day*1440+best.s)){ var fn=x.next.feast.n[0]; lt.textContent = x.next.today ? 'Today: '+fn+'.' : 'Next: '+fn+', time to be posted.'; return; }
+    if (!best) return null;
+    if (x.next && x.next.feast && (x.next.today || x.next.day*1440+720<best.day*1440+best.s)){ var fn=x.next.feast.n[0]; return {text: x.next.today ? 'Today: '+fn+'.' : 'Next: '+fn+', time to be posted.'}; }
     var when = tonight(best)?'tonight':best.day===N.day?'today':best.day===N.day+1?'tomorrow':DAYS[dow(best.day)][0];
-    var nm = best.key==='vesp'?'Vespers and Praises':best.key==='midn'?'Midnight Praises':'Divine Liturgy';
-    var h=Math.floor(best.s/60), m=best.s%60; lt.textContent='Next: '+nm+', '+when+' at '+((h+11)%12+1)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')+'.';
-  })();
+    var nm = best.key==='vesp'?'Vespers and Praises':best.key==='midn'?'Midnight Praises':best.key==='kiahk'?'Kiahk Praises':'Divine Liturgy';
+    var h=Math.floor(best.s/60), m=best.s%60; return {text:'Next: '+nm+', '+when+' at '+((h+11)%12+1)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')+'.'};
+  }
+  strip();
 })();
 // services:end
 </script>
@@ -5544,6 +5554,33 @@ Midnight Praises</span>
     var box=fc.parentNode; if (!box || !/Kiahk Praises begin|تسبحة كيهك/.test(box.textContent)) return;
     while (box.firstChild && box.firstChild!==fc) box.removeChild(box.firstChild);
     fc.style.marginTop='0'; fc.style.paddingTop='0'; fc.style.borderTop='0';
+  })();
+
+  // 4. A page left open must not go on showing yesterday: when someone comes back on a new day (Holmdel time), or after
+  // half an hour when a newer version is online (a service moved or cancelled), load it again. Never without a
+  // connection, and never under an open prayer room, Kids page, 3D church or phone menu.
+  (function(){
+    if (!window.fetch || !/^http/.test(location.protocol)) return;
+    function today(){ try{ return new Date().toLocaleDateString('en-US',{timeZone:'America/New_York'}); }catch(e){ return new Date().toDateString(); } }
+    var day=today(), asked=Date.now(), used=Date.now(), had=Date.parse(document.lastModified), busy=false;
+    function free(){ return !overlayOpen() || (document.documentElement.classList.contains('svx-lock') && location.hash==='#schedule'); }
+    function fresh(){
+      if (busy || document.hidden || !free()) return;
+      var newDay=today()!==day; if (!newDay && Date.now()-asked<18e5) return;
+      busy=true; asked=Date.now(); var seen=used;
+      fetch(location.pathname+location.search,{method:'HEAD',cache:'no-store'}).then(function(r){
+        busy=false; var lm=Date.parse(r.headers.get('last-modified')||'');
+        if (r.ok && !document.hidden && free() && (used===seen || Date.now()-asked<3000) && (newDay || lm-had>2000)){
+          if (/^#agpeya/.test(location.hash)) history.replaceState(history.state,'',location.pathname+location.search); // the prayer room was closed: don't open it again
+          location.reload();
+        }
+      }).catch(function(){ busy=false; });
+    }
+    ['pointerdown','keydown','wheel','touchmove'].forEach(function(t){ window.addEventListener(t,function(){ used=Date.now(); },{passive:true,capture:true}); });
+    document.addEventListener('visibilitychange',fresh);
+    window.addEventListener('pageshow',function(e){ if (e.persisted) fresh(); });
+    // a laptop that slept with the page on screen wakes without a visibility change
+    setInterval(function(){ if (today()!==day && Date.now()-used>6e5) fresh(); },60000);
   })();
 })();
 // ux:end
