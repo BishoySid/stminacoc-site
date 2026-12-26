@@ -28,7 +28,16 @@
   var l=document.createElement('link'); l.rel='stylesheet'; l.id='ar-font';
   l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap';
   document.head.appendChild(l);
-  setTimeout(function(){d.classList.remove('ar-wait');},3000); // never hide the page longer than 3 s
+  // nightly Dec 26: nothing can hold the keyboard while the page is hidden, so a full-screen view opened from a link (schedule, Kids, prayer room)
+  // lost its focus to the page behind it. Hand it back as the page appears.
+  var show=window.arShown=function(){
+    if (!d.classList.contains('ar-wait')) return; d.classList.remove('ar-wait');
+    var m=[].slice.call(document.querySelectorAll('[aria-modal="true"]')).filter(function(n){return n.getClientRects().length;}).pop();
+    if (!m || m.contains(document.activeElement)) return;
+    var t=m.querySelector('[data-tog][aria-expanded="true"]')||m.querySelector('.agp-cover')||m.querySelector('button');
+    if (t) t.focus({preventScroll:true});
+  };
+  setTimeout(show,3000); // never hide the page longer than 3 s
 }catch(e){document.documentElement.classList.remove('ar-wait');}})();
 // headlang:end
 </script>
@@ -3846,7 +3855,7 @@ Midnight Praises</span>
   if (saved==='ar'){
     setTimeout(function(){apply('ar');},0);
     // headlang.js hides the page (html.ar-wait) until it is Arabic; show it once every script has run and the Arabic fonts are in (at most 0.6 s more)
-    var reveal=function(){ try{apply('ar');}catch(x){} var d=document.documentElement, done=function(){d.classList.remove('ar-wait');};
+    var reveal=function(){ try{apply('ar');}catch(x){} var d=document.documentElement, done=function(){ if (window.arShown) window.arShown(); d.classList.remove('ar-wait'); };
       if (!d.classList.contains('ar-wait')) return;
       if (document.fonts && document.fonts.load && window.Promise) Promise.race([Promise.all([document.fonts.load('16px "Noto Naskh Arabic"','\u0639'),document.fonts.load('700 16px Amiri','\u0639')]),new Promise(function(r){setTimeout(r,600);})]).then(done,done);
       else done(); };
@@ -4027,7 +4036,7 @@ Midnight Praises</span>
   // the "next" and "praying now" lines name the feast instead of an ordinary service.
   function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
   window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
-  var CHECKED = [2026,11,25]; // the last day the times above were compared with the parish calendar
+  var CHECKED = [2026,11,26]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
@@ -4389,7 +4398,7 @@ Midnight Praises</span>
   var PRINT='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17M7 14h10v6.5H7z"/></g></svg>';
 
   function prayer(o){ return /^(lit|pray)$/.test(o.ty.c) && o.key!=='nye'; } // a class or a celebration is "happening", not "praying"
-  function tonight(o){ return o.day===N.day+1 && o.s<180 && now().min>=1020; } // a service just after midnight is still tonight's
+  function tonight(o){ return o.day===N.day+1 && o.s<180 && now().min>=300; } // a service just after midnight is still tonight's, said so from the morning before ("tomorrow at 12:00 AM" reads as a day late)
   function dayWord(d, o){ return o && tonight(o) ? (ar()?'الليلة':'Tonight') : d===N.day ? (ar()?'اليوم':'Today') : d===N.day+1 ? (ar()?'غدًا':'Tomorrow') : tx(DAYS[dow(d)]); }
   function nowCard(){
     var x=nowNext(), h='';
