@@ -1301,6 +1301,15 @@ Midnight Praises</span>
     if (i) box(13.9, 14.1, 3.6, 4.3, z - 0.28, z + 0.28, '#D2A645');
     else { box(13.95, 14.05, 3.6, 4.5, z - 0.08, z + 0.08, '#D2A645'); box(13.95, 14.05, 3.95, 4.12, z - 0.32, z + 0.32, '#D2A645'); }
   });
+  // the two side sanctuaries (Dec 27): an altar under a lace cloth before its own small apse, seen when a side curtain is
+  // drawn. The south apse shows Christ in a gold mandorla over mountains (visitor photo, Dec 22); the north one has not been
+  // seen in any photo yet, so it stays plain blue. The altars themselves are drawn like the main one, smaller (to confirm).
+  [['altS', 8], ['altN', -8]].forEach(function (a) {
+    T = a[0];
+    box(12, 12.8, 0.5, 1.6, a[1] - 0.55, a[1] + 0.55, '#5A3722');
+    box(11.85, 12.95, 1.52, 1.9, a[1] - 0.9, a[1] + 0.9, '#F6F2E9', function (i) { return i === 3 ? { lace: 1 } : {}; });
+    C0 = [0, 4, a[1]]; add([[14.85, 0.6, a[1] + 2.6], [14.85, 0.6, a[1] - 2.6], [14.85, 7.6, a[1] - 2.6], [14.85, 7.6, a[1] + 2.6]], '#EFE9DF', { sapse: a[1] > 0 ? 1 : 2, ds: 1, bi: 28 });
+  });
   // west balcony (Dec 23, from the Dec 22 visitor photo of the nave under the dome): a gallery over the entrance with a row
   // of windows behind it (the windows are drawn on the west wall, see decorate()). Its depth, posts and railing are our
   // guess (to confirm). `west` faces show only while the west wall is the far wall, so it never blocks the view east.
@@ -1416,8 +1425,10 @@ Midnight Praises</span>
     wallic: ['Wall icons', 'In arched niches between the windows (names to confirm)'],
     lectern: ['Lectern', 'The Gospel on a carved stand before the central door'],
     cuC: ['The sanctuary curtain', ''],
-    cuN: ['North sanctuary curtain', 'Burgundy velvet with Saint George on his white horse'],
-    cuS: ['South sanctuary curtain', 'Burgundy velvet with the Virgin Mary'],
+    cuN: ['North sanctuary curtain', 'Saint George on his white horse. Tap to open it'],
+    cuS: ['South sanctuary curtain', 'The Virgin Mary on velvet. Tap to open it'],
+    altS: ['South altar', 'Its apse shows Christ in glory over the mountains'],
+    altN: ['North altar', 'In its own small apse (its painting to confirm)'],
     icono: ['Iconostasis', 'Carved wood, gold-ground icons. Tap to look closer'],
     rail: ['Sanctuary rail', 'Wooden top over a dark grille of crosses'],
     icons: ['Icon stands', 'Candle trays before the icons, north and south'],
@@ -1453,8 +1464,10 @@ Midnight Praises</span>
     wallic: ['أيقونات الجدران', 'في كوى مقوّسة بين النوافذ (الأسماء للتأكيد)'],
     lectern: ['المنجلية', 'الإنجيل على حامل خشبي منحوت أمام الباب الأوسط'],
     cuC: ['ستر الهيكل', ''],
-    cuN: ['ستر الهيكل البحري', 'مخمل أحمر داكن عليه مارجرجس على حصانه الأبيض'],
-    cuS: ['ستر الهيكل القبلي', 'مخمل أحمر داكن عليه السيدة العذراء مريم'],
+    cuN: ['ستر الهيكل البحري', 'مارجرجس على حصانه الأبيض. انقر لفتحه'],
+    cuS: ['ستر الهيكل القبلي', 'السيدة العذراء مريم على المخمل. انقر لفتحه'],
+    altS: ['المذبح القبلي', 'في حنيته المسيح في المجد فوق الجبال'],
+    altN: ['المذبح البحري', 'في حنية صغيرة خاصة به (الرسم للتأكيد)'],
     icono: ['حامل الأيقونات', 'خشب منحوت وأيقونات بخلفية ذهبية. انقر للاقتراب'],
     rail: ['سور الهيكل', 'حافة خشبية فوق مشبك داكن من الصلبان'],
     icons: ['أيقونات أمام حامل الأيقونات', 'شمالًا وجنوبًا'],
@@ -1486,20 +1499,22 @@ Midnight Praises</span>
       return [r[0], a ? (op ? (live && curt === null ? 'مفتوح أثناء القداس الإلهي. انقر لإغلاقه' : 'مفتوح. انقر لإغلاقه') : 'مارمينا وأحد الآباء البطاركة. انقر لفتحه')
         : (op ? (live && curt === null ? 'Open for the Divine Liturgy. Tap to close it' : 'Open. Tap to close it') : 'Saint Mina and a holy patriarch. Tap to open it')];
     }
+    if (t === 'cuS' && tgt.openS) return [r[0], a ? 'المذبح القبلي وفوقه المسيح في المجد. انقر لإغلاقه' : 'The south altar, Christ in glory above. Tap to close'];
+    if (t === 'cuN' && tgt.openN) return [r[0], a ? 'المذبح البحري (رسم الحنية للتأكيد). انقر لإغلاقه' : 'The north altar (painting to confirm). Tap to close'];
     if (t === 'altar' && live) return [r[0], a ? 'القداس الإلهي الآن: شموع المذبح مضاءة' : 'Divine Liturgy now: the altar candles are lit'];
     return r;
   }
   var ORDER_OUT = ['doors', 'towers', 'dome', 'church', 'altars', 'wing', 'rotunda', 'hall', 'parking', 'drive'];
-  var ORDER_IN = ['nave', 'balcony', 'wallic', 'rail', 'lectern', 'icono', 'icons', 'altar', 'sanctuary', 'ceiling'], ORDER_UP = ['panto', 'ceiling'];
+  var ORDER_IN = ['nave', 'balcony', 'wallic', 'rail', 'lectern', 'icono', 'icons', 'altar', 'altS', 'altN', 'sanctuary', 'ceiling'], ORDER_UP = ['panto', 'ceiling'];
   var sel = null, hover = null, drawn = [], baseLabel = '';
   function partOf(f, back) { return inside && f.g === 'shell' ? (f.t === 'dome' && back ? 'ceiling' : null) : f.t; }
   function inPoly(x, y, P) { var c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) { if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; } return c; }
   function pick(x, y) { for (var i = drawn.length - 1; i >= 0; i--) if (inPoly(x, y, drawn[i].p)) return drawn[i].t; return null; }
   var LBL = {
     en: ['Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside, M for a map from above, N to name the parts, L to change the light.',
-      'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar with its candles, and the gold dome ceiling with Christ at its centre. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside, N to name the parts, C to light a candle at the icon stands, O to open or close the sanctuary curtain, B to look from the west balcony, W to stand before the wall icons, L to change the light.', ' Selected: ', ' Light: ', ' Looking up at the dome: Christ Pantocrator in the centre of a gold, starry dome with angels around him, twelve round windows in a blue band, and a ring of twenty-four prophets and saints. Press U to look down.', ' Map from above, north at the top: Route 34 runs along the east side, the driveway is just north of the church, the main parking lot is north and northwest of it, accessible parking is beside the west doors, and a gold line shows the way in from the road to the doors. Press M to come back down.'],
+      'Inside the Saint Mina church: the nave with pews and red carpet, the carved iconostasis with three doors, and the blue sanctuary apse with Christ in glory, the altar with its candles, and the gold dome ceiling with Christ at its centre. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step outside, N to name the parts, C to light a candle at the icon stands, O to open or close the sanctuary curtain (or a side curtain once it is selected), B to look from the west balcony, W to stand before the wall icons, L to change the light.', ' Selected: ', ' Light: ', ' Looking up at the dome: Christ Pantocrator in the centre of a gold, starry dome with angels around him, twelve round windows in a blue band, and a ring of twenty-four prophets and saints. Press U to look down.', ' Map from above, north at the top: Route 34 runs along the east side, the driveway is just north of the church, the main parking lot is north and northwest of it, accessible parking is beside the west doors, and a gold line shows the way in from the road to the doors. Press M to come back down.'],
     ar: ['نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة، وM لخريطة من أعلى، وN لتسمية الأجزاء، وL لتغيير الإضاءة.',
-      'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، والمذبح بشموعه، وسقف القبة الذهبي وفي وسطه السيد المسيح. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وC لإيقاد شمعة أمام الأيقونات، وO لفتح ستر الهيكل أو إغلاقه، وB للنظر من الشرفة الغربية، وW للوقوف أمام أيقونات الجدران، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في وسط قبة ذهبية مرصّعة بالنجوم وحوله الملائكة، واثنتا عشرة نافذة مستديرة في شريط أزرق، ودائرة من أربعة وعشرين نبيًا وقديسًا. اضغط U للنظر إلى أسفل.', ' خريطة من أعلى والشمال في الأعلى: طريق 34 على الجانب الشرقي، والمدخل شمال الكنيسة مباشرة، والموقف الرئيسي شمالها وشمالها الغربي، وأماكن ذوي الإعاقة بجوار الأبواب الغربية، وخط ذهبي يبيّن الطريق من الشارع إلى الأبواب. اضغط M للعودة إلى المجسّم.']
+      'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، والمذبح بشموعه، وسقف القبة الذهبي وفي وسطه السيد المسيح. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وC لإيقاد شمعة أمام الأيقونات، وO لفتح ستر الهيكل أو إغلاقه (أو الستر الجانبي بعد اختياره)، وB للنظر من الشرفة الغربية، وW للوقوف أمام أيقونات الجدران، وL لتغيير الإضاءة.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في وسط قبة ذهبية مرصّعة بالنجوم وحوله الملائكة، واثنتا عشرة نافذة مستديرة في شريط أزرق، ودائرة من أربعة وعشرين نبيًا وقديسًا. اضغط U للنظر إلى أسفل.', ' خريطة من أعلى والشمال في الأعلى: طريق 34 على الجانب الشرقي، والمدخل شمال الكنيسة مباشرة، والموقف الرئيسي شمالها وشمالها الغربي، وأماكن ذوي الإعاقة بجوار الأبواب الغربية، وخط ذهبي يبيّن الطريق من الشارع إلى الأبواب. اضغط M للعودة إلى المجسّم.']
   };
   function announce() { if (lit) updateLight(); var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : map ? l[5] : '') + tourText(); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + (lit.n > 0.5 && lit.mo ? ', ' + phaseName(lit.mo) : '') + '.'); }
   function select(t) { sel = t; focusOn(t); announce(); frame(); }
@@ -1563,7 +1578,12 @@ Midnight Praises</span>
   // the central curtain (Dec 22): closed, except during the Divine Liturgy; tap it (or press O) to draw it aside and look
   // through to the altar. curt: null follows the schedule, true / false once the visitor has chosen.
   var curt = null;
-  function toggleCurtain() { curt = tgt.open < 0.5; tgt.open = curt ? 1 : 0; sel = 'cuC'; focusOn('cuC'); announce(); kick(); }
+  // the side curtains (Dec 27) open the same way, each onto its own altar; they stay closed until a visitor opens them.
+  var OPK = { cuC: 'open', cuS: 'openS', cuN: 'openN' };
+  function toggleCurtain(t) {
+    if (t === 'cuS' || t === 'cuN') tgt[OPK[t]] = tgt[OPK[t]] ? 0 : 1; else { t = 'cuC'; curt = tgt.open < 0.5; tgt.open = curt ? 1 : 0; }
+    sel = t; focusOn(t); announce(); kick();
+  }
   // outline of a doorway in (u, t): straight sides and a rounded head
   function doorway(s0, s1, t0, t1, h) { var o = [[s0, t0], [s1, t0]]; for (var i = 0; i <= 12; i++) { var a = i / 12 * PI; o.push([(s0 + s1) / 2 + (s1 - s0) / 2 * Math.cos(a), t1 - h + h * Math.sin(a)]); } return o; }
   function isIc(t) { return /^(ic[1-8sa]|cu[CNS])$/.test(t || ''); }
@@ -1590,7 +1610,7 @@ Midnight Praises</span>
 
   // ---- view state (eased toward targets)
   var yaw = 0.95, pitch = 0.5, inside = false, drag = null, raf = null, visible = true;
-  var cur = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1, look: 0, open: 0, map: 0 }, tgt = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1, look: 0, open: 0, map: 0 }, look = false, ubtn = null;
+  var cur = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1, look: 0, open: 0, openS: 0, openN: 0, map: 0 }, tgt = { cx: 0, cz: 21, cy: 6, zoom: 1, uz: 1, look: 0, open: 0, openS: 0, openN: 0, map: 0 }, look = false, ubtn = null;
   // the map (Dec 25): outside, "Map" (or M) lifts the camera straight above the campus with north at the top: Route 34, the
   // parking, the west doors and the buildings are labelled and a small compass shows north. Dragging turns it, zoom works,
   // a tap still names a part; "3D", M, Esc or R comes back down. Eases; instant with reduced motion.
@@ -1804,7 +1824,7 @@ Midnight Praises</span>
     }
     if (o.icono) {
       // carved dark oak screen (Dec 22): four panels, two side doors under tall arches with a cross, and the central door under
-      // a wide arch with the Last Supper. Burgundy velvet curtains; the central one opens (see DOORS and toggleCurtain).
+      // a wide arch with the Last Supper. Burgundy velvet curtains, each of which opens (see DOORS and toggleCurtain).
       if (!back) return;                                                                      // plain wood from the altar side
       // gold-ground icons in arched frames, four between the side doors and the central door, two beyond each side door.
       // Dec 15 (Sunday livestream, closer frame): on one side of an opening an archangel in red (spear, globe, red wings,
@@ -1882,7 +1902,7 @@ Midnight Praises</span>
       });
       DOORS.forEach(function (d) {
         var s0 = d[0], s1 = d[1], top = d[4], ctr = d[6] === 'cuC', hd = ctr ? 0.16 : 0.2, m = (s0 + s1) / 2, wd = s1 - s0;
-        var op = ctr ? cur.open : 0, keep = 1 - 0.86 * op, cw = wd * keep;
+        var op = cur[OPK[d[6]]], keep = 1 - 0.86 * op, cw = wd * keep;
         // the curtain gathers to the south side as it opens
         ctx.save(); ctx.beginPath(); doorway(s0, s1, 0, top, hd).forEach(function (v, i) { var q = at(v[0], v[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.clip();
         poly([[s0, 0.01], [s0 + cw, 0.01], [s0 + cw, top], [s0, top]], '#6A1428');
@@ -1936,6 +1956,17 @@ Midnight Praises</span>
     }
     if (o.lace) {   // gold crosses along the hem of the altar cloth
       ctx.fillStyle = 'rgba(196,150,60,.9)'; for (var le = 0.06; le < 1; le += 0.08) { var lq2 = at(le, 0.18), lr2 = Math.max(0.4, S * k * 0.045); ctx.fillRect(lq2[0] - lr2, lq2[1] - lr2, lr2 * 2, lr2 * 2); }
+    }
+    if (o.sapse) {   // the side apses (Dec 27): a blue niche; in the south one, Christ in a gold mandorla over mountains
+      poly(doorway(0.02, 0.98, 0, 1, 0.34), '#2450A8'); poly(doorway(0.13, 0.87, 0, 0.92, 0.3), '#3A6FCB');
+      if (o.sapse === 1) {
+        poly([[0.13, 0], [0.87, 0], [0.87, 0.33], [0.76, 0.41], [0.66, 0.3], [0.56, 0.34], [0.45, 0.27], [0.33, 0.4], [0.22, 0.31], [0.13, 0.36]], '#8C7A4E');
+        poly([[0.13, 0], [0.87, 0], [0.87, 0.22], [0.72, 0.27], [0.58, 0.19], [0.4, 0.25], [0.26, 0.17], [0.13, 0.23]], '#6E7D46');
+        var sm = at(0.5, 0.44), sry = Math.hypot(at(0.5, 0.58)[0] - sm[0], at(0.5, 0.58)[1] - sm[1]), srx = Math.max(1, Math.hypot(at(0.65, 0.44)[0] - sm[0], at(0.65, 0.44)[1] - sm[1]));   // low enough to be seen through the doorway
+        [[0, 0, 1.06, 1.05, '#B22B2B'], [0, 0, 0.95, 0.95, '#D9B04E'], [0, 0.12, 0.42, 0.66, '#F2EEE4'], [-0.1, 0.16, 0.3, 0.56, '#CC4422'], [0, -0.5, 0.3, 0.28, '#F3D58A'], [0, -0.49, 0.16, 0.18, '#8C5E3C']].forEach(function (e) {
+          ctx.fillStyle = e[4]; ctx.beginPath(); ctx.ellipse(sm[0] + e[0] * srx, sm[1] + e[1] * sry, Math.max(0.4, e[2] * srx), Math.max(0.4, e[3] * sry), 0, 0, 2 * PI); ctx.fill();
+        });
+      }
     }
     if (o.apse) {   // the apse painting (Dec 22, from a visitor photo): a tall blue niche, Christ enthroned in a red-rimmed gold
       // mandorla with four seraphim, three archangels above, angels at the sides, and the 24 elders in threes on clouds
@@ -2160,12 +2191,13 @@ Midnight Praises</span>
       ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
       for (var u = 1; u < pts.length; u++) ctx.lineTo(pts[u][0], pts[u][1]);
       ctx.closePath();
-      if (f2.o.icono && cur.open > 0.01) {   // the central doorway is a real opening once the curtain moves: what is behind shows through
-        var dq = DOORS[1]; doorway(dq[0], dq[1], 0, dq[4], 0.16).forEach(function (v, i) {
+      if (f2.o.icono) DOORS.forEach(function (dq) {   // each doorway is a real opening once its curtain moves: what is behind shows through
+        if (cur[OPK[dq[6]]] < 0.01) return;
+        doorway(dq[0], dq[1], 0, dq[4], dq[6] === 'cuC' ? 0.16 : 0.2).forEach(function (v, i) {
           var bx = pts[0][0] + (pts[1][0] - pts[0][0]) * v[0], by = pts[0][1] + (pts[1][1] - pts[0][1]) * v[0], tx = pts[3][0] + (pts[2][0] - pts[3][0]) * v[0], ty = pts[3][1] + (pts[2][1] - pts[3][1]) * v[0];
           var qx = bx + (tx - bx) * v[1], qy = by + (ty - by) * v[1]; i ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy);
         }); ctx.closePath();
-      }
+      });
       ctx.fillStyle = 'rgb(' + c.join(',') + ')'; ctx.fill('evenodd');
       ctx.strokeStyle = hi ? 'rgba(201,160,74,.75)' : 'rgba(60,35,20,' + (f2.o.rib ? 0.16 : 0.26) + ')'; ctx.lineWidth = hi ? 0.9 : 0.6; ctx.stroke();
       var kk = pts.reduce(function (s, p) { return s + p[2]; }, 0) / pts.length;
@@ -2484,7 +2516,7 @@ Midnight Praises</span>
   function step() {
     raf = null;
     var done = true;
-    ['cx', 'cz', 'cy', 'zoom', 'uz', 'look', 'open', 'map'].forEach(function (k) { var d = tgt[k] - cur[k]; if (Math.abs(d) > 0.002) { cur[k] += reduce ? d : d * (k === 'open' ? 0.07 : 0.18); done = false; } else cur[k] = tgt[k]; });
+    ['cx', 'cz', 'cy', 'zoom', 'uz', 'look', 'open', 'openS', 'openN', 'map'].forEach(function (k) { var d = tgt[k] - cur[k]; if (Math.abs(d) > 0.002) { cur[k] += reduce ? d : d * (k.indexOf('open') ? 0.18 : 0.07); done = false; } else cur[k] = tgt[k]; });
     if (turning) {
       var dy = turning.yaw - yaw, dp = turning.pitch - pitch;
       if (Math.abs(dy) + Math.abs(dp) > 0.003 && !reduce) { yaw += dy * 0.18; pitch += dp * 0.18; done = false; } else { yaw = turning.yaw; pitch = turning.pitch; turning = null; }
@@ -2541,7 +2573,7 @@ Midnight Praises</span>
       else {
         var hp = pick(x, y);
         if (hp === 'icons' && inside && !look) { var d0 = standXY[0] ? Math.hypot(x - standXY[0][0], y - standXY[0][1]) : 1e9, d1 = standXY[1] ? Math.hypot(x - standXY[1][0], y - standXY[1][1]) : 1e9; lightCandle(d0 <= d1 ? 0 : 1); }
-        else if (hp === 'cuC' && focused) toggleCurtain();
+        else if (OPK[hp] && focused) toggleCurtain(hp);
         else if (hp === 'balcony' && (e.pointerType === 'mouse' || sel === 'balcony')) fromBalcony();   // a first touch names it
         else if (hp === 'wallic' && (e.pointerType === 'mouse' || sel === 'wallic')) {   // a first touch names them
           var wn = null, wd = 1e9; nicheXY.forEach(function (q) { var d = Math.hypot(x - q[0], y - q[1]); if (d < wd) { wd = d; wn = q; } });
@@ -2570,14 +2602,14 @@ Midnight Praises</span>
     else if (k === 'n' || k === 'N') {
       var ord = inside ? (look ? ORDER_UP : focused ? ORDER_ICO : ORDER_IN) : ORDER_OUT, ix = ord.indexOf(sel);
       if (ix < 0) ix = e.shiftKey ? 0 : -1;
-      select(ord[(ix + (e.shiftKey ? ord.length - 1 : 1)) % ord.length]);
+      select(focused && !e.shiftKey && ix === ord.length - 1 ? 'icons' : ord[(ix + (e.shiftKey ? ord.length - 1 : 1)) % ord.length]);   // after the last icon, on to the rest of the church
       if (sel === 'wallic' && Math.abs(Math.cos(yaw)) < 0.45) turning = { yaw: near(0.75), pitch: pitch };   // turn a wall into view
       if (sel === 'balcony') { naveTgt(); faceWest(); kick(); }
       e.preventDefault(); return;
     }
     else if (k === 't' || k === 'T') { goTour(tour < 0 ? (e.shiftKey ? TOUR.length - 1 : 0) : tour + (e.shiftKey ? -1 : 1)); e.preventDefault(); return; }
     else if (k === 'Escape' && tour >= 0) { endTour(); e.preventDefault(); return; }
-    else if ((k === 'o' || k === 'O') && inside && !look && !e.ctrlKey && !e.metaKey) { toggleCurtain(); e.preventDefault(); return; }
+    else if ((k === 'o' || k === 'O') && inside && !look && !e.ctrlKey && !e.metaKey) { toggleCurtain(sel); e.preventDefault(); return; }
     else if ((k === 'c' || k === 'C') && inside && !look) { lightCandle(); e.preventDefault(); return; }
     else if ((k === 'b' || k === 'B') && inside && !look) { fromBalcony(); e.preventDefault(); return; }
     else if ((k === 'w' || k === 'W') && inside && !look && !e.ctrlKey && !e.metaKey) { nextWall(); e.preventDefault(); return; }
@@ -5161,7 +5193,7 @@ Midnight Praises</span>
   function byI(i){ var T=now(), sun=T.day-dow(T.day); for (var k=0;k<7;k++){ var f=on(sun+k).filter(function(o){return o.i===i;})[0]; if (f) return f; } var x=nowNext(); return x.next&&x.next.i===i?x.next:null; }
   root.addEventListener('click',function(e){
     var b=e.target.closest('[data-age],[data-pick],[data-ics],[data-icsall],[data-hide],[data-show],[data-w],[data-flip],[data-close-det]'); if (!b) return;
-    if (b.hasAttribute('data-age')){ st.age=b.getAttribute('data-age'); st.open=null; try{localStorage.setItem('kdx-age',st.age);}catch(x){} render(); var f=root.querySelector('[data-age="'+st.age+'"]'); if (f) f.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-age')){ st.age=b.getAttribute('data-age'); st.open=null; try{localStorage.setItem('kdx-age',st.age);}catch(x){} render(); var f=root.querySelector('[data-age="'+st.age+'"]'); if (f) f.focus({preventScroll:true}); showWay(f); return; }
     if (b.hasAttribute('data-pick')){ var i=+b.getAttribute('data-pick'); st.open = (st.open===i && b.classList.contains('kdx-prog'))?null:i; render(); var d=root.querySelector('#kdx-det'); if (d){ d.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } var s=root.querySelector('.kdx-prog.sel'); if (s) s.focus({preventScroll:true}); return; }
     if (b.hasAttribute('data-close-det')){ var was=st.open; st.open=null; render(); var p=root.querySelector('[data-pick="'+was+'"].kdx-prog'); if (p) p.focus({preventScroll:true}); return; }
     if (b.hasAttribute('data-ics')){ var o=byI(+b.getAttribute('data-ics')); if (o) download(ics([o]),'saint-mina-'+o.key+'.ics'); return; }
@@ -5369,6 +5401,33 @@ Midnight Praises</span>
       sv.animate([{transform:'none',transformOrigin:'50% 92%'},{transform:'scaleY(.9) rotate('+(-sd*7)+'deg)',transformOrigin:'50% 92%',offset:.4},{transform:'scaleY(.9) rotate('+(-sd*7)+'deg)',transformOrigin:'50% 92%',offset:.62},{transform:'none',transformOrigin:'50% 92%'}],{duration:1150,delay:D*.49+i*90,easing:'ease-in-out'});
     });
     setTimeout(function(){ lay.remove(); },D+300);
+  }
+  // an angel shows the way (Dec 27): after a visitor picks an age, a little angel rises from that button and flies to the card
+  // that says what comes next for that age, rests on its upper corner, bows toward it (on wide screens, where the card is at the very top, it
+  // stands beside it instead) while the card's edge glows softly, and
+  // flies up out of sight, 3.6 s, once. It keeps to the card's outer corner, clear of the words; aria-hidden, takes no taps,
+  // removed after. If the card is scrolled off the screen nothing flies. Nothing with reduced motion.
+  function showWay(btn){
+    var card=root.querySelector('.kdx-now'); if (!card || !btn || still() || !card.animate) return;
+    var rb=root.getBoundingClientRect(), b=btn.getBoundingClientRect(), c=card.getBoundingClientRect(); if (c.top<0 || c.top>innerHeight-60) return;
+    var z=innerWidth<760?36:46, D=3600, sd=ar()?-1:1, lay=document.createElement('div'), gl=document.createElement('span');
+    lay.className='kdx-joylay'; lay.setAttribute('aria-hidden','true'); lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden';
+    gl.style.cssText='position:absolute;left:'+(c.left-rb.left).toFixed(1)+'px;top:'+(c.top-rb.top).toFixed(1)+'px;width:'+c.width.toFixed(1)+'px;height:'+c.height.toFixed(1)+'px;box-sizing:border-box;border-radius:16px;opacity:0;box-shadow:inset 0 0 0 1.5px #F3D58A,0 0 26px rgba(243,213,138,.5)';
+    var t=document.createElement('div'); t.innerHTML=angel('v','',1); var a=t.firstChild, sv=a.querySelector('svg'); a.style.cssText='left:0;top:0;width:'+z+'px;height:'+z+'px;transition:none;opacity:0'; a.querySelector('.kdx-ang').style.animation='none';
+    lay.appendChild(gl); lay.appendChild(a); root.style.position='relative'; root.appendChild(lay);
+    var x0=Math.max(4,Math.min(rb.width-z-4,b.left-rb.left+b.width/2-z/2)), y0=b.top-rb.top-z*.45;
+    // the resting place: standing on the card's top edge near its outer corner
+    var x1=(sd>0?c.right-rb.left-z*1.35:c.left-rb.left+z*.35), y1=c.top-rb.top-z*.86, up=(x1-x0)/Math.max(1,Math.abs(x1-x0));
+    // the path swings round the card's outer side, so it never crosses the words
+    var ox=sd>0?Math.min(rb.width-z-2,c.right-rb.left-z*.35):Math.max(2,c.left-rb.left-z*.65), oy=c.bottom-rb.top-z*.3;
+    if (c.top<z+4){ x1=sd>0?c.left-rb.left-z*1.12:c.right-rb.left+z*.12; y1=c.top-rb.top+c.height*.42; ox=x1; oy=y1+z*.75; }
+    var side=c.top<z+4;
+    var T=function(x,y,r,s){ return 'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r+'deg) scale('+s+')'; };
+    a.animate([{transform:T(x0,y0+z*.4,0,.4),opacity:0,easing:'ease-out'},{transform:T(x0,y0,0,.9),opacity:1,offset:.1,easing:'ease-in-out'},{transform:T(ox,oy,up*8,1),opacity:1,offset:.27,easing:'linear'},
+      {transform:T(ox,side?y1+z*.1:y1-z*.1,0,1),opacity:1,offset:.38,easing:'ease-out'},{transform:T(x1,y1,0,1),opacity:1,offset:.46},{transform:T(x1,y1,0,1),opacity:1,offset:.82,easing:'ease-in'},{transform:T(x1+sd*z*.3,y1-z*1.1,sd*6,.8),opacity:0}],{duration:D,fill:'both'});
+    sv.animate([{transform:'none',transformOrigin:'50% 92%'},{transform:'scaleY(.9) rotate('+(side?sd*9:-sd*9)+'deg)',transformOrigin:'50% 92%',offset:.4},{transform:'scaleY(.9) rotate('+(side?sd*9:-sd*9)+'deg)',transformOrigin:'50% 92%',offset:.65},{transform:'none',transformOrigin:'50% 92%'}],{duration:1050,delay:D*.5,easing:'ease-in-out'});
+    gl.animate([{opacity:0},{opacity:1,offset:.35},{opacity:.8,offset:.65},{opacity:0}],{duration:D*.5,delay:D*.44,easing:'ease-in-out',fill:'both'});
+    setTimeout(function(){ lay.remove(); },D+150);
   }
   // the martyr's crown (Dec 26): when a child has turned over every card about Saint Mina, an angel comes down with a gold crown
   // and holds it over the last card while it shines, bows, and flies up again (5 s, once). A small crown then stays beside the
@@ -6211,9 +6270,39 @@ Midnight Praises</span>
     }, { threshold: 1 });
     io.observe(el);
   }
+  // The fathers' frames catch the light (Dec 27): the first time each of the parish priests' portraits is well in view, a glint
+  // passes once round its gold arched frame and a soft warm light breathes behind it, one portrait after another (2.2 s each).
+  // The light is laid over the frame only (masked to its 3px rim) and behind the portrait; the photographs, names and layout
+  // never change. aria-hidden, removed after. Skipped with reduced motion (returned above).
+  function frames() {
+    var ns = [].slice.call(document.querySelectorAll('.fathers .niche')); if (!ns.length || !window.CSS || !CSS.supports('mask-composite', 'exclude')) return;
+    var wait = 0;
+    function glint(n, d) {
+      var li = n.parentNode; li.style.position = 'relative'; li.style.isolation = 'isolate';
+      var w = n.offsetWidth, h = n.offsetHeight, x = n.offsetLeft, y = n.offsetTop, R = 'border-radius:' + getComputedStyle(n).borderRadius + ';';
+      var at = 'position:absolute;pointer-events:none;left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;box-sizing:border-box;' + R;
+      var rim = document.createElement('span'), band = document.createElement('span'), halo = document.createElement('span');
+      [rim, halo].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); e.className = 'mo-frame'; });
+      halo.style.cssText = at + 'z-index:-1;opacity:0;box-shadow:0 0 26px 9px rgba(243,205,120,.6)';
+      rim.style.cssText = at + 'overflow:hidden;padding:3px;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)';
+      band.style.cssText = 'position:absolute;left:50%;top:50%;width:' + 2 * h + 'px;height:' + 2 * h + 'px;margin:-' + h + 'px 0 0 -' + h + 'px;opacity:0;background:conic-gradient(from 0deg,rgba(255,250,228,0) 0deg,rgba(255,250,228,0) 270deg,#FFFAE4 325deg,rgba(255,250,228,0) 360deg)';
+      rim.appendChild(band); li.appendChild(halo); li.appendChild(rim);
+      var o = { duration: 2200, delay: d, easing: 'ease-in-out', fill: 'both' };
+      band.animate([{ transform: 'rotate(-120deg)', opacity: 0 }, { transform: 'rotate(-60deg)', opacity: 1, offset: 0.18 }, { transform: 'rotate(210deg)', opacity: 1, offset: 0.8 }, { transform: 'rotate(270deg)', opacity: 0 }], o);
+      halo.animate([{ opacity: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], o);
+      setTimeout(function () { rim.remove(); halo.remove(); }, d + 2400);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target); var k = wait++; setTimeout(function () { wait = Math.max(0, wait - 1); }, 900); glint(en.target, 350 + k * 420);
+      });
+    }, { threshold: 0.9 });
+    ns.forEach(function (n) { io.observe(n); });
+  }
   overlays(); language(); arrival(); press();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rules); else rules();
-  if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); });
+  if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); frames(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); frames(); });
 })(); // motion:end
 </script>
 </body>
