@@ -3945,6 +3945,7 @@ Midnight Praises</span>
     }
     if (id==='verse-ref'){var k=s.replace(/ \(KJV\)$/,''); if(VERSES[k]) return VERSES[k][1]+' (ترجمة فاندايك)';}
     if (id==='verse-text'){var r=document.getElementById('verse-ref'), rk=r&&(r.__en||r.textContent).replace(/ \(KJV\)$/,''); if(VERSES[rk]) return VERSES[rk][0];}
+    if ((m=s.match(/^Next: (.+), (?:tonight|(\w+day) night) at (midnight|.+ AM)\.$/))) return 'التالي: '+(T[m[1]]||m[1])+'، '+(m[2]?(T[m[2]]||m[2])+' ليلًا':'الليلة')+(m[3]==='midnight'?' عند منتصف الليل':' الساعة '+ampm(m[3]))+'.';
     if ((m=s.match(/^Next: (.+), (today|tonight|tomorrow|\w+day) at (.+)\.$/))){var when=m[2]==='tonight'?'الليلة':m[2]==='today'?'اليوم':m[2]==='tomorrow'?'غدًا':'يوم '+(T[m[2]]||m[2]); return 'التالي: '+(T[m[1]]||m[1])+'، '+when+' الساعة '+ampm(m[3])+'.';}
     if ((m=s.match(/^(Next|Today): The Feast of the (Nativity|Theophany)(, time to be posted)?\.$/))) return (m[1]==='Today'?'اليوم: ':'التالي: ')+(m[2]==='Nativity'?'عيد الميلاد المجيد':'عيد الغطاس المجيد')+(m[3]?'، يُعلن الموعد قريبًا':'')+'.';
     if ((m=s.match(/^Live now: (.+)\.$/))) return 'مباشر الآن: '+(T[m[1]]||m[1])+'.';
@@ -4177,7 +4178,7 @@ Midnight Praises</span>
   // the "next" and "praying now" lines name the feast instead of an ordinary service.
   function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
   window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
-  var CHECKED = [2026,11,27]; // the last day the times above were compared with the parish calendar
+  var CHECKED = [2026,11,28]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
@@ -4355,7 +4356,7 @@ Midnight Praises</span>
     return new Promise(function(ok, no){ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); var r=false; try{ r=document.execCommand('copy'); }catch(e){} a.remove(); r?ok():no(); });
   }
   function share(o, btn){
-    var url=shareLink(o), when=longDate(o.day)+(ar()?'، ':', ')+tm(o.s);
+    var url=shareLink(o), when=o.s<180?nightDate(o.day)+(ar()?'، ':', at ')+clock(o):longDate(o.day)+(ar()?'، ':', ')+tm(o.s);
     var title=tx(o.ty.n)+' · '+(ar()?'كنيسة مارمينا، هولمدل':'Saint Mina, Holmdel');
     var text=ar()? 'تعالَ صلِّ معنا: '+tx(o.ty.n)+'، '+when+'، كنيسة مارمينا القبطية الأرثوذكسية، هولمدل، نيوجيرسي.' : 'Come and pray with us: '+tx(o.ty.n)+', '+when+', at Saint Mina Coptic Orthodox Church, Holmdel NJ.';
     var touch=matchMedia('(pointer: coarse)').matches;
@@ -4541,6 +4542,14 @@ Midnight Praises</span>
   function prayer(o){ return /^(lit|pray)$/.test(o.ty.c) && o.key!=='nye'; } // a class or a celebration is "happening", not "praying"
   function tonight(o){ return o.day===N.day+1 && o.s<180 && now().min>=300; } // a service just after midnight is still tonight's, said so from the morning before ("tomorrow at 12:00 AM" reads as a day late)
   function dayWord(d, o){ return o && tonight(o) ? (ar()?'الليلة':'Tonight') : d===N.day ? (ar()?'اليوم':'Today') : d===N.day+1 ? (ar()?'غدًا':'Tomorrow') : tx(DAYS[dow(d)]); }
+  // A service in the first hours of a day belongs to the night before: "Friday at 12:00 AM" would bring people a day late, so it reads "Thursday night at midnight".
+  function nightly(o){ return o.s<180 && o.day>N.day; }
+  function eveNight(o){ return ar()?tx(DAYS[dow(o.day-1)])+' ليلًا':DAYS[dow(o.day-1)][0]+' night'; }
+  function clock(o){ return o.s ? tm(o.s) : ar()?'منتصف الليل':'midnight'; }
+  function whenAt(o, low){ // day and time of a coming service; low = inside a sentence
+    if (nightly(o)) return (tonight(o)?(ar()?'الليلة':low?'tonight':'Tonight'):eveNight(o))+(ar()?'، ':' at ')+clock(o);
+    var w=dayWord(o.day,o); return (low && !ar() && o.day<=N.day+1 ? w.toLowerCase() : w)+(low?' ':ar()?'، ':', ')+tm(o.s);
+  }
   function nowCard(){
     var x=nowNext(), h='';
     if (x.live.length){
@@ -4551,7 +4560,7 @@ Midnight Praises</span>
       h+='<div class="acts">'+(o.ty.live?'<a class="svx-btn gold" href="'+YTL+'">'+PLAY+(ar()?'شاهد مباشرة':'Watch live')+'</a>':'')+'<a class="svx-btn ghost" href="#getting-here">'+PIN+(ar()?'كيف تصل إلينا':'Find us')+'</a></div>';
       if (x.next){ // what comes after the service that is live now
         var t=x.next;
-        h+='<div class="th"><span class="tk">'+(ar()?'ثم':'Then')+'</span><button type="button" class="tl" data-goto="'+t.day+'" data-open="'+t.i+'">'+esc(tx(t.feast?t.feast.n:t.ty.n))+'</button> · '+(t.feast?(t.today?dayWord(t.day):feastDates(t.feast))+' · '+(ar()?'يُعلن الموعد قريبًا':'time to be posted'):dayWord(t.day,t)+(ar()?'، ':', ')+tm(t.s))+'</div>';
+        h+='<div class="th"><span class="tk">'+(ar()?'ثم':'Then')+'</span><button type="button" class="tl" data-goto="'+t.day+'" data-open="'+t.i+'">'+esc(tx(t.feast?t.feast.n:t.ty.n))+'</button> · '+(t.feast?(t.today?dayWord(t.day):feastDates(t.feast))+' · '+(ar()?'يُعلن الموعد قريبًا':'time to be posted'):whenAt(t))+'</div>';
       }
     } else if (x.next && x.next.feast){
       var q=x.next;
@@ -4559,10 +4568,10 @@ Midnight Praises</span>
       h+='<div class="w"><b>'+feastDates(q.feast)+'</b> · '+(q.today?(ar()?'قد تتغير مواعيد اليوم المعتادة':'Today’s regular times may change'):(ar()?'يُعلن موعد القداس قريبًا':'Liturgy time to be posted'))+'</div>';
       h+='<div class="acts"><a class="svx-btn gold" href="tel:+17323321052">'+(ar()?'اتصل للتأكد من الموعد':'Call to confirm the time')+'</a><button type="button" class="svx-btn ghost" data-goto="'+q.day+'" data-open="-1">'+(ar()?'التفاصيل':'Details')+'</button></div>';
     } else if (x.next){
-      var n=x.next, delta=n.day*1440+n.s-x.t, when = dayWord(n.day,n);
+      var n=x.next, delta=n.day*1440+n.s-x.t;
       h+='<div class="k">'+(ar()?'الخدمة التالية':'Next at Saint Mina')+'</div>';
       h+='<div class="n">'+esc(tx(n.ty.n))+'</div>';
-      h+='<div class="w"><b>'+when+(ar()?'، ':', ')+tm(n.s)+'</b>'+(n.ty.p?' · '+esc(tx(n.ty.p)):'')+' · <span class="svx-cd">'+until(delta)+'</span></div>';
+      h+='<div class="w"><b>'+whenAt(n)+'</b>'+(n.ty.p?' · '+esc(tx(n.ty.p)):'')+' · <span class="svx-cd">'+until(delta)+'</span></div>';
       h+='<div class="acts"><button type="button" class="svx-btn gold" data-ics="'+n.i+'" data-day="'+n.day+'">'+CAL+(ar()?'أضف إلى تقويمي':'Add to my calendar')+'</button><button type="button" class="svx-btn ghost" data-goto="'+n.day+'" data-open="'+n.i+'">'+(ar()?'التفاصيل':'Details')+'</button></div>';
     }
     return h;
@@ -4585,10 +4594,11 @@ Midnight Praises</span>
     var f=feast(n); if (!f) return '';
     return '<div class="svx-feast" tabindex="-1">'+icon('star','#8A6214')+'<div><b>'+esc(tx(f.n))+(n===dn.apply(null,f.eve)?(ar()?' · ليلة العيد':' · the eve'):'')+'</b>'+esc(tx(f.l))+' '+(ar()?'لم تُعلن الكنيسة موعده بعد، وقد تتغير المواعيد المعتادة أدناه. اتصل بالمكتب قبل الحضور: ':'The parish has not posted its time yet, and the regular times below may change. Please call before you come: ')+'<a href="tel:+17323321052" dir="ltr">(732) 332-1052</a></div></div>';
   }
+  function nightDate(n){ var d=ymd(n-1), w=DAYS[dow(n-1)]; return ar()?w[1]+' ليلًا، '+d[2]+' '+MON[d[1]][1]:w[0]+' night, '+MON[d[1]][0]+' '+d[2]; } // the night people leave home
   // the next four weeks' special days, each a tap away from its place in the schedule
   function ahead(){
     var T=now(), a=[];
-    ONE.forEach(function(x,j){ var n=dn(x[0],x[1],x[2]); if (x[6] && n*1440+x[4]>T.t && n<=T.day+28) a.push({n:n,s:x[3],i:W.length+j,nm:TY[x[5]].n,d:longDate(n),t:tm(x[3])}); });
+    ONE.forEach(function(x,j){ var n=dn(x[0],x[1],x[2]); if (x[6] && n*1440+x[4]>T.t && n<=T.day+28) a.push({n:n,s:x[3],i:W.length+j,nm:TY[x[5]].n,d:x[3]<180?nightDate(n):longDate(n),t:x[3]?tm(x[3]):ar()?'منتصف الليل':'Midnight'}); });
     FEASTS.forEach(function(f){ var e=dn.apply(null,f.eve), n=dn.apply(null,f.day);
       if (n>=T.day && e<=T.day+28) a.push({n:Math.max(e,T.day),s:1441,i:-1,nm:f.n,d:feastDates(f),t:ar()?'يُعلن الموعد قريبًا':'Time to be posted'}); });
     if (!a.length) return '';
@@ -4652,7 +4662,7 @@ Midnight Praises</span>
     h+='<span class="nt">'+(ar()?'المواعيد بتوقيت هولمدل، روجعت على تقويم الكنيسة في '+ck[2]+' '+tx(MON[ck[1]])+'. قد تتغير في الأعياد والأصوام.':'Holmdel time, checked against the parish calendar on '+tx(MON[ck[1]])+' '+ck[2]+'. Feasts and fasts can change them.')+'</span></div>';
     // print: the whole week as a plain table
     h+='<div class="svx-print"><table>';
-    for (var p=0;p<7;p++){ var pn=st.week+p, pl=on(pn); h+='<tr><th>'+esc(longDate(pn))+'</th><td>'+(feast(pn)?'<div><b>'+esc(tx(feast(pn).n))+'</b><span>'+(ar()?'يُعلن موعد القداس، والمواعيد أدناه قد تتغير':'Liturgy time to be posted; times below may change')+'</span></div>':'')+(pl.length?pl.map(function(o){ return '<div><span>'+esc(tx(o.ty.n))+(o.ty.p?' ('+esc(tx(o.ty.p))+')':'')+'</span><span>'+span(o.s,o.e)+'</span></div>'; }).join(''):off(pn).length?'':'—')+off(pn).map(function(o){ return '<div><span><s>'+esc(tx(o.ty.n))+'</s></span><span>'+tm(o.s)+' · '+(ar()?'لا يُقام هذا اليوم':'not held this day')+'</span></div>'; }).join('')+'</td></tr>'; }
+    for (var p=0;p<7;p++){ var pn=st.week+p, pl=on(pn); h+='<tr><th>'+esc(longDate(pn))+'</th><td>'+(feast(pn)?'<div><b>'+esc(tx(feast(pn).n))+'</b><span>'+(ar()?'يُعلن موعد القداس، والمواعيد أدناه قد تتغير':'Liturgy time to be posted; times below may change')+'</span></div>':'')+(pl.length?pl.map(function(o){ return '<div><span>'+esc(tx(o.ty.n))+(o.ty.p?' ('+esc(tx(o.ty.p))+')':'')+(o.s<180?' ('+esc(nightDate(pn))+')':'')+'</span><span>'+span(o.s,o.e)+'</span></div>'; }).join(''):off(pn).length?'':'—')+off(pn).map(function(o){ return '<div><span><s>'+esc(tx(o.ty.n))+'</s></span><span>'+tm(o.s)+' · '+(ar()?'لا يُقام هذا اليوم':'not held this day')+'</span></div>'; }).join('')+'</td></tr>'; }
     h+='</table></div>';
     var focusSel = root.contains(document.activeElement) ? document.activeElement.getAttribute('data-day') || document.activeElement.getAttribute('data-tog') || document.activeElement.getAttribute('data-cat') || document.activeElement.getAttribute('data-wk') : null, fattr = focusSel==null?null:(document.activeElement.hasAttribute('data-day')&&document.activeElement.getAttribute('role')==='tab'?'data-day':document.activeElement.hasAttribute('data-tog')?'data-tog':document.activeElement.hasAttribute('data-cat')?'data-cat':'data-wk');
     root.innerHTML=h;
@@ -4730,7 +4740,7 @@ Midnight Praises</span>
     h+='<span class="mt">'+(ar()?'الجدول والتقويم والخدمات':'Schedule, Calendar and Services')+'</span>';
     if (x.live.length) h+='<span class="ms">'+(prayer(x.live[0])?(ar()?'نصلّي الآن: ':'Praying now: '):(ar()?'يُقام الآن: ':'Happening now: '))+'<b>'+esc(tx(x.live[0].ty.n))+'</b></span>';
     else if (x.next && x.next.feast) h+='<span class="ms">'+(x.next.today?(ar()?'اليوم: ':'Today: '):(ar()?'التالي: ':'Next: '))+'<b>'+esc(tx(x.next.feast.n))+'</b>'+(x.next.today?'':(ar()?'، يُعلن الموعد قريبًا':', time to be posted'))+'</span>';
-    else if (x.next){ var n=x.next, when=tonight(n)?(ar()?'الليلة':'tonight'):n.day===N.day?(ar()?'اليوم':'today'):n.day===N.day+1?(ar()?'غدًا':'tomorrow'):tx(DAYS[dow(n.day)]); h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.ty.n))+'</b>'+(ar()?'، ':', ')+when+' '+tm(n.s)+'</span>'; }
+    else if (x.next){ var n=x.next; h+='<span class="ms">'+(ar()?'التالي: ':'Next: ')+'<b>'+esc(tx(n.ty.n))+'</b>'+(ar()?'، ':', ')+whenAt(n,1)+'</span>'; }
     h+='<span class="go">'+(ar()?'الأسبوع والتقويم':'The week and calendar')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></span></span>';
     if (ent.innerHTML!==h) ent.innerHTML=h;
   }
@@ -4796,6 +4806,7 @@ Midnight Praises</span>
     var best=null; for (var n=N.day;n<=N.day+8 && !best;n++) on(n).forEach(function(o){ if (!best && pick(o) && !unsure(o) && n*1440+o.s>x.t) best=o; });
     if (!best) return null;
     if (x.next && x.next.feast && (x.next.today || x.next.day*1440+720<best.day*1440+best.s)){ var fn=x.next.feast.n[0]; return {text: x.next.today ? 'Today: '+fn+'.' : 'Next: '+fn+', time to be posted.'}; }
+    if (nightly(best)) return {text:'Next: Divine Liturgy, '+(tonight(best)?'tonight':DAYS[dow(best.day-1)][0]+' night')+' at '+(best.s?hm(best.s)+' AM':'midnight')+'.'};
     var when = tonight(best)?'tonight':best.day===N.day?'today':best.day===N.day+1?'tomorrow':DAYS[dow(best.day)][0];
     var nm = best.key==='vesp'?'Vespers and Praises':best.key==='midn'?'Midnight Praises':best.key==='kiahk'?'Kiahk Praises':'Divine Liturgy';
     var h=Math.floor(best.s/60), m=best.s%60; return {text:'Next: '+nm+', '+when+' at '+((h+11)%12+1)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')+'.'};
