@@ -2799,15 +2799,20 @@ Midnight Praises</span>
   var DAY=86400000, t=Date.UTC(y,mo,d), U=function(m,dd,yy){return Date.UTC(yy===undefined?y:yy,m,dd);};
   function easter(Y){var a=Y%4,b=Y%7,c=Y%19,dd=(19*c+15)%30,e=(2*a+4*b-dd+34)%7,m=Math.floor((dd+e+114)/31),day=(dd+e+114)%31+1;return Date.UTC(Y,m-1,day)+13*DAY;}
   var E=easter(y), dow=new Date(t).getUTCDay();
-  var strict='vegan, no fish', fish='vegan, fish allowed', rule=null, name='';
+  var strict='vegan, no fish', fish='vegan, fish allowed', rule=null, name='', wf=dow===3||dow===5;
+  // Paramoun: the strict day(s) before a feast; it starts on the Friday when the feast is a Sunday or a Monday.
+  function para(F){var fd=new Date(F).getUTCDay(), n=fd===0?2:fd===1?3:1; return t<F&&t>=F-n*DAY;}
   if(t>=E-69*DAY&&t<=E-67*DAY){rule=strict;name='Fast of Jonah';}
   else if(t>=E-55*DAY&&t<E){rule=strict;name=t>=E-7*DAY?'Holy Week':'Great Lent';}
   else if(t>=E&&t<=E+49*DAY){name='the Holy Fifty Days';}
-  else if(t>E+49*DAY&&t<U(6,12)){rule=fish;name='Apostles’ Fast';}
-  else if(t>=U(7,7)&&t<=U(7,21)){rule=fish;name='Fast of the Virgin Mary';}
-  else if(t>=U(10,25)||t<=U(0,6)){rule=fish;name='Nativity Fast';}
-  else if(t>=U(0,7)&&t<=U(0,19)){name='the Nativity and Theophany feasts';}
-  else if(dow===3||dow===5){rule=strict;name=dow===3?'Wednesday':'Friday';}
+  else if(t>E+49*DAY&&t<U(6,12)){rule=wf?strict:fish;name='Apostles’ Fast';}
+  else if(t>=U(7,7)&&t<=U(7,21)){rule=wf?strict:fish;name='Fast of the Virgin Mary';}
+  else if(para(U(0,7))||para(U(0,7,y+1))){rule=strict;name='Paramoun of the Nativity';}
+  else if(t>=U(10,25)||t<=U(0,6)){rule=wf?strict:fish;name='Nativity Fast';}
+  else if(t===U(0,7)){name='the Feast of the Nativity';}
+  else if(t===U(0,19)){name='the Feast of the Theophany';}
+  else if(para(U(0,19))){rule=strict;name='Paramoun of the Theophany';}
+  else if(wf){rule=strict;name=dow===3?'Wednesday':'Friday';}
   var el=document.getElementById('fast-rule'); if(!el) return;
   el.textContent = rule ? rule+' ('+name+').' : (name ? 'none, in '+name+'.' : 'none.');
 })();
@@ -3960,7 +3965,7 @@ Midnight Praises</span>
   var MON={Tout:'توت',Baba:'بابة',Hatour:'هاتور',Kiahk:'كيهك',Toba:'طوبة',Amshir:'أمشير',Baramhat:'برمهات',Baramouda:'برمودة',Bashans:'بشنس',Paona:'بؤونة',Epep:'أبيب',Mesra:'مسرى',Nasie:'النسيء'};
   var GM=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var GA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  var NAMES={'Nativity Fast':'صوم الميلاد','Fast of Jonah':'صوم يونان','Great Lent':'الصوم الكبير','Holy Week':'أسبوع الآلام','the Holy Fifty Days':'الخماسين المقدسة',
+  var NAMES={'Paramoun of the Nativity':'برمون الميلاد','Paramoun of the Theophany':'برمون الغطاس','the Feast of the Nativity':'عيد الميلاد المجيد','the Feast of the Theophany':'عيد الغطاس المجيد','Nativity Fast':'صوم الميلاد','Fast of Jonah':'صوم يونان','Great Lent':'الصوم الكبير','Holy Week':'أسبوع الآلام','the Holy Fifty Days':'الخماسين المقدسة',
     'Apostles’ Fast':'صوم الرسل','Fast of the Virgin Mary':'صوم السيدة العذراء','Wednesday':'الأربعاء','Friday':'الجمعة','the Nativity and Theophany feasts':'أعياد الميلاد والغطاس',
     'Month of Kiahk':'شهر كيهك','Readings from the Katameros':'قراءات القطمارس',
     'Feast of Saint Mina, our patron':'عيد مارمينا شفيع كنيستنا','Consecration of the church of Saint Mina':'تذكار تكريس كنيسة مارمينا','Feast of the Nativity':'عيد الميلاد المجيد',
