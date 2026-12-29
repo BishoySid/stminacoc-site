@@ -1445,6 +1445,7 @@ Midnight Praises</span>
     ic6: ['The Virgin and Child', 'Enthroned in blue, holding the Christ Child, north of the central door'],
     ics: ['The Last Supper', 'Over the central door'],
     ic1: ['A holy patriarch', 'In gold vestments with a cross staff (name to confirm)'], ic8: ['Saint Mark the Apostle', 'With a ship and the lighthouse of Alexandria (to confirm)'],
+    icd: ['A small side door', 'At the north end of the screen (its use to confirm)'],
     nstar: ['The Nativity star', 'In the east over the altars until the Feast of the Nativity, Jan 7']
   };
   // Arabic names, used when the page is switched to Arabic (html.ar / lang="ar")
@@ -1484,6 +1485,7 @@ Midnight Praises</span>
     ic6: ['السيدة العذراء والطفل يسوع', 'جالسة على العرش بثوب أزرق تحمل الطفل يسوع، شمال الباب الأوسط'],
     ics: ['العشاء الرباني', 'فوق الباب الأوسط'],
     ic1: ['أحد الآباء البطاركة', 'بملابس ذهبية ويحمل عصا الرعاية (الاسم للتأكيد)'], ic8: ['مارمرقس الرسول', 'مع سفينة ومنارة الإسكندرية (للتأكيد)'],
+    icd: ['باب جانبي صغير', 'في الطرف البحري لحامل الأيقونات (الاستخدام للتأكيد)'],
     nstar: ['نجم الميلاد', 'في الشرق فوق الهياكل حتى عيد الميلاد المجيد، ٧ يناير']
   };
   var root = document.documentElement;
@@ -1516,7 +1518,7 @@ Midnight Praises</span>
     ar: ['نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة، وM لخريطة من أعلى، وN لتسمية الأجزاء، وL لتغيير الإضاءة' + (reduce ? '' : '، وP لمشاهدة يوم كامل يمر') + '.',
       'داخل كنيسة مارمينا: صحن الكنيسة بالدكك والسجادة الحمراء، وحامل الأيقونات الخشبي المنحوت بأبوابه الثلاثة، وحنية الهيكل الزرقاء والمسيح في المجد، والمذبح بشموعه، وسقف القبة الذهبي وفي وسطه السيد المسيح. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للخروج، وN لتسمية الأجزاء، وC لإيقاد شمعة أمام الأيقونات، وO لفتح ستر الهيكل أو إغلاقه (أو الستر الجانبي بعد اختياره)، وB للنظر من الشرفة الغربية، وW للوقوف أمام أيقونات الجدران، وL لتغيير الإضاءة' + (reduce ? '' : '، وP لمشاهدة يوم كامل يمر') + '.', ' المحدد: ', ' الإضاءة: ', ' النظر إلى أعلى القبة: المسيح ضابط الكل في وسط قبة ذهبية مرصّعة بالنجوم وحوله الملائكة، واثنتا عشرة نافذة مستديرة في شريط أزرق، ودائرة من أربعة وعشرين نبيًا وقديسًا. اضغط U للنظر إلى أسفل.', ' خريطة من أعلى والشمال في الأعلى: طريق 34 على الجانب الشرقي، والمدخل شمال الكنيسة مباشرة، والموقف الرئيسي شمالها وشمالها الغربي، وأماكن ذوي الإعاقة بجوار الأبواب الغربية، وخط ذهبي يبيّن الطريق من الشارع إلى الأبواب. اضغط M للعودة إلى المجسّم.']
   };
-  function announce() { if (lit) updateLight(); var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : map ? l[5] : '') + tourText(); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + (lit.n > 0.5 && lit.mo ? ', ' + phaseName(lit.mo) : '') + '.'); }
+  function announce() { if (canvas.c3d && canvas.c3d.on) canvas.c3d.on(sel); if (lit) updateLight(); var l = LBL[isAr() ? 'ar' : 'en'], nn = sel && nm(sel); baseLabel = l[inside ? 1 : 0] + (inside && look ? l[4] : map ? l[5] : '') + tourText(); canvas.setAttribute('aria-label', baseLabel + (nn ? l[2] + nn[0] + '. ' + nn[1] + '.' : '') + l[3] + (lmode ? LNAMES[isAr() ? 'ar' : 'en'][LMODES[lmode]] : LNAMES[isAr() ? 'ar' : 'en'].now + ', ' + lightText()) + (lit.n > 0.5 && lit.mo ? ', ' + phaseName(lit.mo) : '') + '.'); }
   function select(t) { sel = t; focusOn(t); announce(); frame(); }
   // guided tour (Dec 17): a "Guided tour" pill under the light chip (or T; Shift+T goes back) walks through nine stops,
   // easing the camera to each and naming it: west front, towers, dome, the three altars, then inside the nave, the
@@ -1554,6 +1556,35 @@ Midnight Praises</span>
   }
   function offWall() { if (!atWall) return; atWall = null; naveTgt(); turning = { yaw: yaw, pitch: 0.55 }; kick(); }
   function nextWall() { var i = atWall ? WALLS.findIndex(function (q) { return q[0] === atWall[2] && q[1] === atWall[3]; }) + 1 : Math.cos(yaw) > 0 ? 4 : 1; var q = WALLS[i % WALLS.length]; toWall([0, 0, q[0], q[1]]); }
+  // places (Dec 29): the full-screen view lists every part by name (church3d-full.js); choosing one takes the camera there.
+  // views: [yaw, pitch, zoom, camera target [cx, cz, cy, zoom]]; a stop of the tour lends its view where it has one.
+  var VIEWS = { church: [0.95, 0.42, 1.25, [0, 4, 6, 1.1]], wing: [PI / 2 - 0.35, 0.4, 1.3, [-4, 24, 4, 1.35]], rotunda: [-PI / 2 - 0.35, 0.62, 1, [6.5, 22, 3, 2.6]], hall: [PI / 2 - 0.45, 0.4, 1.2, [0, 46, 5, 1.2]],
+    rail: [PI / 2 - 0.3, 0.42, 1, [7.6, 2.5, 0.8, 3]], icons: [PI / 2 - 0.3, 0.4, 1, [6.6, 0, 1.2, 2.9]] };
+  // seen through an open curtain: [curtain, camera target]
+  var THRU = { altar: ['open', [10, 0, 2.3, 4.6]], sanctuary: ['open', [10, 0, 4.4, 3.3]], altS: ['openS', [10, 8, 2.6, 4.2]], altN: ['openN', [10, -8, 2.6, 4.2]] };
+  function goPlace(t) {
+    var out = ORDER_OUT.indexOf(t) >= 0, ti = TOUR.findIndex(function (q) { return q[0] === t; }), v = VIEWS[t];
+    if (t === 'parking' || t === 'drive') { if (inside) setInside(false); setMap(true); way = 0; wayT = 0; tour = -1; select(t); kick(); return; }
+    setMap(false); if (out === inside) setInside(!out);
+    if (look && t !== 'ceiling' && t !== 'panto') setLook(false);
+    if (t === 'ceiling' || t === 'panto') { tour = -1; if (!look) setLook(true); tgt.uz = 1; select(t); kick(); return; }
+    if (t === 'wallic') { nextWall(); return; }
+    if (THRU[t]) {
+      var q = THRU[t]; tour = -1; atWall = null; hover = null; focused = true; tgt[q[0]] = 1; if (q[0] === 'open') curt = true;
+      tgt.uz = 1; tgt.cx = q[1][0]; tgt.cz = q[1][1]; tgt.cy = q[1][2]; tgt.zoom = q[1][3]; turning = { yaw: near(PI / 2), pitch: 0.16 };
+      sel = t; announce(); kick(); return;
+    }
+    if (t === 'icono') focused = false;   // so it always eases to the whole screen, also from an altar
+    if (!v) { goTour(ti); tour = -1; announce(); return; }
+    atWall = null; tour = -1; if (focused) { sel = null; focusOn(null); }
+    tgt.uz = v[2]; tgt.cx = v[3][0]; tgt.cz = v[3][1]; tgt.cy = v[3][2]; tgt.zoom = v[3][3]; turning = { yaw: near(v[0]), pitch: v[1] };
+    select(t); kick();
+  }
+  canvas.c3d = {
+    places: function () { function l(o) { return o.map(function (t) { return [t, (isAr() ? PARTS_AR : PARTS)[t][0]]; }); }
+      return [l(ORDER_OUT), l(['nave', 'lectern', 'icons', 'rail', 'icono', 'altar', 'altS', 'altN', 'sanctuary', 'balcony', 'wallic', 'ceiling', 'panto'])]; },
+    go: goPlace, say: function (t) { var n = nm(t); return n[0] + '. ' + n[1]; }, on: null
+  };
   function endTour() { tour = -1; naveTgt(); announce(); kick(); }
   function goTour(i) {
     if (i >= TOUR.length) { endTour(); return; }
@@ -1572,9 +1603,9 @@ Midnight Praises</span>
   // The screen's real layout (Dec 22, visitor photo of the whole screen and the Dec 20 livestream). u runs south to north:
   // panel, south door, panel, central door, panel, north door, panel; each panel has two icons and three apostle busts.
   // icons: [from, to, id]; names in PARTS / PARTS_AR (Dec 15). DOORS: [opening from, to, block from, to, top, arch top, id]
-  var ICS = [[0.01, 0.055, 'ic1'], [0.06, 0.105, 'ic2'], [0.289, 0.334, 'ic4'], [0.339, 0.384, 'ic3'], [0.616, 0.661, 'ic6'], [0.666, 0.711, 'ic5'], [0.895, 0.94, 'ic7'], [0.945, 0.99, 'ic8']];
+  var ICS = [[0.01, 0.055, 'ic1'], [0.06, 0.105, 'ic2'], [0.289, 0.334, 'ic4'], [0.339, 0.384, 'ic3'], [0.616, 0.661, 'ic6'], [0.666, 0.711, 'ic5'], [0.89, 0.923, 'ic7'], [0.926, 0.959, 'ic8']];
   var DOORS = [[0.143, 0.251, 0.115, 0.279, 0.86, 1.36, 'cuS'], [0.421, 0.579, 0.394, 0.606, 0.86, 1.54, 'cuC'], [0.749, 0.857, 0.721, 0.885, 0.86, 1.36, 'cuN']];
-  var ORDER_ICO = ['icono', 'cuC', 'ic3', 'ic4', 'cuS', 'ic2', 'ic1', 'ics', 'ica', 'ic6', 'ic5', 'cuN', 'ic7', 'ic8'];
+  var ORDER_ICO = ['icono', 'cuC', 'ic3', 'ic4', 'cuS', 'ic2', 'ic1', 'ics', 'ica', 'ic6', 'ic5', 'cuN', 'ic7', 'ic8', 'icd'];
   // the central curtain (Dec 22): closed, except during the Divine Liturgy; tap it (or press O) to draw it aside and look
   // through to the altar. curt: null follows the schedule, true / false once the visitor has chosen.
   var curt = null;
@@ -1586,7 +1617,7 @@ Midnight Praises</span>
   }
   // outline of a doorway in (u, t): straight sides and a rounded head
   function doorway(s0, s1, t0, t1, h) { var o = [[s0, t0], [s1, t0]]; for (var i = 0; i <= 12; i++) { var a = i / 12 * PI; o.push([(s0 + s1) / 2 + (s1 - s0) / 2 * Math.cos(a), t1 - h + h * Math.sin(a)]); } return o; }
-  function isIc(t) { return /^(ic[1-8sa]|cu[CNS])$/.test(t || ''); }
+  function isIc(t) { return /^(ic[1-8sad]|cu[CNS])$/.test(t || ''); }
   // an icon hotspot: pushed after the screen itself so it is picked first; gold outline and tag box when active
   function hot(P, t) {
     drawn.push({ p: P, t: t });
@@ -1915,11 +1946,18 @@ Midnight Praises</span>
         if (focused) hot([at(p0 + 0.01, 0.755), at(p0 + 0.105, 0.755), at(p0 + 0.105, 0.95), at(p0 + 0.01, 0.95)], 'ica');
         // carved cornice and the lattice of crosses below the icons
         poly([[p0, 0.965], [p0 + 0.115, 0.965], [p0 + 0.115, 1], [p0, 1]], '#94643C');
-        poly([[p0 + 0.006, 0.05], [p0 + 0.109, 0.05], [p0 + 0.109, 0.22], [p0 + 0.006, 0.22]], 'rgba(40,24,14,.75)');
+        var lp1 = pi === 3 ? 0.076 : 0.109, lpd = (lp1 - 0.0278) / 4;   // the north panel's lattice stops at the small door
+        poly([[p0 + 0.006, 0.05], [p0 + lp1, 0.05], [p0 + lp1, 0.22], [p0 + 0.006, 0.22]], 'rgba(40,24,14,.75)');
         ctx.strokeStyle = 'rgba(214,170,100,.75)'; ctx.lineWidth = Math.max(0.4, S * k * 0.04); ctx.beginPath();
-        for (var lc = 0; lc < 5; lc++) { var lx3 = p0 + 0.017 + lc * 0.0203, l0 = at(lx3, 0.075), l1 = at(lx3, 0.195), l2 = at(lx3 - 0.007, 0.135), l3 = at(lx3 + 0.007, 0.135); ctx.moveTo(l0[0], l0[1]); ctx.lineTo(l1[0], l1[1]); ctx.moveTo(l2[0], l2[1]); ctx.lineTo(l3[0], l3[1]); }
+        for (var lc = 0; lc < 5; lc++) { var lx3 = p0 + 0.017 + lc * lpd, l0 = at(lx3, 0.075), l1 = at(lx3, 0.195), l2 = at(lx3 - 0.007, 0.135), l3 = at(lx3 + 0.007, 0.135); ctx.moveTo(l0[0], l0[1]); ctx.lineTo(l1[0], l1[1]); ctx.moveTo(l2[0], l2[1]); ctx.lineTo(l3[0], l3[1]); }
         ctx.stroke();
       });
+      // the small door at the far north end of the screen (Dec 29, from the visitor photo of the whole screen): plain carved wood
+      // under a low arch with a cross. Its size is a guess, and the two icons beside it are drawn a little narrower to make room.
+      arch(0.9625, 0.9955, 0.005, 0.57, '#4A2C16'); arch(0.9655, 0.9925, 0.005, 0.55, '#94643C'); arch(0.968, 0.99, 0.03, 0.525, '#6E4526');
+      poly([[0.9782, 0.3], [0.9798, 0.3], [0.9798, 0.47], [0.9782, 0.47]], '#D9B04E'); poly([[0.9745, 0.4], [0.9835, 0.4], [0.9835, 0.42], [0.9745, 0.42]], '#D9B04E');
+      poly([[0.971, 0.07], [0.987, 0.07], [0.987, 0.25], [0.971, 0.25]], 'rgba(40,24,14,.55)');
+      if (focused) hot([at(0.9625, 0.005), at(0.9955, 0.005), at(0.9955, 0.57), at(0.9625, 0.57)], 'icd');
       DOORS.forEach(function (d) {
         var s0 = d[0], s1 = d[1], top = d[4], ctr = d[6] === 'cuC', hd = ctr ? 0.16 : 0.2, m = (s0 + s1) / 2, wd = s1 - s0;
         var op = cur[OPK[d[6]]], keep = 1 - 0.86 * op, cw = wd * keep;
@@ -2672,6 +2710,7 @@ Midnight Praises</span>
   setInside(false); draw();
   return function () {
     if (raf) cancelAnimationFrame(raf);
+    delete canvas.c3d;
     clearInterval(clock);
     if (io) io.disconnect();
     if (mo) mo.disconnect();
@@ -2691,9 +2730,9 @@ Midnight Praises</span>
   var root = document.documentElement;
   function ar() { return root.classList.contains('ar') || /^ar\b/i.test(root.lang || ''); }
   var T = {
-    en: { open: 'Full screen', openL: 'Open the 3D church in full screen', close: 'Close full screen', title: 'Our church on Route 34',
+    en: { open: 'Full screen', openL: 'Open the 3D church in full screen', close: 'Close full screen', title: 'Our church on Route 34', places: 'Places in the church', out: 'Outside', ins: 'Inside',
       hint: 'Drag to turn · pinch or scroll to zoom · tap a part to name it · step inside and look up' },
-    ar: { open: 'ملء الشاشة', openL: 'افتح نموذج الكنيسة بملء الشاشة', close: 'إغلاق ملء الشاشة', title: 'كنيستنا على طريق 34',
+    ar: { open: 'ملء الشاشة', openL: 'افتح نموذج الكنيسة بملء الشاشة', close: 'إغلاق ملء الشاشة', title: 'كنيستنا على طريق 34', places: 'أماكن في الكنيسة', out: 'من الخارج', ins: 'من الداخل',
       hint: 'اسحب للتدوير · قرّب بإصبعين أو بعجلة الفأرة · اضغط على أي جزء لمعرفة اسمه · ادخل الكنيسة وانظر لأعلى' }
   };
   var css = document.createElement('style');
@@ -2703,7 +2742,7 @@ Midnight Praises</span>
     '.c3d-x:hover{background:rgba(14,28,60,.95)}.c3d-x:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}' +
     '.c3d-x svg,.c3d-close svg{display:block}' +
     // it stays bottom-left in Arabic too: the canvas draws Step inside and Look up at the bottom right in both languages (Dec 22)
-    '.c3d-fs{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 40%,#1B2A52 0%,#0E1C3C 60%,#0A1430 100%);color:#ECE3CF;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;animation:c3dIn .22s ease-out}' +
+    '.c3d-fs{font-family:"Source Sans 3","Source Sans Fallback","Noto Naskh Arabic",sans-serif;position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 40%,#1B2A52 0%,#0E1C3C 60%,#0A1430 100%);color:#ECE3CF;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;animation:c3dIn .22s ease-out}' +
     '@keyframes c3dIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}' +
     '@media (prefers-reduced-motion:reduce){.c3d-fs{animation:none}}' +
     '.c3d-head{display:flex;align-items:center;gap:12px;padding:10px 12px 8px 18px;border-bottom:1px solid rgba(201,160,74,.35);flex:0 0 auto}' +
@@ -2712,7 +2751,19 @@ Midnight Praises</span>
     '.c3d-head p{order:2;margin:0;font-size:13.5px;line-height:1.3;color:#ECE3CF;opacity:.85;flex:1 1 auto;min-width:0}' +
     '.c3d-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,213,138,.9);background:rgba(14,28,60,.85);color:#F3D58A;display:grid;place-items:center;cursor:pointer;margin-inline-start:auto;order:3}' +
     '.c3d-close:hover{background:#14264d}.c3d-close:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}' +
-    '.c3d-stage{flex:1 1 auto;min-height:0;position:relative}' +
+    // places (Dec 29): every part by name; a column beside the model, or on phones held upright a row that slides under it
+    '.c3d-body{flex:1 1 auto;min-height:0;display:flex}' +
+    '.c3d-stage{flex:1 1 auto;min-height:0;min-width:0;position:relative}' +
+    '.c3d-pl{flex:0 0 232px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:12px 12px 20px;border-inline-end:1px solid rgba(201,160,74,.35);scrollbar-width:thin;scrollbar-color:rgba(243,213,138,.5) transparent}' +
+    '.c3d-pl h3{margin:10px 8px 6px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F3D58A}html.ar .c3d-pl h3{letter-spacing:0;font-size:14px}' +
+    '.c3d-pl ul{list-style:none;margin:0 0 14px;padding:0}' +
+    '.c3d-pl button{display:block;width:100%;min-height:36px;padding:7px 10px;border:0;border-radius:8px;background:none;color:#ECE3CF;font-family:inherit;font-size:15px;line-height:1.3;text-align:start;cursor:pointer}' +
+    '.c3d-pl button:hover{background:rgba(243,213,138,.13)}.c3d-pl button:focus-visible{outline:2px solid #F3D58A;outline-offset:-2px}' +
+    '.c3d-pl button[aria-current]{background:#F3D58A;color:#14264D;font-weight:700}' +
+    '.c3d-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}' +
+    '@media (max-width:900px){.c3d-pl{flex-basis:178px;padding:6px 8px 14px}}' +
+    '@media (max-width:700px) and (orientation:portrait){.c3d-body{flex-direction:column-reverse}.c3d-pl{flex:0 0 auto;display:flex;align-items:center;gap:8px;overflow:auto hidden;padding:9px 12px;border-inline-end:0;border-top:1px solid rgba(201,160,74,.35);scrollbar-width:none}.c3d-pl::-webkit-scrollbar{display:none}' +
+    '.c3d-pl h3{margin:0 2px;flex:none;font-size:11.5px}.c3d-pl ul{display:flex;gap:7px;margin:0;flex:none}.c3d-pl button{width:auto;min-height:44px;padding:0 14px;border:1px solid rgba(243,213,138,.5);border-radius:22px;white-space:nowrap}}' +
     '.c3d-fs #church3d{width:100%!important;height:100%!important;touch-action:none!important;border-radius:0!important}' +
     '.c3d-fs #church3d:focus-visible{outline:none}' +
     'html.c3d-lock,html.c3d-lock body{overflow:hidden!important;overscroll-behavior:none}' +
@@ -2734,22 +2785,52 @@ Midnight Praises</span>
   function label() {
     var t = T[ar() ? 'ar' : 'en'];
     ob.lastChild.textContent = t.open; ob.setAttribute('aria-label', t.openL);
-    if (fs) { fs.querySelector('h2').textContent = t.title; fs.querySelector('p').textContent = t.hint; var c = fs.querySelector('.c3d-close'); c.setAttribute('aria-label', t.close); c.title = t.close; fs.setAttribute('aria-label', t.title); }
+    if (fs) { fs.querySelector('h2').textContent = t.title; fs.querySelector('p').textContent = t.hint; var c = fs.querySelector('.c3d-close'); c.setAttribute('aria-label', t.close); c.title = t.close; fs.setAttribute('aria-label', t.title); list(t); }
+  }
+  // the list of places: rebuilt when it opens and when the language changes; the model tells it which part is chosen
+  var cur = null, lang = null;
+  function list(t) {
+    var pl = fs.querySelector('.c3d-pl'), api = cv.c3d, l = ar() ? 'ar' : 'en';
+    pl.hidden = !api; if (!api || lang === l) return;
+    lang = l; pl.setAttribute('aria-label', t.places); pl.textContent = '';
+    api.places().forEach(function (g, i) {
+      var h = document.createElement('h3'), u = document.createElement('ul'); h.textContent = i ? t.ins : t.out; h.id = 'c3d-g' + i; u.setAttribute('aria-labelledby', h.id);
+      g.forEach(function (p) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = p[1]; b.setAttribute('data-c3d', p[0]); li.appendChild(b); u.appendChild(li); });
+      pl.appendChild(h); pl.appendChild(u);
+    });
+    mark(cur);
+  }
+  function mark(id) {
+    cur = id; if (!fs) return;
+    var pl = fs.querySelector('.c3d-pl');
+    pl.querySelectorAll('button').forEach(function (b) {
+      if (b.getAttribute('data-c3d') !== id) { b.removeAttribute('aria-current'); return; }
+      if (b.hasAttribute('aria-current')) return;
+      b.setAttribute('aria-current', 'true');
+      var r = b.getBoundingClientRect(), q = pl.getBoundingClientRect(), z = pl.currentCSSZoom || 1;   // keep the chosen one in sight, moving only the list
+      pl.scrollBy({ left: (r.left + r.width / 2 - q.left - q.width / 2) / z, top: r.top < q.top || r.bottom > q.bottom ? (r.top + r.height / 2 - q.top - q.height / 2) / z : 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   }
   function build() {
     fs = document.createElement('div'); fs.className = 'c3d-fs'; fs.setAttribute('role', 'dialog'); fs.setAttribute('aria-modal', 'true');
-    fs.innerHTML = '<div class="c3d-head"><h2></h2><button type="button" class="c3d-close">' + ICON_CLOSE + '</button><p></p></div><div class="c3d-stage"></div>';
+    fs.innerHTML = '<div class="c3d-head"><h2></h2><button type="button" class="c3d-close">' + ICON_CLOSE + '</button><p></p></div><div class="c3d-body"><nav class="c3d-pl"></nav><div class="c3d-stage"></div></div><div class="c3d-say" role="status"></div>';
+    fs.querySelector('.c3d-pl').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c3d]'); if (!b || !cv.c3d) return;
+      var id = b.getAttribute('data-c3d'); cv.c3d.go(id); fs.querySelector('.c3d-say').textContent = cv.c3d.say(id);
+    });
     fs.querySelector('.c3d-close').addEventListener('click', function () { close(); });
     fs.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); close(); }
-      else if (e.key === 'Tab') { // keep focus inside: canvas <-> close button
-        var c = fs.querySelector('.c3d-close'); e.preventDefault(); (document.activeElement === cv ? c : cv).focus();
+      else if (e.key === 'Tab') { // keep focus inside: close button, places, model, and round again
+        var o = [].slice.call(fs.querySelectorAll('.c3d-close,.c3d-pl button')).concat(cv), i = o.indexOf(document.activeElement);
+        e.preventDefault(); o[(i + (e.shiftKey ? o.length - 1 : 1)) % o.length].focus();
       }
     });
   }
   function openFs() {
     if (open) return; open = true;
     if (!fs) build();
+    if (cv.c3d) cv.c3d.on = mark;
     label();
     ph = document.createElement('div'); ph.style.height = cv.offsetHeight + 'px'; ph.setAttribute('aria-hidden', 'true');
     wrap.insertBefore(ph, cv);
@@ -5273,7 +5354,7 @@ Midnight Praises</span>
   root.addEventListener('click',function(e){
     var b=e.target.closest('[data-age],[data-pick],[data-ics],[data-icsall],[data-hide],[data-show],[data-w],[data-flip],[data-close-det]'); if (!b) return;
     if (b.hasAttribute('data-age')){ st.age=b.getAttribute('data-age'); st.open=null; try{localStorage.setItem('kdx-age',st.age);}catch(x){} render(); var f=root.querySelector('[data-age="'+st.age+'"]'); if (f) f.focus({preventScroll:true}); showWay(f); return; }
-    if (b.hasAttribute('data-pick')){ var i=+b.getAttribute('data-pick'); st.open = (st.open===i && b.classList.contains('kdx-prog'))?null:i; render(); var d=root.querySelector('#kdx-det'); if (d){ d.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } var s=root.querySelector('.kdx-prog.sel'); if (s) s.focus({preventScroll:true}); return; }
+    if (b.hasAttribute('data-pick')){ var i=+b.getAttribute('data-pick'); st.open = (st.open===i && b.classList.contains('kdx-prog'))?null:i; render(); var d=root.querySelector('#kdx-det'); if (d){ d.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); } var s=root.querySelector('.kdx-prog.sel'); if (s) s.focus({preventScroll:true}); if (d) bringSign(s,d); return; }
     if (b.hasAttribute('data-close-det')){ var was=st.open; st.open=null; render(); var p=root.querySelector('[data-pick="'+was+'"].kdx-prog'); if (p) p.focus({preventScroll:true}); return; }
     if (b.hasAttribute('data-ics')){ var o=byI(+b.getAttribute('data-ics')); if (o) download(ics([o]),'saint-mina-'+o.key+'.ics'); return; }
     if (b.hasAttribute('data-icsall')){ var T=now(), sun=T.day-dow(T.day), all=[]; for (var k=0;k<7;k++) all=all.concat(on(sun+k)); download(ics(all),'saint-mina-kids-and-youth.ics'); return; }
@@ -5507,6 +5588,31 @@ Midnight Praises</span>
     sv.animate([{transform:'none',transformOrigin:'50% 92%'},{transform:'scaleY(.9) rotate('+(side?sd*9:-sd*9)+'deg)',transformOrigin:'50% 92%',offset:.4},{transform:'scaleY(.9) rotate('+(side?sd*9:-sd*9)+'deg)',transformOrigin:'50% 92%',offset:.65},{transform:'none',transformOrigin:'50% 92%'}],{duration:1050,delay:D*.5,easing:'ease-in-out'});
     gl.animate([{opacity:0},{opacity:1,offset:.35},{opacity:.8,offset:.65},{opacity:0}],{duration:D*.5,delay:D*.44,easing:'ease-in-out',fill:'both'});
     setTimeout(function(){ lay.remove(); },D+150);
+  }
+  // An angel brings the sign (Dec 29): when a class is opened on the week board, a little angel carries that class's sign (its small
+  // picture) from the class down to its details, sets it in its place, bows beneath it and flies away. 3.2 s, once per opening. The
+  // sign is only faded while it is on its way; the column under it is empty, so no words are covered. Off with reduced motion.
+  function bringSign(btn,det){
+    var g=det.querySelector('.kdx-g'); if (!g || !btn || still() || !g.animate) return;
+    var old=root.querySelector('.kdx-sign'); if (old) old.remove();
+    var rb=root.getBoundingClientRect(), b=btn.getBoundingClientRect(), c=g.getBoundingClientRect(), z=innerWidth<760?38:46, D=3200, sd=ar()?-1:1, lay=document.createElement('div');
+    lay.className='kdx-sign'; lay.setAttribute('aria-hidden','true'); lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden';
+    var t=document.createElement('div'); t.innerHTML=angel('v','',0); var a=t.firstChild, sv=a.querySelector('svg'), s=g.cloneNode(true), gl=document.createElement('span');
+    a.style.cssText='left:0;top:0;width:'+z+'px;height:'+z+'px;transition:none;opacity:0'; a.querySelector('.kdx-ang').style.animation='none';
+    var gx=c.left-rb.left, gy=c.top-rb.top, w=c.width;
+    s.style.cssText='position:absolute;left:0;top:0;width:'+w+'px;height:'+c.height+'px;color:'+g.style.color;
+    gl.style.cssText='position:absolute;left:'+(gx-w*.45).toFixed(1)+'px;top:'+(gy-w*.45).toFixed(1)+'px;width:'+(w*1.9).toFixed(1)+'px;height:'+(w*1.9).toFixed(1)+'px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(243,205,120,.6),rgba(243,205,120,0))';
+    lay.appendChild(gl); lay.appendChild(a); lay.appendChild(s); root.style.position='relative'; root.appendChild(lay);
+    // the angel is always just under the sign, holding it up
+    var bx=b.left-rb.left+b.width/2-w/2, by=b.top-rb.top+b.height/2-w/2, mx=bx+(gx-bx)*.94, my=gy-w*2.3, ax=(w-z)/2, ay=c.height*.8, lean=gx<bx?-7:7;
+    var T=function(x,y,r,k){ return 'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r+'deg) scale('+k+')'; };
+    s.animate([{transform:T(bx,by,0,.5),opacity:0,easing:'ease-out'},{transform:T(bx,by-6,0,.85),opacity:1,offset:.1,easing:'ease-in'},{transform:T(mx,my,0,.9),opacity:1,offset:.3,easing:'ease-out'},{transform:T(gx,gy,0,1),opacity:1,offset:.42},{transform:T(gx,gy,0,1),opacity:1}],{duration:D,fill:'both'});
+    g.animate([{opacity:0},{opacity:0}],{duration:D});
+    a.animate([{transform:T(bx+ax,by+ay,0,.5),opacity:0,easing:'ease-out'},{transform:T(bx+ax,by-6+ay,0,.9),opacity:1,offset:.1,easing:'ease-in'},{transform:T(mx+ax,my+ay,lean,1),opacity:1,offset:.3,easing:'ease-out'},{transform:T(gx+ax,gy+ay,0,1),opacity:1,offset:.42},
+      {transform:T(gx+ax,gy+ay+4,0,1),opacity:1,offset:.8,easing:'ease-in'},{transform:T(gx+ax-sd*z*.35,gy+ay+z*.9,-sd*8,.8),opacity:0}],{duration:D,fill:'both'});
+    sv.animate([{transform:'none',transformOrigin:'50% 92%'},{transform:'scaleY(.9) rotate('+sd*8+'deg)',transformOrigin:'50% 92%',offset:.4},{transform:'scaleY(.9) rotate('+sd*8+'deg)',transformOrigin:'50% 92%',offset:.65},{transform:'none',transformOrigin:'50% 92%'}],{duration:1000,delay:D*.5,easing:'ease-in-out'});
+    gl.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none',offset:.4},{opacity:0,transform:'none'}],{duration:D*.5,delay:D*.38,easing:'ease-in-out',fill:'both'});
+    setTimeout(function(){ lay.remove(); },D-20);
   }
   // the martyr's crown (Dec 26): when a child has turned over every card about Saint Mina, an angel comes down with a gold crown
   // and holds it over the last card while it shines, bows, and flies up again (5 s, once). A small crown then stays beside the
@@ -6420,7 +6526,42 @@ Midnight Praises</span>
     }, { threshold: 0.75 });
     io.observe(fig);
   }
-  overlays(); language(); arrival(); press();
+  // Step by step (Dec 29): when a visitor opens "Your first Liturgy, step by step", its words fade in softly and a small warm light
+  // goes from number to number along the gold line, one to six, like a server lighting lamps; each number glows as it passes. Once
+  // per visit; the light and glows are added by script and removed after. Only opacity and transform; no words move. Not when the
+  // page itself opens the guide from a shared link. Skipped with reduced motion (returned above).
+  function steps() {
+    var d = document.getElementById('first-visit'), ol = d && d.querySelector('.fv'), mine = false, done = false; if (!ol) return;
+    d.querySelector('summary').addEventListener('click', function () { mine = !d.open; });
+    d.addEventListener('toggle', function () {
+      if (!d.open || !mine) return;
+      mine = false;
+      [].forEach.call(d.children, function (e) { if (e.tagName !== 'SUMMARY') e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }); });
+      if (done) return; done = true;
+      var li = [].slice.call(ol.children), o = ol.getBoundingClientRect(), z = ol.currentCSSZoom || 1, rtl = getComputedStyle(ol).direction === 'rtl', G = 620, S = 420;
+      d.style.position = 'relative';
+      var P = li.map(function (e) { var r = e.getBoundingClientRect(), t = parseFloat(getComputedStyle(e, '::before').top) || 0; return [((rtl ? r.right : r.left) - o.left) / z + (rtl ? -18 : 18), (r.top - o.top) / z + t + 18]; });
+      var lay = document.createElement('div'); lay.setAttribute('aria-hidden', 'true'); lay.className = 'mo-steps';
+      lay.style.cssText = 'position:absolute;left:' + ol.offsetLeft + 'px;top:' + ol.offsetTop + 'px;width:0;height:0;pointer-events:none';
+      P.forEach(function (p, i) {
+        var g = document.createElement('span');
+        g.style.cssText = 'position:absolute;left:' + (p[0] - 34).toFixed(1) + 'px;top:' + (p[1] - 34).toFixed(1) + 'px;width:68px;height:68px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(243,190,84,.0) 48%,rgba(243,190,84,.75) 54%,rgba(243,190,84,0) 100%)';
+        lay.appendChild(g);
+        g.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: 0.25 }, { opacity: 0, transform: 'scale(1.06)' }], { duration: 1700, delay: S + i * G - 120, easing: 'ease-out', fill: 'both' });
+        // the light runs along each line; at the end of a row it fades and appears again at the start of the next
+        if (!i) return;
+        var q = P[i - 1], row = Math.abs(q[1] - p[1]) < 4, col = Math.abs(q[0] - p[0]) < 4; if (!row && !col) return;
+        var dx = p[0] - q[0], dy = p[1] - q[1], u = 18 / Math.hypot(dx, dy), s = document.createElement('span');
+        s.style.cssText = 'position:absolute;left:' + (q[0] - 5).toFixed(1) + 'px;top:' + (q[1] - 5).toFixed(1) + 'px;width:10px;height:10px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#FFF6DC 0,#F0B64A 45%,rgba(240,182,74,0) 100%)';
+        lay.appendChild(s);
+        function T(f) { return 'translate(' + (dx * f).toFixed(1) + 'px,' + (dy * f).toFixed(1) + 'px)'; }
+        s.animate([{ transform: T(u), opacity: 0 }, { transform: T(u + (1 - 2 * u) * 0.2), opacity: 1, offset: 0.2 }, { transform: T(u + (1 - 2 * u) * 0.8), opacity: 1, offset: 0.8 }, { transform: T(1 - u), opacity: 0 }], { duration: G, delay: S + (i - 1) * G + 40, easing: 'linear', fill: 'both' });
+      });
+      d.appendChild(lay);
+      setTimeout(function () { lay.remove(); }, S + li.length * G + 1500);
+    });
+  }
+  overlays(); language(); arrival(); press(); steps();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rules); else rules();
   if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); frames(); verse(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); frames(); verse(); });
 })(); // motion:end
