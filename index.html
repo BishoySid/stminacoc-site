@@ -3852,7 +3852,7 @@ Midnight Praises</span>
 "Sunday School (Pre-K to 5th)":"مدارس الأحد (من الحضانة إلى الصف الخامس)",
 "Divine Liturgy":"القداس الإلهي","Hymns class · Ladies’ meeting":"فصل الألحان · اجتماع السيدات","Graduate fellowship":"اجتماع الخريجين",
 "Agpeya prayer":"صلاة الأجبية","Men’s meeting · Bible studies":"اجتماع الرجال · دراسة الكتاب المقدس","High school youth meeting":"اجتماع شباب المدرسة الثانوية",
-"College fellowship":"اجتماع الجامعيين","Vespers and Praises":"عشية والتسبحة","Midnight Praises":"تسبحة نصف الليل","Kiahk Praises":"تسبحة كيهك","New Year’s Midnight Liturgy":"قداس منتصف ليلة رأس السنة",
+"College fellowship":"اجتماع الجامعيين","Vespers and Praises":"عشية والتسبحة","Midnight Praises":"تسبحة نصف الليل","Kiahk Praises":"تسبحة كيهك","Overnight Kiahk Praises and Liturgy":"سهرة كيهك: التسبحة والقداس الإلهي","New Year’s Midnight Liturgy":"قداس منتصف ليلة رأس السنة",
 "Coming up:":"قريبًا:","Kiahk Praises begin Saturday, December 12 at 5:30 PM.":"تبدأ تسبحة كيهك يوم السبت 12 ديسمبر في 5:30 مساءً.",
 "Full parish calendar":"تقويم الكنيسة الكامل",
 "Pray with us from home":"صلِّ معنا من البيت","Every Liturgy is streamed on the parish YouTube channel.":"كل قداس يُبث مباشرة على قناة الكنيسة على يوتيوب.",
@@ -4216,6 +4216,8 @@ Midnight Praises</span>
   // dated services that are not weekly
   TY.nye={c:'pray',g:'star',n:['New Year’s Eve Celebration','احتفال ليلة رأس السنة'],s:['Then the Midnight Liturgy at 12:00 AM','يليه قداس منتصف الليل 12:00 ص'],d:['Ring in the New Year together as one parish family, then stay for the Midnight Divine Liturgy at 12 AM.','نستقبل العام الجديد معًا كعائلة واحدة في الكنيسة، ثم القداس الإلهي في منتصف الليل.']};
   TY.litny={c:'lit',g:'chalice',n:['New Year’s Midnight Liturgy','قداس منتصف ليلة رأس السنة'],s:['The night of December 31 into January 1','ليلة 31 ديسمبر إلى 1 يناير'],d:LIT_D,live:1};
+  // on the parish livestream calendar only (not on the Liturgical one); its times are when the stream opens and closes
+  TY.overnight={c:'lit',g:'lamp',n:['Overnight Kiahk Praises and Liturgy','سهرة كيهك: التسبحة والقداس الإلهي'],p:['Small Church','الكنيسة الصغيرة'],d:['A night of vigil in the month of Kiahk: the long Praises, then the Divine Liturgy in the early hours of the morning. The times are those of the parish livestream.','ليلة سهر في شهر كيهك: التسبحة الطويلة، ثم القداس الإلهي في الساعات الأولى من الصباح. المواعيد هي مواعيد البث المباشر للكنيسة.'],live:1};
   TY.elders={c:'adult',g:'people',n:['St. Joseph the Carpenter meeting','اجتماع القديس يوسف النجار'],a:['Elders','كبار السن'],d:['A gathering for the elders of the parish after the Saturday Liturgy.','لقاء لكبار السن في الكنيسة بعد قداس السبت.']};
   // ---- the week: [day 0=Sun, start, end (minutes after midnight), type, season rule]
   // season rule: 'k' only during Kiahk praises, 'n' not during Kiahk praises
@@ -4228,7 +4230,7 @@ Midnight Praises</span>
     [6,465,630,'lit'],[6,960,1050,'vesp','n'],[6,930,1050,'vesp','k'],[6,1050,1140,'msss'],[6,1050,1140,'hsbible'],[6,1050,1140,'follow'],[6,1140,1260,'midn','n'],[6,1050,1380,'kiahk','k']
   ];
   // One date only: [year, month 0-11, day, start, end, type, 1 = list it under "Special days ahead"]. Read from the parish calendar Dec 22 2026.
-  var ONE = [[2026,11,31,1170,1440,'nye',1],[2027,0,1,0,150,'litny',1],[2027,0,2,630,750,'elders']];
+  var ONE = [[2026,11,31,1170,1440,'nye',1],[2027,0,1,0,150,'litny',1],[2027,0,2,630,750,'elders'],[2026,11,30,1230,1630,'overnight',1]]; // new entries go last: a service's calendar id follows its place here
   // Weekly services the parish calendar leaves out on one date: [year, month, day, type]
   var SKIP = [[2026,11,24,'lit'],[2026,11,31,'lit'],[2026,11,31,'kiahk']];
   // Great feasts whose Liturgy times the parish has not posted yet: eve, then the feast. Once posted: add the services to ONE and remove the entry here.
@@ -4240,7 +4242,7 @@ Midnight Praises</span>
   // the "next" and "praying now" lines name the feast instead of an ordinary service.
   function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
   window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
-  var CHECKED = [2026,11,28]; // the last day the times above were compared with the parish calendar
+  var CHECKED = [2026,11,29]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
@@ -4277,6 +4279,8 @@ Midnight Praises</span>
   function skipped(n,key){ return SKIP.some(function(x){ return x[3]===key && dn(x[0],x[1],x[2])===n; }); }
   // weekly services the parish took off day n: the schedule keeps their row, marked "Not held", so a regular does not read a gap as a mistake
   function off(n){ return W.map(function(r,i){ return {i:i,day:n,s:r[1],e:r[2],ty:TY[r[3]],key:r[3],rule:r[4]}; }).filter(function(o){ return W[o.i][0]===dow(n) && skipped(n,o.key) && !(o.rule==='k'&&!inKiahk(n)) && !(o.rule==='n'&&inKiahk(n)); }); }
+  // an early Liturgy left out because the parish prays through the night before it
+  function vigil(o){ return o.ty.c!=='lit' ? null : on(o.day-1).filter(function(x){ return x.key==='overnight'; })[0]||null; }
   // the next time something of the same kind is held (any Liturgy stands in for a Liturgy), within two weeks
   function instead(o){
     var lit=o.ty.c==='lit';
@@ -4679,7 +4683,7 @@ Midnight Praises</span>
     if (inKiahk(st.week) || inKiahk(st.week+6)) h+='<div class="svx-season">'+icon('lamp','#F3D58A')+'<span>'+(ar()?'<b>شهر كيهك:</b> تسبحة كيهك مساء الثلاثاء والخميس، وسهرة السبت حتى 11 مساءً.':'<b>The month of Kiahk:</b> Kiahk Praises on Tuesday and Thursday evenings, and a vigil every Saturday until 11 PM.')+SKIP.filter(function(x){ var n=dn(x[0],x[1],x[2]); return x[3]==='kiahk' && n>=st.week && n<st.week+7; }).map(function(x){ var d=longDate(dn(x[0],x[1],x[2])); return ar()?' لا توجد تسبحة كيهك يوم '+d+'.':' No Praises on '+d+'.'; }).join('')+'</span></div>';
     // a weekly service left out this week is said once above the days, until its time has passed
     var gone=[]; for (var g=0;g<7;g++) off(st.week+g).forEach(function(o){ if (o.key!=='kiahk' && o.day*1440+o.e>N.t) gone.push(o); });
-    if (gone.length) h+='<div class="svx-season svx-change">'+icon('star','#F3D58A')+'<span><b>'+(ar()?'تغيير هذا الأسبوع:':'Change this week:')+'</b> '+gone.map(function(o){ return ar()?'لا يُقام '+esc(tx(o.ty.n))+' '+tm(o.s)+' يوم '+esc(longDate(o.day))+'.':'no '+tm(o.s)+' '+esc(tx(o.ty.n))+' on '+esc(longDate(o.day))+'.'; }).join(' ')+'</span></div>';
+    if (gone.length) h+='<div class="svx-season svx-change">'+icon('star','#F3D58A')+'<span><b>'+(ar()?'تغيير هذا الأسبوع:':'Change this week:')+'</b> '+gone.map(function(o){ return ar()?'لا يُقام '+esc(tx(o.ty.n))+' '+tm(o.s)+' يوم '+esc(longDate(o.day))+'.':'no '+tm(o.s)+' '+esc(tx(o.ty.n))+' on '+esc(longDate(o.day))+'.'; }).join(' ')+gone.map(vigil).filter(function(v){ return v && v.day*1440+v.e>N.t; }).map(function(v){ return ar()?' تُقام '+esc(tx(v.ty.n))+' يوم '+esc(longDate(v.day))+'، '+tm(v.s)+'.':' The '+esc(tx(v.ty.n))+' is on '+esc(longDate(v.day))+', at '+tm(v.s)+'.'; }).join('')+'</span></div>';
     h+='<div class="svx-card"><div class="svx-days">';
     h+='<button type="button" class="svx-wk" data-wk="-1" aria-label="'+(ar()?'الأسبوع السابق':'Previous week')+'"'+(rel<=-1?' disabled':'')+'>‹</button><div class="svx-tabs" role="tablist" aria-label="'+(ar()?'أيام الأسبوع':'Days of the week')+'">';
     for (var k=0;k<7;k++){
@@ -4700,8 +4704,8 @@ Midnight Praises</span>
     else if (!shown.length) h+='<li class="svx-empty">'+(ar()?'لا شيء من هذا النوع في هذا اليوم.':'Nothing of this kind on this day.')+'</li>';
     shown.forEach(function(o){
       if (o.off){
-        var nx=instead(o);
-        h+='<li class="svx-it svx-off"><div class="svx-row"><span class="t"><span class="tm">'+tm(o.s)+'</span></span>'+icon(o.ty.g,COL[o.ty.c])+'<span><span class="nm"><s>'+esc(tx(o.ty.n))+'</s> <span class="svx-badge no">'+(ar()?'لا يُقام هذا اليوم':'Not held this day')+'</span></span>'+(nx?'<span class="sub"><button type="button" class="nx" data-goto="'+nx.day+'" data-open="'+nx.i+'">'+(ar()?'التالي: ':'Next: ')+esc(tx(nx.ty.n))+(ar()?'، ':', ')+esc(longDate(nx.day))+(ar()?'، ':', ')+tm(nx.s)+'</button></span>':'')+'</span></div></li>';
+        var vg=vigil(o), nx=vg||instead(o);
+        h+='<li class="svx-it svx-off"><div class="svx-row"><span class="t"><span class="tm">'+tm(o.s)+'</span></span>'+icon(o.ty.g,COL[o.ty.c])+'<span><span class="nm"><s>'+esc(tx(o.ty.n))+'</s> <span class="svx-badge no">'+(ar()?'لا يُقام هذا اليوم':'Not held this day')+'</span></span>'+(nx?'<span class="sub"><button type="button" class="nx" data-goto="'+nx.day+'" data-open="'+nx.i+'">'+(vg?(ar()?'الليلة السابقة: ':'The night before: '):(ar()?'التالي: ':'Next: '))+esc(tx(nx.ty.n))+(ar()?'، ':', ')+esc(nx.s<180?nightDate(nx.day):longDate(nx.day))+(ar()?'، ':', ')+clock(nx)+'</button></span>':'')+'</span></div></li>';
         return;
       }
       var a=st.sel*1440+o.s, b=st.sel*1440+o.e, isLive=T>=a&&T<b&&!unsure(o), past=T>=b, soon=!unsure(o)&&!isLive&&a>T&&a-T<=90, open=st.open===o.i, id='svx-m'+o.i;
@@ -4862,7 +4866,7 @@ Midnight Praises</span>
   }
   function stripLine(){
     var x=nowNext();
-    var pick=function(o){ return o && /^(lit|vesp|midn|kiahk)/.test(o.key); };
+    var pick=function(o){ return o && /^(lit|vesp|midn|kiahk|overnight)/.test(o.key); };
     var lv=x.live.filter(pick)[0];
     if (lv) return {live:1, text:'Live now: '+(lv.ty.n[0].replace(/^\d\w+ /,''))+'.'};
     var best=null; for (var n=N.day;n<=N.day+8 && !best;n++) on(n).forEach(function(o){ if (!best && pick(o) && !unsure(o) && n*1440+o.s>x.t) best=o; });
@@ -4870,7 +4874,7 @@ Midnight Praises</span>
     if (x.next && x.next.feast && (x.next.today || x.next.day*1440+720<best.day*1440+best.s)){ var fn=x.next.feast.n[0]; return {text: x.next.today ? 'Today: '+fn+'.' : 'Next: '+fn+', time to be posted.'}; }
     if (nightly(best)) return {text:'Next: Divine Liturgy, '+(tonight(best)?'tonight':DAYS[dow(best.day-1)][0]+' night')+' at '+(best.s?hm(best.s)+' AM':'midnight')+'.'};
     var when = tonight(best)?'tonight':best.day===N.day?'today':best.day===N.day+1?'tomorrow':DAYS[dow(best.day)][0];
-    var nm = best.key==='vesp'?'Vespers and Praises':best.key==='midn'?'Midnight Praises':best.key==='kiahk'?'Kiahk Praises':'Divine Liturgy';
+    var nm = best.key==='vesp'?'Vespers and Praises':best.key==='midn'?'Midnight Praises':best.key==='kiahk'?'Kiahk Praises':best.key==='overnight'?best.ty.n[0]:'Divine Liturgy';
     var h=Math.floor(best.s/60), m=best.s%60; return {text:'Next: '+nm+', '+when+' at '+((h+11)%12+1)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')+'.'};
   }
   strip();
