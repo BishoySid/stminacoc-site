@@ -120,7 +120,7 @@ a:focus-visible{outline:3px solid #B8862B;outline-offset:3px;border-radius:4px}
 .mnav[open] summary{background:#1E3A6E;color:#fff}
 .mnav-panel{position:absolute;left:0;right:0;top:100%;background:#FBF7EF;border-bottom:1px solid #E4D6BC;box-shadow:0 18px 30px rgba(31,26,20,.18);padding:8px 24px 20px;display:flex;flex-direction:column}
 .mnav-panel a{padding:13px 0;border-bottom:1px solid #E4D6BC;color:#1F1A14;font-weight:600;text-decoration:none;font-size:18px}
-.mnav-panel a.mnav-give{margin-top:14px;border:0;background:#1E3A6E;color:#fff;text-align:center;border-radius:999px}
+.mnav-panel a.mnav-cta{margin-top:14px;border:0;background:#1E3A6E;color:#fff;text-align:center;border-radius:999px}
 .svc.today{background:#FBF1DC;box-shadow:inset 3px 0 0 #B8862B;padding-left:12px!important;padding-right:10px!important;border-radius:4px}
 .svc .today-tag{display:none;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8E2A22;font-weight:700}
 .svc.today .today-tag{display:inline}
@@ -284,7 +284,7 @@ section{break-inside:auto}h2,h3{break-after:avoid}
 /* short phones held upright (iPhone SE, small Androids): a slightly smaller icon so the Agpeya book peeks above the fold */
 @media (max-width:700px) and (max-height:700px) and (orientation:portrait){.hero-icon{width:60%!important}.hero-wrap{padding-top:18px!important}}
 /* Windows high-contrast (forced colours): filled pill buttons and the date chip keep a visible outline */
-@media (forced-colors:active){a[style*="border-radius:999px"],.agp-open-btn,.mnav-panel a.mnav-give,.today>div:first-child,.mk{border:2px solid ButtonText!important}}
+@media (forced-colors:active){a[style*="border-radius:999px"],.agp-open-btn,.mnav-panel a.mnav-cta,.today>div:first-child,.mk{border:2px solid ButtonText!important}}
 /* tablets in landscape and small laptops (901-1199px): the menu stays on one line beside the church's name, and the Agpeya book keeps its title on one line */
 @media (min-width:901px) and (max-width:1199px){
 .brand-name{font-size:22px!important}
@@ -505,7 +505,7 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary>
 <nav aria-label="Main, mobile" class="mnav-panel">
 <a href="#visit">Visit</a><a href="#worship">Worship and livestream</a><a href="#ministries">Ministries</a><a href="#faith">Our Faith</a><a href="#mina">Saint Mina</a><a href="#links-h">All parish pages</a>
-<a href="#getting-here" class="mnav-give">Plan a visit</a>
+<a href="#getting-here" class="mnav-cta">Plan a visit</a>
 <button type="button" class="langbtn" lang="ar" aria-label="اقرأ هذه الصفحة بالعربية">العربية</button>
 </nav>
 </details>
@@ -584,7 +584,6 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <li class="father">
 <span class="niche"><img src="assets/fr-georgy.webp" alt="Portrait of Fr. Abraam Georgy" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Abraam Georgy</span>
-<span class="ftitle">Hegumen</span>
 
 </li>
 
@@ -592,7 +591,6 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <li class="father">
 <span class="niche"><img src="assets/fr-wassef.webp" alt="Portrait of Fr. Abraham Wassef" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Abraham Wassef</span>
-<span class="ftitle">Presbyter</span>
 
 </li>
 
@@ -600,7 +598,6 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <li class="father">
 <span class="niche"><img src="assets/fr-gerges.webp" alt="Portrait of Fr. Mina Gerges" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Mina Gerges</span>
-<span class="ftitle">Presbyter</span>
 
 </li>
 
@@ -608,7 +605,6 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <li class="father">
 <span class="niche"><img src="assets/fr-ibrahim.webp" alt="Portrait of Fr. Anastasi Ibrahim" loading="lazy" width="96" height="116"></span>
 <span class="fname">Fr. Anastasi Ibrahim</span>
-<span class="ftitle">Presbyter</span>
 
 </li>
 
@@ -881,35 +877,7 @@ Midnight Praises</span>
 
 <!-- Parish -->
 <section id="visit" aria-label="Visit us" style="max-width:1200px;margin:0 auto;padding:64px 24px">
-<h2 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:40px;color:#1E3A6E">A parish family in Monmouth County<span class="tag">Figures from 2021, to confirm</span></h2>
-<p style="margin:0 0 32px;color:#5B4A2E;max-width:680px">Two churches and a chapel on one campus, with a bookstore, a cafeteria, and a room where the Qorban is baked for every Liturgy.</p>
-<div class="stats" style="display:flex;flex-wrap:wrap;gap:20px">
-
-<div style="flex:1 1 200px;min-width:0;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:14px;padding:24px">
-<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">35</div>
-<div style="margin-top:6px;color:#3D3426">acres on Route 34</div>
-</div>
-
-
-<div style="flex:1 1 200px;min-width:0;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:14px;padding:24px">
-<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">~800</div>
-<div style="margin-top:6px;color:#3D3426">families</div>
-</div>
-
-
-<div style="flex:1 1 200px;min-width:0;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:14px;padding:24px">
-<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">4</div>
-<div style="margin-top:6px;color:#3D3426">priests</div>
-</div>
-
-
-<div style="flex:1 1 200px;min-width:0;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:14px;padding:24px">
-<div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:#8E2A22;line-height:1">300</div>
-<div style="margin-top:6px;color:#3D3426">volunteer deacons</div>
-</div>
-
-</div>
-<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:32px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:16px;padding:32px">
+<div style="display:flex;flex-wrap:wrap;gap:32px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:16px;padding:32px">
 <div style="flex:1 1 360px;min-width:0">
 <h3 style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:30px;color:#1E3A6E">New here? You are welcome.</h3>
 <p style="margin:0 0 14px">What to wear, how long the Liturgy lasts, when to stand, the hymns in Coptic, Arabic and English, and why visitors receive the blessed bread at the end.</p>
@@ -935,15 +903,11 @@ Midnight Praises</span>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Saint+Mina+Coptic+Orthodox+Church+132+Highway+34+Holmdel+NJ" style="font-weight:700">Google Maps →</a>
 <a href="https://maps.apple.com/?q=Saint+Mina+Coptic+Orthodox+Church&amp;address=132+NJ-34,+Holmdel,+NJ+07733" style="font-weight:700">Apple Maps →</a>
 </div>
-<p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">On the southbound side of Route 34, with free parking on the church grounds. <a href="#getting-here" style="font-weight:700">Parking and accessibility map ↓</a></p>
+<p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">On the southbound side of Route 34, with parking on the church grounds. <a href="#getting-here" style="font-weight:700">Parking and accessibility map ↓</a></p>
 <div id="belong" style="margin-top:26px;display:flex;flex-direction:column;gap:22px">
 <div style="border-top:1px solid #B8862B;padding-top:14px">
 <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E">Exploring the Orthodox faith?</h3>
 <p style="margin:6px 0 0;font-size:16px;color:#3D3426">You are welcome to come and see, with no expectations. A father will gladly meet with you, answer your questions and walk with you, at your own pace, toward baptism and chrismation if you choose. Call the office at <a href="tel:+17323321052" style="font-weight:700;white-space:nowrap">(732) 332-1052</a>.<span class="tag">Inquirers' class to confirm</span></p>
-</div>
-<div style="border-top:1px solid #B8862B;padding-top:14px">
-<h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E">Making Saint Mina your home?</h3>
-<p style="margin:6px 0 0;font-size:16px;color:#3D3426">New to Monmouth County? Register your family with the parish, so the fathers can know you, visit you and keep you in their prayers, and your children can join Sunday School.<span class="tag">Family registration form to add</span></p>
 </div>
 </div>
 </div>
@@ -1052,7 +1016,7 @@ Midnight Praises</span>
 <h2 id="text-join-h" style="margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;line-height:1.1;color:#F6EFE2">Parish news, by text</h2>
 <p style="margin:8px 0 0;max-width:560px;color:#D9CFBD;border-top:1px solid #B8862B;padding-top:10px">Liturgy changes, snow closings and reminders of the feasts, sent to your phone.</p>
 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:14px;color:#D9CFBD;margin-right:4px">Choose what you hear about:</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Parish news</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Sunday School</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Youth</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Servants</span><span style="display:inline-block;border:1px solid #B8862B;color:#F3D58A;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600">Deacons</span></div>
-<p style="margin:10px 0 0;font-size:13px;color:#B9C3D6">Message and data rates may apply. Reply STOP to stop, HELP for help. Your number is used only for parish messages.</p>
+<p style="margin:10px 0 0;font-size:13px;color:#B9C3D6">Reply STOP to stop, HELP for help. Your number is used only for parish messages.</p>
 </div>
 <div style="text-align:center">
 <span style="display:inline-block;border:2px solid #F3D58A;color:#F3D58A;font-weight:700;padding:13px 26px;border-radius:999px">Texting: coming soon</span>
@@ -3957,10 +3921,8 @@ Midnight Praises</span>
 "Wording to match the parish service book":"يُطابق النص مع كتاب الصلوات في الكنيسة",
 "To be replaced by a photo of the parish icon":"تُستبدل بصورة أيقونة الكنيسة",
 "From 2010: newer photos of the church wanted":"من سنة 2010: نحتاج إلى صور أحدث للكنيسة",
-"Figures from 2021, to confirm":"أرقام من سنة 2021، تحتاج إلى تأكيد",
 "Parish recordings to add":"تُضاف تسجيلات من الكنيسة",
 "Inquirers' class to confirm":"فصل الراغبين في التعرّف على الإيمان: يحتاج إلى تأكيد",
-"Family registration form to add":"تُضاف استمارة تسجيل الأسرة",
 "Wording to confirm with the fathers":"النص يُراجع مع الآباء الكهنة",
 "Accessible spaces and door locations to confirm on site":"مواقف ذوي الاحتياجات ومواقع الأبواب تُراجع في الموقع",
 "Links go to the current site for now":"الروابط تفتح الموقع الحالي مؤقتًا",
@@ -3989,8 +3951,8 @@ Midnight Praises</span>
 "· drag to turn, pinch to zoom, or step inside":"· اسحب للتدوير، وقرّب بإصبعين للتكبير، أو ادخل إلى الداخل",
 "· drag to turn, tap a part to name it, or step inside":"· اسحب للتدوير، والمس أي جزء لمعرفة اسمه، أو ادخل إلى الداخل",
 "Shepherds of Saint Mina’s flock":"رعاة رعية مارمينا","Our fathers":"آباؤنا الكهنة",
-"Fr. Abraam Georgy":"القمص أبرآم جورجي","Hegumen":"قمص","Fr. Abraham Wassef":"القس أبراهام واصف","Presbyter":"قس",
-"Fr. Mina Gerges":"القس مينا جرجس","Fr. Anastasi Ibrahim":"القس أنسطاسي إبراهيم",
+"Fr. Abraam Georgy":"أبونا أبرآم جورجي","Fr. Abraham Wassef":"أبونا أبراهام واصف",
+"Fr. Mina Gerges":"أبونا مينا جرجس","Fr. Anastasi Ibrahim":"أبونا أنسطاسي إبراهيم",
 "Come and see.":"تعالَ وانظر.",
 "Amoini marenouosht":"أمويني مارين أوأوشت",
 ": O come, let us worship. Saint Mina welcomes you to his church in Holmdel, New Jersey, where the Divine Liturgy is prayed in Coptic, English and Arabic.":": هلمّوا نسجد. يرحّب بك مارمينا في كنيسته في هولمدل بنيوجيرسي، حيث يُصلّى القداس الإلهي بالقبطية والإنجليزية والعربية.",
@@ -4050,9 +4012,6 @@ Midnight Praises</span>
 "Christ in glory, painted in the sanctuary":"المسيح في المجد، مرسوم في الهيكل","The Last Supper over the iconostasis":"العشاء الأخير فوق حامل الأيقونات",
 "Saint Barbara and Saint Juliana":"القديسة بربارة والقديسة يوليانة","The twenty-four elders with their censers":"الأربعة والعشرون قسيسًا بمجامرهم",
 "Photos from the parish Flickr":"صور من حساب الكنيسة على فليكر",
-"A parish family in Monmouth County":"عائلة كنسية في مقاطعة مونماوث",
-"Two churches and a chapel on one campus, with a bookstore, a cafeteria, and a room where the Qorban is baked for every Liturgy.":"كنيستان ومصلّى في موقع واحد، مع مكتبة وكافتيريا وغرفة يُخبز فيها القربان لكل قداس.",
-"acres on Route 34":"فدانًا على طريق 34","families":"أسرة","priests":"كهنة","volunteer deacons":"شماسًا متطوعًا",
 "New here? You are welcome.":"جديد هنا؟ أهلًا بك.",
 "What to wear, how long the Liturgy lasts, when to stand, the hymns in Coptic, Arabic and English, and why visitors receive the blessed bread at the end.":"ماذا ترتدي، وكم يستغرق القداس، ومتى تقف، والألحان بالقبطية والعربية والإنجليزية، ولماذا يأخذ الزوار القربان المبارك (اللقمة البركة) في النهاية.",
 "Your first visit guide":"دليل زيارتك الأولى",
@@ -4080,12 +4039,10 @@ Midnight Praises</span>
 "Coptic Reader app":"تطبيق Coptic Reader",
 "132 Highway 34 South, Holmdel, NJ 07733":"132 طريق 34 جنوب، هولمدل، نيوجيرسي 07733",
 "Google Maps":"خرائط جوجل","Apple Maps":"خرائط أبل",
-"On the southbound side of Route 34, with free parking on the church grounds.":"على الجانب المتجه جنوبًا من طريق 34، مع موقف سيارات مجاني داخل أرض الكنيسة.",
+"On the southbound side of Route 34, with parking on the church grounds.":"على الجانب المتجه جنوبًا من طريق 34، مع موقف سيارات داخل أرض الكنيسة.",
 "Parking and accessibility map":"خريطة المواقف وسهولة الوصول",
 "Exploring the Orthodox faith?":"تريد أن تتعرف على الإيمان الأرثوذكسي؟",
 "You are welcome to come and see, with no expectations. A father will gladly meet with you, answer your questions and walk with you, at your own pace, toward baptism and chrismation if you choose. Call the office at":"أهلًا بك أن تأتي وترى، بلا أي التزام. يسعد أحد الآباء أن يقابلك ويجيب عن أسئلتك ويرافقك بحسب وقتك نحو المعمودية والميرون إن اخترت ذلك. اتصل بالمكتب على",
-"Making Saint Mina your home?":"تريد أن تكون مارمينا كنيستك؟",
-"New to Monmouth County? Register your family with the parish, so the fathers can know you, visit you and keep you in their prayers, and your children can join Sunday School.":"جديد في مقاطعة مونماوث؟ سجّل أسرتك في الكنيسة حتى يعرفك الآباء ويفتقدوك ويذكروك في صلواتهم، ويلتحق أولادك بمدارس الأحد.",
 "Getting here and parking":"الوصول والمواقف","See the satellite view":"شاهد صورة القمر الصناعي",
 "Swipe sideways to see the whole campus.":"اسحب جانبًا لترى الموقع كله.",
 "Turn in from Route 34":"الدخول من طريق 34",
@@ -4101,7 +4058,7 @@ Midnight Praises</span>
 "Stay close to the parish":"ابقَ قريبًا من كنيستك","Parish news, by text":"أخبار الكنيسة برسالة نصية",
 "Liturgy changes, snow closings and reminders of the feasts, sent to your phone.":"تغييرات مواعيد القداسات، والإغلاق بسبب الثلج، وتذكير بالأعياد، على هاتفك.",
 "Choose what you hear about:":"اختر ما يصلك:","Parish news":"أخبار الكنيسة","Sunday School":"مدارس الأحد","Deacons":"الشمامسة",
-"Message and data rates may apply. Reply STOP to stop, HELP for help. Your number is used only for parish messages.":"قد تُطبَّق رسوم الرسائل والبيانات. أرسل STOP للإيقاف وHELP للمساعدة. يُستخدم رقمك لرسائل الكنيسة فقط.",
+"Reply STOP to stop, HELP for help. Your number is used only for parish messages.":"أرسل STOP للإيقاف وHELP للمساعدة. يُستخدم رقمك لرسائل الكنيسة فقط.",
 "Find your way":"دليل الصفحات","Every page of the parish site in one place.":"كل صفحات موقع الكنيسة في مكان واحد.",
 "Liturgy registration":"التسجيل في القداس","Liturgical calendar":"التقويم الكنسي","Livestream calendar":"مواعيد البث المباشر","Watch the livestream":"شاهد البث المباشر","Service times":"مواعيد الصلوات",
 "Learn and serve":"تعلّم واخدم","How to read Coptic":"قراءة القبطي","Coptic hymn competitions":"مسابقات الألحان القبطية","St. Paul Disciples servants class":"فصل خدام تلاميذ القديس بولس","St. Joseph meeting":"اجتماع القديس يوسف",
@@ -4113,7 +4070,7 @@ Midnight Praises</span>
 "Baptism certificate":"شهادة معمودية","Marriage recommendation letter":"خطاب تزكية للزواج","Membership letter for another parish":"خطاب عضوية لكنيسة أخرى",
 "Commemoration of the departed: 3rd, 40th day and yearly":"تذكار الراقدين: اليوم الثالث والأربعين والسنوي","House blessing":"تبريك المنزل",
 "Request a certificate, letter or prayer":"اطلب شهادة أو خطابًا أو صلاة",
-"See the whole week ↓":"المواعيد كاملة ↓","More for newcomers ↓":"المزيد للزوار الجدد ↓","Show less ↑":"عرض أقل ↑","Explore the parish":"تعرّف على الكنيسة","Life at Saint Mina":"الحياة في كنيسة مارمينا","Inside the church":"داخل الكنيسة","Getting here":"الوصول","All pages":"كل الصفحات","→":"←","~800":"نحو 800","ROUTE 34":"طريق 34","MAIN PARKING":"الموقف الرئيسي","service road":"طريق الخدمة"
+"See the whole week ↓":"المواعيد كاملة ↓","More for newcomers ↓":"المزيد للزوار الجدد ↓","Show less ↑":"عرض أقل ↑","Explore the parish":"تعرّف على الكنيسة","Life at Saint Mina":"الحياة في كنيسة مارمينا","Inside the church":"داخل الكنيسة","Getting here":"الوصول","All pages":"كل الصفحات","→":"←","ROUTE 34":"طريق 34","MAIN PARKING":"الموقف الرئيسي","service road":"طريق الخدمة"
   };
   var MON={Tout:'توت',Baba:'بابة',Hatour:'هاتور',Kiahk:'كيهك',Toba:'طوبة',Amshir:'أمشير',Baramhat:'برمهات',Baramouda:'برمودة',Bashans:'بشنس',Paona:'بؤونة',Epep:'أبيب',Mesra:'مسرى',Nasie:'النسيء'};
   var GM=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -4194,7 +4151,7 @@ Midnight Praises</span>
   }
 
   // labels that only screen readers hear (aria-label), image descriptions (alt) and tooltips (title) follow the language too
-  var A = {"Services today": "مواعيد اليوم", "Main": "القائمة الرئيسية", "Main, mobile": "القائمة الرئيسية", "Menu": "القائمة", "Explore the parish": "تعرّف على الكنيسة", "Explore, left": "تعرّف على الكنيسة، الجهة اليسرى", "Explore, right": "تعرّف على الكنيسة، الجهة اليمنى", "Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.": "نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة.", "Worship and livestream": "العبادة والبث المباشر", "Visit us": "زُرنا", "Ministries": "الخدمات", "Our Faith": "إيماننا", "Saint Mina, our patron": "مارمينا شفيعنا", "Campus map": "خريطة أرض الكنيسة", "Parish pages": "صفحات الكنيسة", "Back to the top": "العودة إلى أعلى الصفحة", "Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him": "مارمينا يخرج من أيقونته مع جمليه الراكعين: قديس جندي شاب بهالة ذهبية ورداء أحمر، يحمل صليبًا ويرفع يده مرحّبًا، وكنيسته في الصحراء خلفه", "Portrait of Fr. Abraam Georgy": "صورة القمص أبرآم جورجي", "Portrait of Fr. Abraham Wassef": "صورة القس أبراهام واصف", "Portrait of Fr. Mina Gerges": "صورة القس مينا جرجس", "Portrait of Fr. Anastasi Ibrahim": "صورة القس أنسطاسي إبراهيم", "Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him": "أيقونة مارمينا واقفًا بين جملين راكعين، وكنيسته في الصحراء خلفه", "Wall painting of Christ enthroned in glory inside a red and gold mandorla, surrounded by the four living creatures, on a blue sanctuary wall": "رسم جداري للسيد المسيح جالسًا في المجد داخل هالة حمراء وذهبية، تحيط به الأربعة الحيوانات غير المتجسدين، على حائط الهيكل الأزرق", "Icon of the Last Supper above the carved wooden iconostasis, with Psalm 5:7 carved beneath it": "أيقونة العشاء الأخير فوق حامل الأيقونات الخشبي المنحوت، ومنقوش تحتها المزمور 5: 7", "Icon of Saint Barbara holding a cross, a palm and a chalice, with Saint Juliana beside her, in a carved wooden frame": "أيقونة القديسة بربارة تحمل صليبًا وسعفة وكأسًا، وبجانبها القديسة يوليانة، في إطار خشبي منحوت", "Wall painting of the twenty-four elders in white and gold, each holding a censer, on a blue background": "رسم جداري للأربعة والعشرين قسيسًا بثياب بيضاء وذهبية، يحمل كلٌّ منهم مجمرة، على خلفية زرقاء", "Saint Mina, in Coptic": "مارمينا بالقبطية"};
+  var A = {"Services today": "مواعيد اليوم", "Main": "القائمة الرئيسية", "Main, mobile": "القائمة الرئيسية", "Menu": "القائمة", "Explore the parish": "تعرّف على الكنيسة", "Explore, left": "تعرّف على الكنيسة، الجهة اليسرى", "Explore, right": "تعرّف على الكنيسة، الجهة اليمنى", "Model of the Saint Mina church campus in Holmdel: the domed church with two bell towers and three altar domes, the two-storey wing and the hall behind, with the parking lots, trees and Route 34 along the east side. Drag or use the arrow keys to turn, + and - to zoom, R to reset; press I to step inside.": "نموذج لأرض كنيسة مارمينا في هولمدل: الكنيسة ذات القبة والبرجين وقباب الهياكل الثلاث، والمبنى ذو الطابقين والقاعة خلفه، مع مواقف السيارات والأشجار وطريق 34 على الجانب الشرقي. اسحب أو استخدم مفاتيح الأسهم للتدوير، و+ و- للتكبير والتصغير، وR للعودة إلى البداية، واضغط I للدخول إلى الكنيسة.", "Worship and livestream": "العبادة والبث المباشر", "Visit us": "زُرنا", "Ministries": "الخدمات", "Our Faith": "إيماننا", "Saint Mina, our patron": "مارمينا شفيعنا", "Campus map": "خريطة أرض الكنيسة", "Parish pages": "صفحات الكنيسة", "Back to the top": "العودة إلى أعلى الصفحة", "Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him": "مارمينا يخرج من أيقونته مع جمليه الراكعين: قديس جندي شاب بهالة ذهبية ورداء أحمر، يحمل صليبًا ويرفع يده مرحّبًا، وكنيسته في الصحراء خلفه", "Portrait of Fr. Abraam Georgy": "صورة أبونا أبرآم جورجي", "Portrait of Fr. Abraham Wassef": "صورة أبونا أبراهام واصف", "Portrait of Fr. Mina Gerges": "صورة أبونا مينا جرجس", "Portrait of Fr. Anastasi Ibrahim": "صورة أبونا أنسطاسي إبراهيم", "Icon of Saint Mina standing between two kneeling camels, with his church in the desert behind him": "أيقونة مارمينا واقفًا بين جملين راكعين، وكنيسته في الصحراء خلفه", "Wall painting of Christ enthroned in glory inside a red and gold mandorla, surrounded by the four living creatures, on a blue sanctuary wall": "رسم جداري للسيد المسيح جالسًا في المجد داخل هالة حمراء وذهبية، تحيط به الأربعة الحيوانات غير المتجسدين، على حائط الهيكل الأزرق", "Icon of the Last Supper above the carved wooden iconostasis, with Psalm 5:7 carved beneath it": "أيقونة العشاء الأخير فوق حامل الأيقونات الخشبي المنحوت، ومنقوش تحتها المزمور 5: 7", "Icon of Saint Barbara holding a cross, a palm and a chalice, with Saint Juliana beside her, in a carved wooden frame": "أيقونة القديسة بربارة تحمل صليبًا وسعفة وكأسًا، وبجانبها القديسة يوليانة، في إطار خشبي منحوت", "Wall painting of the twenty-four elders in white and gold, each holding a censer, on a blue background": "رسم جداري للأربعة والعشرين قسيسًا بثياب بيضاء وذهبية، يحمل كلٌّ منهم مجمرة، على خلفية زرقاء", "Saint Mina, in Coptic": "مارمينا بالقبطية"};
   function attrs(ar){
     var els=document.querySelectorAll('[aria-label],[alt],[title]');
     for (var i=0;i<els.length;i++){ var e=els[i]; if (e.closest('.agp,#agpeya-room,[data-agpeya-room],.langbtn')) continue;
@@ -5417,7 +5374,7 @@ Midnight Praises</span>
     CARDS.forEach(function(c,i){ var f=!!st.flip[i]; h+='<button type="button" class="kdx-flip" data-flip="'+i+'" aria-pressed="'+f+'"><span class="in"><span class="f"'+(f?' aria-hidden="true"':'')+'>'+ico('star','#F3D58A','kdx-g')+'<b>'+esc(tx(c.q))+'</b><small>'+(ar()?'اضغط لتقلب':'Tap to flip')+'</small></span><span class="b"'+(f?'':' aria-hidden="true"')+'>'+esc(tx(c.a))+'</span></span></button>'; });
     h+='</div></div>';
     // parents
-    h+='<div class="kdx-par"><div><b>'+(ar()?'للآباء والأمهات':'For parents')+'</b>'+(ar()?'عائلة جديدة؟ سجّل عائلتك في الكنيسة ليلتحق أولادك بمدارس الأحد. للأسئلة: ':'New family? Register with the parish so your children can join Sunday School. Questions: ')+'<a href="tel:+17323321052" style="color:#F3D58A">(732) 332-1052</a> · <a href="mailto:info@saintminas.org" style="color:#F3D58A">info@saintminas.org</a></div>';
+    h+='<div class="kdx-par"><div><b>'+(ar()?'للآباء والأمهات':'For parents')+'</b>'+(ar()?'جديد هنا؟ أهلًا بأولادك في مدارس الأحد. للأسئلة: ':'New here? Your children are welcome at Sunday School. Questions: ')+'<a href="tel:+17323321052" style="color:#F3D58A">(732) 332-1052</a> · <a href="mailto:info@saintminas.org" style="color:#F3D58A">info@saintminas.org</a></div>';
     h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="kdx-btn gold" data-icsall>'+CAL+(ar()?'أضف كل الفصول':'Add all classes')+'</button><a class="kdx-btn ghost" href="#visit">'+(ar()?'زيارتك الأولى':'Your first visit')+'</a></div></div>';
     root.innerHTML=h;
   }
@@ -5855,6 +5812,12 @@ Midnight Praises</span>
   '#top .hx-cdl .fl{position:absolute;left:4px;bottom:48px;width:10px;height:20px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(ellipse 50% 60% at 50% 72%,#FFFFFF 0,#FFF2B8 22%,#FFC94D 48%,#FF9A2E 70%,rgba(255,120,30,0) 100%);transform-origin:50% 92%;animation:hxFlick 2.6s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,190,80,.9))}',
   '@keyframes hxFlick{0%,100%{transform:scale(1,1) rotate(-1deg)}20%{transform:scale(.94,1.06) rotate(2deg)}45%{transform:scale(1.04,.95) rotate(-2deg)}70%{transform:scale(.97,1.08) rotate(1deg)}}',
   '@keyframes hxGlow{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}',
+  /* the Agpeya calls: a gold halo that breathes, a stronger candle, and a gold button (Bishop, Dec 29) */
+  '#top .hx-today>.agp-entry{isolation:isolate;--hx-acc:#F3D58A;border-color:#F3D58A!important;background:linear-gradient(120deg,rgba(122,82,22,.72),rgba(38,44,78,.78) 58%,rgba(20,34,70,.72))!important}',
+  '#top .hx-today>.agp-entry::after{content:"";position:absolute;inset:0;border-radius:16px;z-index:-1;pointer-events:none;box-shadow:0 0 0 2px rgba(243,213,138,.85),0 0 22px 5px rgba(255,196,90,.6),0 0 54px 12px rgba(255,170,60,.36);animation:hxCall 3.4s ease-in-out infinite}',
+  '@keyframes hxCall{0%,100%{opacity:.5}50%{opacity:1}}',
+  '#top .hx-today>.agp-entry .hx-cdl .gl{left:-46px;bottom:6px;width:110px;height:110px;background:radial-gradient(closest-side,rgba(255,206,110,.7),rgba(255,170,60,.24) 52%,rgba(255,170,60,0))}',
+  '#top .hx-today>.agp-entry .hx-go,#top .hx-today>.agp-entry:hover .hx-go{background:#F3D58A;color:#1F1A14;border-radius:999px;padding:8px 14px;margin-top:8px;letter-spacing:.05em}',
   /* the church model floats free beside Saint Mina: no frame, its ground melting into the hero, a slow drift */
   '#top .hx-church .church3d-card{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
   '#top .hx-church .church3d-card::before{content:"";position:absolute;left:4%;right:4%;top:4%;height:78%;border-radius:50%;background:radial-gradient(closest-side,rgba(243,213,138,.16),rgba(243,213,138,.05) 55%,rgba(243,213,138,0));pointer-events:none;z-index:0}',
@@ -5917,7 +5880,7 @@ Midnight Praises</span>
   '#top .hx-today>.medal{flex-direction:column!important;text-align:center!important;padding:10px!important;gap:6px!important}#top .hx-today>.medal>span:last-child{align-items:center!important;text-align:center!important}',
   '#top .hx-today .ms,#top .hx-today .hx-ms,#top .hx-cdl,#top .hx-today .go,#top .hx-today .hx-go,#top .hx-road .ms{display:none!important}#top .hx-path{margin-top:0;padding-bottom:0}#top .hx-today .mt,#top .hx-today>.svx-entry .mt{font-size:20px!important}',
   '#top .hx-church{max-width:460px;justify-self:center}}',
-  '@media (prefers-reduced-motion:reduce){#top .hx-today>.medal,#top .hx-road .disc{transition:none}#top .hx-church .c3d-wrap,#top .hx-cdl .fl,#top .hx-cdl .gl{animation:none}}'
+  '@media (prefers-reduced-motion:reduce){#top .hx-today>.medal,#top .hx-road .disc{transition:none}#top .hx-church .c3d-wrap,#top .hx-cdl .fl,#top .hx-cdl .gl,#top .hx-today>.agp-entry::after{animation:none}}'
   ].join('\n');
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
