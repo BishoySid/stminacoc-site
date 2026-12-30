@@ -504,7 +504,7 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <details class="mnav">
 <summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></summary>
 <nav aria-label="Main, mobile" class="mnav-panel">
-<a href="#visit">Visit</a><a href="#worship">Worship and livestream</a><a href="#ministries">Ministries</a><a href="#faith">Our Faith</a><a href="#mina">Saint Mina</a><a href="#links-h">All parish pages</a>
+<a href="#visit">Visit</a><a href="#worship">Worship and livestream</a><a href="#ministries">Ministries</a><a href="#faith">Our Faith</a><a href="#mina">Saint Mina</a><a href="#library">The church library</a><a href="#links-h">All parish pages</a>
 <a href="#getting-here" class="mnav-cta">Plan a visit</a>
 <button type="button" class="langbtn" lang="ar" aria-label="اقرأ هذه الصفحة بالعربية">العربية</button>
 </nav>
@@ -572,6 +572,124 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <figcaption style="margin-top:6px;font-size:13px;line-height:1.35;color:#ECE3CF;text-align:center"><strong style="color:#F3D58A;font-weight:700">Our church on Route 34</strong> · drag to turn, tap a part to name it, or step inside<span class="tag" style="display:block;width:max-content;margin:6px auto 0;color:#F3D58A;border-color:#F3D58A;background:transparent">Model from aerial views and photos</span></figcaption>
 </figure>
 </div>
+<!-- The church library: tools/library.js -->
+<div id="library" class="skip-ar" role="region" aria-labelledby="library-h"></div>
+<script>
+(function(){ // library:start
+  // The church library (Bishop, Dec 29 2026): a bookcase between Saint Mina and Our fathers.
+  // Titles are examples checked at published sources; what the parish library really holds is to be confirmed.
+  // The request form is a preview: it sends nothing and keeps nothing. No prices or payment anywhere.
+  // Bilingual inside this file (root is skip-ar), like services.js and kids.js.
+  var root=document.getElementById('library'); if (!root) return;
+  function ar(){ return document.documentElement.classList.contains('ar') || /ar-wait/.test(document.documentElement.className); }
+  function L(p){ return ar()?p[1]:p[0]; }
+  var SH=['Pope Shenouda III','البابا شنودة الثالث'], ATH=['Saint Athanasius the Apostolic','القديس أثناسيوس الرسولي'], CH=['For prayer in the church','للصلاة في الكنيسة'];
+  // t title, b author, d one line, c spine colour, h height %, go: opens the Agpeya on this site
+  var B=[
+    {t:['The Holy Bible','الكتاب المقدس'],b:['The Word of God','كلمة الله'],d:['The Old and New Testaments, read at every Liturgy.','العهدان القديم والجديد، ويُقرأ منهما في كل قداس.'],c:'#5E1A16',h:96},
+    {t:['The Agpeya','الأجبية'],b:['The prayers of the hours','صلوات السواعي'],d:['The seven daily prayers of the Church. You can open it here now.','صلوات الكنيسة السبع اليومية. يمكنك أن تفتحها هنا الآن.'],c:'#7A4A10',h:80,go:1},
+    {t:['The Divine Liturgy','الخولاجي المقدس'],b:CH,d:['The Euchologion: the prayers of the Divine Liturgy.','كتاب صلوات القداس الإلهي.'],c:'#1E3A6E',h:92},
+    {t:['The Synaxarium','السنكسار'],b:CH,d:['The lives of the saints, day by day through the Coptic year.','سير القديسين يومًا بيوم على مدار السنة القبطية.'],c:'#1F4D3A',h:98},
+    {t:['The Holy Psalmody','الإبصلمودية المقدسة'],b:CH,d:['The Midnight Praises and the hymns of the Church.','تسبحة نصف الليل وتسابيح الكنيسة.'],c:'#3B2A57',h:88},
+    {t:['The Release of the Spirit','انطلاق الروح'],b:SH,d:['Meditations on freeing the spirit to be with God.','تأملات في انطلاق الروح لتكون مع الله.'],c:'#7A1F3D',h:78},
+    {t:['Being with God','الوجود مع الله'],b:SH,d:['On living each day in the presence of God.','عن الحياة كل يوم في حضرة الله.'],c:'#12404A',h:84},
+    {t:['So Many Years with the Problems of People','سنوات مع أسئلة الناس'],sp:'So Many Years',b:SH,d:['Answers to the questions people brought to him, in several parts.','إجابات عن أسئلة الناس، في عدة أجزاء.'],c:'#5B3A12',h:97},
+    {t:['Life of Faith','حياة الإيمان'],b:SH,d:['On trusting God in every part of life.','عن الثقة بالله في كل أمور الحياة.'],c:'#23406B',h:76},
+    {t:['Return to God','الرجوع إلى الله'],b:SH,d:['On repentance and coming back to the Father.','عن التوبة والرجوع إلى الآب.'],c:'#6E1F1A',h:86},
+    {t:['The Nature of Christ','طبيعة المسيح'],b:SH,d:['What our Church teaches about the one nature of the incarnate Word.','تعليم كنيستنا عن الطبيعة الواحدة للكلمة المتجسد.'],c:'#2B2F3A',h:79},
+    {t:['The Paradise of the Monks','بستان الرهبان'],b:['The desert fathers','آباء البرية'],d:['Sayings and stories of the fathers of the Egyptian desert.','أقوال آباء البرية المصرية وأخبارهم.'],c:'#6A4A14',h:95},
+    {t:['Paradise of the Spirit','بستان الروح'],b:['Bishop Youannis of Gharbia','الأنبا يوأنس أسقف الغربية'],d:['A guide to the spiritual life, in several parts.','دليل للحياة الروحية، في عدة أجزاء.'],c:'#1F5440',h:90},
+    {t:['On the Incarnation','تجسد الكلمة'],b:ATH,d:['Why the Word of God became man for us.','لماذا صار كلمة الله إنسانًا من أجلنا.'],c:'#4A2450',h:77},
+    {t:['The Life of Antony','حياة أنطونيوس'],b:ATH,d:['The life of the father of the monks.','سيرة أبي الرهبان.'],c:'#7A3B12',h:83},
+    {t:['The Story of the Copts','قصة الكنيسة القبطية'],b:['Iris Habib el-Masri','إيريس حبيب المصري'],d:['The history of the Coptic Church, told from its beginnings.','تاريخ الكنيسة القبطية منذ بدايتها.'],c:'#17375E',h:98},
+    {t:['A Silent Patriarch','A Silent Patriarch'],b:['Daniel Fanous','Daniel Fanous'],d:['The life of Pope Kyrillos VI, who loved Saint Mina. In English.','سيرة البابا كيرلس السادس، محب مارمينا. الكتاب بالإنجليزية.'],c:'#33302C',h:87},
+    {t:['Introduction to the Coptic Catechism','مقدمات في الكاتيكيزم القبطي'],b:['Fr. Tadros Malaty','أبونا تادرس ملطي'],d:['The faith of the Church, explained step by step.','إيمان الكنيسة مشروحًا خطوة بخطوة.'],c:'#5C1B2E',h:94}
+  ];
+  var W={ eb:['For readers of every age','للقراء من كل الأعمار'], h:['The church library','مكتبة الكنيسة'],
+    s:['Check our books at the library, for purchase or borrowing. Tap a book to see what it is.','اطّلع على كتبنا في المكتبة، للشراء أو الاستعارة. المس أي كتاب لتعرف عنه.'],
+    tag:['Example titles: the library’s own list to confirm with the fathers','عناوين كمثال: قائمة كتب المكتبة تُراجع مع الآباء الكهنة'],
+    shelf:['Books on the shelf','الكتب على الرف'], by:['By ','تأليف: '],
+    bor:['Ask to borrow','اطلب استعارته'], buy:['Ask to purchase','اطلب شراءه'], open:['Open the Agpeya now','افتح الأجبية الآن'], req:['Request a book','اطلب كتابًا'],
+    fh:['Request a book','اطلب كتابًا'], fs:['For a book that is not on our shelf, or one you have been searching for.','لكتاب غير موجود عندنا، أو كتاب تبحث عنه منذ زمن.'],
+    prev:['Preview only: this form does not send anything yet','معاينة فقط: هذا النموذج لا يرسل شيئًا حتى الآن'],
+    ft:['Book title','عنوان الكتاب'], fa:['Author, if you know it','المؤلف، إن كنت تعرفه'], fn:['Your name','اسمك'], fc:['Phone or email','الهاتف أو البريد الإلكتروني'],
+    how:['What would you like?','ماذا تريد؟'], o:[['To borrow it','استعارته'],['To purchase it','شراءه'],['Help finding it','المساعدة في العثور عليه']],
+    go:['Try the request','جرّب الطلب'], x:['Close the form','أغلق النموذج'],
+    need:['Please write the title of the book first.','اكتب عنوان الكتاب أولًا.'],
+    done:['This is a preview, so nothing was sent or saved. To ask about a book now, call the church office at ','هذه معاينة، فلم يُرسل شيء ولم يُحفظ. للسؤال عن كتاب الآن، اتصل بمكتب الكنيسة على '] };
+  var st=document.createElement('style'); st.textContent=[
+  '#library{position:relative;border-top:1px solid rgba(201,160,74,.45);background:radial-gradient(60% 60% at 50% 0,rgba(255,196,90,.13),rgba(255,196,90,0)),linear-gradient(rgba(14,28,60,.2),rgba(14,28,60,.5));color:#ECE3CF;font-family:"Source Sans 3",sans-serif;scroll-margin-top:18px}',
+  '#library .bk-w{max-width:1200px;margin:0 auto;padding:34px 24px 40px;box-sizing:content-box}',
+  '#library .bk-hd{text-align:center;margin-bottom:22px}#library .bk-eb{margin:0;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#D6B05E}',
+  '#library h2{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:700;color:#F3D58A;line-height:1.15}',
+  '#library .bk-s{margin:6px auto 0;font-size:17px;line-height:1.45;max-width:620px}#library .tag{color:#F3D58A;border-color:rgba(243,213,138,.7);background:transparent;margin:12px 0 0;line-height:1.4;display:inline-block}',
+  /* the bookcase: every row is --r tall, and the boards are painted behind the rows */
+  '#library .bk-case{--r:236px;--b:16px;border:12px solid #4A2C14;border-image:linear-gradient(90deg,#3A210E,#6B4422 45%,#3A210E) 1;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 34px rgba(0,0,0,.7);background:repeating-linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.06) 44px,rgba(0,0,0,0) calc(var(--r) - var(--b)),#8A5C30 calc(var(--r) - var(--b)),#6B4422 calc(var(--r) - 5px),#2E1A0B calc(var(--r) - 1px),#2E1A0B var(--r)),#2C190C}',
+  '#library .bk-row{list-style:none;margin:0;padding:0 12px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}',
+  '#library .bk-slot{height:var(--r);box-sizing:border-box;padding-bottom:var(--b);display:flex;align-items:flex-end;justify-content:center;gap:2px;min-width:0}',
+  '#library .bk-sp{appearance:none;position:relative;flex:0 0 62px;width:62px;height:calc(var(--h)*1% - 14px);border:0;border-radius:4px 4px 1px 1px;padding:18px 0;cursor:pointer;color:#FBF1DA;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.13) 16%,rgba(255,255,255,0) 42%,rgba(0,0,0,.38)),var(--c);box-shadow:2px 0 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 17px/1.12 "Cormorant Garamond",serif;transition:transform .25s ease,box-shadow .25s ease}',
+  '#library .bk-sp::before,#library .bk-sp::after{content:"";position:absolute;left:5px;right:5px;height:4px;border-top:1px solid #D9B25C;border-bottom:1px solid #D9B25C}#library .bk-sp::before{top:8px}#library .bk-sp::after{bottom:8px}',
+  '#library .bk-sp span{writing-mode:vertical-rl;max-height:100%;max-width:100%;text-align:center;text-wrap:balance}',
+  '#library .bk-sp:hover{transform:translateY(-6px)}#library .bk-sp[aria-pressed=true]{transform:translateY(-10px);box-shadow:0 0 0 2px #F3D58A,0 0 22px rgba(255,196,90,.6)}',
+  '#library .bk-sp:focus-visible{outline:3px solid #F3D58A;outline-offset:3px}',
+  '#library .bk-f{flex:1 1 0;max-width:22px;min-width:0;border-radius:3px 3px 0 0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.1) 30%,rgba(0,0,0,.35)),var(--c);height:calc(var(--h)*1% - 14px)}',
+  '#library .bk-card{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(30,58,110,.85),rgba(14,28,60,.75));border:1px solid rgba(201,160,74,.6);border-radius:16px;padding:20px 24px}',
+  '#library .bk-in{flex:1 1 340px;min-width:0}#library h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1.15;color:#F3D58A}#library .bk-alt{font-size:18px;color:#ECE3CF;margin-top:2px}#library .bk-in p{margin:6px 0 0;font-size:16px;line-height:1.45}',
+  '#library .bk-act{display:flex;flex-wrap:wrap;gap:10px}#library .bk-btn{appearance:none;font:700 16px/1.2 "Source Sans 3",sans-serif;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;border:2px solid #F3D58A;background:transparent;color:#F3D58A}#library .bk-btn.p{background:#F3D58A;color:#1F1A14}#library .bk-btn:hover{background:#FFE7A8;color:#1F1A14}#library .bk-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}',
+  '#library .bk-more{text-align:center;margin-top:18px}#library .bk-more p{margin:0 0 10px;font-size:16px}',
+  '#library form{margin:18px auto 0;max-width:720px;box-sizing:border-box;background:#FBF7EF;color:#1F1A14;border:1px solid #C9A04A;border-radius:16px;padding:22px 24px;text-align:start}#library form h3{color:#1E3A6E}#library form .tag{color:#8E2A22;border-color:#8E2A22;background:#FFF8EE;margin:8px 0 0}',
+  '#library .bk-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:16px}#library label{display:block;font-weight:600;font-size:16px}#library input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:5px;font-family:inherit;font-size:17px;line-height:1.3;padding:10px 12px;min-height:46px;border:1px solid #8A7A5C;border-radius:8px;background:#fff;color:#1F1A14}#library input:focus-visible{outline:3px solid #1E3A6E;outline-offset:1px}',
+  '#library fieldset{border:0;margin:16px 0 0;padding:0}#library legend{font-weight:600;font-size:16px;padding:0;margin-bottom:4px}#library fieldset label{display:inline-flex;align-items:center;gap:8px;font-weight:400;min-height:44px;margin-inline-end:20px}#library input[type=radio]{width:20px;height:20px;margin:0;accent-color:#1E3A6E}',
+  '#library form .bk-act{margin-top:14px}#library form .bk-btn{border-color:#1E3A6E;color:#1E3A6E}#library form .bk-btn.p{background:#1E3A6E;color:#fff}#library .bk-out{margin:14px 0 0;font-size:17px;font-weight:600;color:#1E3A6E}#library .bk-out:empty{display:none}#library .bk-out a{color:#8E2A22;white-space:nowrap;unicode-bidi:isolate}#library [hidden]{display:none!important}',
+  'html.ar #library{direction:rtl;font-family:"Noto Naskh Arabic","Source Sans 3",sans-serif}html.ar #library .bk-btn{font-family:"Noto Naskh Arabic",sans-serif}html.ar #library h2,html.ar #library h3{font-family:Amiri,serif}html.ar #library .bk-eb{letter-spacing:0;font-size:15px}html.ar #library .bk-sp{font-family:Amiri,serif;font-size:18px}#library [lang=en]{direction:ltr}',
+  '@media (max-width:1023px){#library .bk-row{grid-template-columns:repeat(6,minmax(0,1fr))}}',
+  '@media (max-width:700px){#library .bk-w{padding:28px 16px 32px}#library .bk-case{--r:214px;border-width:8px}#library .bk-row{padding:0 4px}#library .bk-slot{padding-inline:1px}#library .bk-f{display:none}#library .bk-sp{flex:1 1 auto;width:auto;max-width:62px;font-size:16px}#library .bk-card{padding:18px}#library .bk-g{grid-template-columns:1fr}#library form{padding:18px 16px}#library .bk-act .bk-btn{flex:1 1 auto}}',
+  '@media (prefers-reduced-motion:reduce){#library .bk-sp{transition:none}}@media (forced-colors:active){#library .bk-sp{border:1px solid ButtonText}}@media print{#library{display:none}}'
+  ].join('\n'); document.head.appendChild(st);
+  var FC=['#4B3520','#2F3B4D','#54242A','#33462F','#40304C'], cur=1, form=false, keep={t:'',a:'',n:'',c:'',w:2};
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function lat(s){ return ar() && /^[A-Za-z]/.test(s) ? ' lang="en"' : ''; }
+  function card(){ var b=B[cur], o=ar()?b.t[0]:b.t[1], a=L(b.b);
+    return '<div class="bk-in"><h3'+lat(L(b.t))+'>'+esc(L(b.t))+'</h3>'+(o!==L(b.t)?'<div class="bk-alt" lang="'+(ar()?'en':'ar')+'" dir="'+(ar()?'ltr':'rtl')+'" style="text-align:'+(ar()?'right':'left')+'">'+esc(o)+'</div>':'')+
+      '<p><b>'+(b.b===CH||cur<2||cur===11?'':L(W.by))+esc(a)+'</b></p><p>'+esc(L(b.d))+'</p></div>'+
+      '<div class="bk-act">'+(b.go?'<button type="button" class="bk-btn p" data-a="agp">'+L(W.open)+'</button>':'')+'<button type="button" class="bk-btn'+(b.go?'':' p')+'" data-a="bor">'+L(W.bor)+'</button><button type="button" class="bk-btn" data-a="buy">'+L(W.buy)+'</button></div>'; }
+  function fields(){ var f=root.querySelector('form'); if (!f) return; keep={t:f.elements.bt.value,a:f.elements.ba.value,n:f.elements.bn.value,c:f.elements.bc.value,w:+(f.querySelector('[name=bw]:checked')||{value:2}).value}; }
+  function draw(){
+    fields();
+    var h='<div class="bk-w"><div class="bk-hd"><p class="bk-eb">'+L(W.eb)+'</p><h2 id="library-h">'+L(W.h)+'</h2><p class="bk-s">'+L(W.s)+'</p><span class="tag">'+L(W.tag)+'</span></div>'+
+      '<div class="bk-case"><ul class="bk-row" aria-label="'+L(W.shelf)+'">';
+    B.forEach(function(b,i){ var f='';
+      for (var k=0;k<2+(i%2);k++) f+='<i class="bk-f" aria-hidden="true" style="--c:'+FC[(i*2+k*3)%5]+';--h:'+(66+((i*17+k*23)%26))+'"></i>';
+      h+='<li class="bk-slot"><button type="button" class="bk-sp" data-i="'+i+'"'+(!ar()&&b.sp?' aria-label="'+esc(b.t[0])+'"':'')+' aria-pressed="'+(i===cur)+'" style="--c:'+b.c+';--h:'+b.h+'"><span'+lat(L(b.t))+'>'+esc(!ar()&&b.sp||L(b.t))+'</span></button>'+f+'</li>'; });
+    h+='</ul></div><div class="bk-card" aria-live="polite">'+card()+'</div>'+
+      '<div class="bk-more"><p>'+L(W.fs)+'</p><button type="button" class="bk-btn" data-a="req" aria-expanded="'+form+'" aria-controls="bk-form">'+L(W.req)+'</button></div>'+
+      '<form id="bk-form" novalidate autocomplete="off"'+(form?'':' hidden')+' aria-labelledby="bk-fh"><h3 id="bk-fh">'+L(W.fh)+'</h3><span class="tag">'+L(W.prev)+'</span><div class="bk-g">'+
+      [['bt','ft','t'],['ba','fa','a'],['bn','fn','n'],['bc','fc','c']].map(function(x){ return '<label>'+L(W[x[1]])+'<input type="text" name="'+x[0]+'" value="'+esc(keep[x[2]])+'" maxlength="160"></label>'; }).join('')+
+      '</div><fieldset><legend>'+L(W.how)+'</legend>'+W.o.map(function(o,i){ return '<label><input type="radio" name="bw" value="'+i+'"'+(i===keep.w?' checked':'')+'>'+L(o)+'</label>'; }).join('')+
+      '</fieldset><div class="bk-act"><button type="submit" class="bk-btn p">'+L(W.go)+'</button><button type="button" class="bk-btn" data-a="x">'+L(W.x)+'</button></div><p class="bk-out" role="status"></p></form></div>';
+    root.innerHTML=h;
+  }
+  function show(on){ form=on; var f=root.querySelector('form'); f.hidden=!on; root.querySelector('[data-a=req]').setAttribute('aria-expanded',on); if (!on) root.querySelector('.bk-out').textContent=''; }
+  function openForm(t,w){ show(true); var f=root.querySelector('form'); if (t!==null) { f.elements.bt.value=t; f.elements.ba.value=t?L(B[cur].b):''; } f.querySelectorAll('[name=bw]')[w].checked=true; root.querySelector('.bk-out').textContent='';
+    f.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); (t?f.elements.bn:f.elements.bt).focus({preventScroll:true}); }
+  root.addEventListener('click',function(e){
+    var s=e.target.closest('.bk-sp'), a=e.target.closest('[data-a]');
+    if (s){ cur=+s.dataset.i; root.querySelectorAll('.bk-sp').forEach(function(x){ x.setAttribute('aria-pressed',x===s); }); var c=root.querySelector('.bk-card'); c.innerHTML=card();
+      var r=c.getBoundingClientRect(), q=document.querySelector('.uxq'), lim=innerHeight-(q&&q.offsetHeight||0); if (r.bottom>lim) window.scrollBy({top:r.bottom-lim+16,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); return; }
+    if (!a) return; var k=a.dataset.a;
+    if (k==='agp'){ if (window.openAgpeya) window.openAgpeya(); }
+    else if (k==='bor') openForm(L(B[cur].t),0);
+    else if (k==='buy') openForm(L(B[cur].t),1);
+    else if (k==='req'){ if (form) show(false); else openForm('',2); }
+    else if (k==='x'){ show(false); root.querySelector('[data-a=req]').focus(); }
+  });
+  root.addEventListener('submit',function(e){ e.preventDefault(); var f=e.target, o=root.querySelector('.bk-out');
+    if (!f.elements.bt.value.trim()){ o.textContent=L(W.need); f.elements.bt.focus(); return; }
+    o.innerHTML=L(W.done)+'<a href="tel:+17323321052" dir="ltr">(732) 332\u20111052</a>.'; });
+  var was=ar(); draw();
+  new MutationObserver(function(){ if (ar()!==was){ was=ar(); draw(); } }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+})(); // library:end
+</script>
 <!-- Our fathers: the parish priests, standing with Saint Mina -->
 <div class="fathers" role="region" aria-labelledby="fathers-h">
 <div style="max-width:1200px;margin:0 auto;padding:30px 24px 34px">
@@ -3912,6 +4030,7 @@ Midnight Praises</span>
   if (window.__arabic) return; window.__arabic = true;
   (function(){var st=document.createElement('style');st.textContent='html.ar body{font-family:\'Noto Naskh Arabic\',\'Source Sans 3\',sans-serif}\nhtml.ar header,html.ar main,html.ar footer,html.ar section{direction:rtl}\nhtml.ar #top,html.ar .campus-map,html.ar canvas{direction:ltr}\nhtml.ar .testbar,html.ar .tag{direction:rtl}\nhtml.ar .tag{font-family:\'Noto Naskh Arabic\',sans-serif;font-size:13px;line-height:1.5;letter-spacing:0}\nhtml.ar .testbar{font-family:\'Noto Naskh Arabic\',\'Source Sans 3\',sans-serif!important}\nhtml.ar .testbar a{direction:ltr;unicode-bidi:isolate}\nhtml.ar [style*="Cormorant"],html.ar h1,html.ar h2,html.ar h3{font-family:\'Amiri\',\'Cormorant Garamond\',serif!important}\nhtml.ar [style*="letter-spacing"]{letter-spacing:0!important}\nhtml.ar #responses dt{direction:ltr;text-align:right}\nhtml.ar a[href^="tel:"],html.ar a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate;display:inline-block}\n.langbtn{font:inherit;background:none;border:1.5px solid #B8862B;color:#1E3A6E;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;line-height:1}\n.langbtn[lang="ar"]{font-family:\'Noto Naskh Arabic\',\'Amiri\',serif;font-size:17px}\n.langbtn:hover,.langbtn:focus-visible{background:#F3D58A;outline:none}\n.mnav-panel .langbtn{margin:10px 0 0;width:100%;padding:12px}\n.langbtn-m{display:none}\n@media (max-width:900px){.langbtn-m{display:inline-block;flex:none;padding:9px 11px;font-size:15px;margin-inline-start:auto}\n@media (max-width:400px){.langbtn-m{padding:7px 8px;font-size:14px}}.mnav-panel .langbtn{display:none}}';document.head.appendChild(st);})();
   var T = {
+"The church library":"مكتبة الكنيسة",
 "Model from aerial views and photos":"نموذج مأخوذ من الصور الجوية وصور الكنيسة",
 "Fasting rules to confirm with the clergy":"قواعد الصوم تُراجع مع الآباء الكهنة",
 "Final icon to be approved by the clergy":"الأيقونة النهائية باعتماد الآباء الكهنة",
