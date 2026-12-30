@@ -457,6 +457,21 @@ main figcaption .tag,html.ar main figcaption .tag,[style*="text-align:center"]>.
 @media (min-width:361px) and (max-width:430px){.agp .agp-top .agp-btn:not(.agp-x){padding:8px 8px;font-size:12.5px}.agp .agp-top{gap:6px 5px}}
 /* Arabic: the two lines in each age button keep clear of each other */
 html.ar .kdx-age{line-height:1.4;gap:2px}
+/* balance, Dec 29 evening: matching columns, shared lines, no leftover edges */
+#panel{transform:scale(1.028,1.018)}
+.visit-g{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media (min-width:760px){.visit-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}.vg-a,#responses{grid-column:1}.vg-b,#belong{grid-column:2}.vg-a,.vg-b{grid-row:1}#responses,#belong{grid-row:2}#first-visit{grid-column:1/-1;grid-row:3}}
+.foot-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.foot-g>:first-child{grid-column:1/-1}
+@media (min-width:701px){.foot-g{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-g>:first-child{grid-column:auto}}
+@media (min-width:900px){#worship.svx-solo #live{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#past-liturgies{text-align:start!important}
+#feast-count{text-align:center}
+@media (min-width:561px){.father{min-width:0}.fname{white-space:nowrap}}
+@media (max-width:899px){#services .svx-now{flex:1 1 100%}}
+@media (min-width:701px){main p>.tag,html.ar main p>.tag,main .today .tag,html.ar main .today .tag,#live div .tag,html.ar #live div .tag{display:table;margin:6px 0 2px!important;line-height:1.35}
+[style*="text-align:center"]>.tag,html.ar main section[aria-labelledby="welcome-h"]>p .tag,main section[aria-labelledby="welcome-h"]>p .tag,section[aria-labelledby="welcome-h"]>div:not(.today)>.tag{margin-left:auto!important;margin-right:auto!important}}
+#visit{padding-top:16px!important}
+@media (min-width:701px) and (max-width:1023px){#text-join [style*="text-align:center"]{flex:1 1 100%;text-align:start!important}#text-join [style*="text-align:center"] .tag{margin-left:0!important;margin-right:0!important}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22;white-space:nowrap}</style>
@@ -608,7 +623,7 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
   var W={ eb:['For readers of every age','للقراء من كل الأعمار'], h:['The church library','مكتبة الكنيسة'],
     s:['Check our books at the library, for purchase or borrowing. Tap a book to see what it is.','اطّلع على كتبنا في المكتبة، للشراء أو الاستعارة. المس أي كتاب لتعرف عنه.'],
     tag:['Example titles: the library’s own list to confirm with the fathers','عناوين كمثال: قائمة كتب المكتبة تُراجع مع الآباء الكهنة'],
-    shelf:['Books on the shelf','الكتب على الرف'], hint:['Swipe along the shelf to see more books','مرّر على الرف لترى كتبًا أخرى'], icon:['Icon of Saint Mina on the shelf','أيقونة مارمينا على الرف'], by:['By ','تأليف: '],
+    shelf:['Books on the shelf','الكتب على الرف'], hint:['More books along the shelf','كتب أخرى على امتداد الرف'], prev:['Earlier books','الكتب السابقة'], next:['More books','كتب أخرى'], icon:['Icon of Saint Mina on the shelf','أيقونة مارمينا على الرف'], by:['By ','تأليف: '],
     bor:['Ask to borrow','اطلب استعارته'], buy:['Ask to purchase','اطلب شراءه'], open:['Open the Agpeya now','افتح الأجبية الآن'], req:['Request a book','اطلب كتابًا'],
     fh:['Request a book','اطلب كتابًا'], fs:['For a book that is not on our shelf, or one you have been searching for.','لكتاب غير موجود عندنا، أو كتاب تبحث عنه منذ زمن.'],
     prev:['Preview only: this form does not send anything yet','معاينة فقط: هذا النموذج لا يرسل شيئًا حتى الآن'],
@@ -624,11 +639,11 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
   '#library h2{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:700;color:#F3D58A;line-height:1.15}',
   '#library .bk-s{margin:6px auto 0;font-size:17px;line-height:1.45;max-width:620px}#library .tag{color:#F3D58A;border-color:rgba(243,213,138,.7);background:transparent;margin:12px 0 0;line-height:1.4;display:inline-block}',
   /* one long walnut shelf: grain, leather and cloth are small pictures in assets/lib-*.webp */
-  '#library .bk-case{position:relative;padding:0 18px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 10px,rgba(255,220,170,.1) 14px,rgba(0,0,0,.35) 18px,rgba(0,0,0,0) 19px,rgba(0,0,0,0) calc(100% - 19px),rgba(0,0,0,.35) calc(100% - 18px),rgba(255,220,170,.1) calc(100% - 14px),rgba(0,0,0,0) calc(100% - 10px),rgba(0,0,0,.5)),url(assets/lib-wood.webp);border-radius:3px;box-shadow:0 26px 46px rgba(0,0,0,.55)}',
+  '#library .bk-case{position:relative;margin:0 10px;padding:0 18px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 10px,rgba(255,220,170,.1) 14px,rgba(0,0,0,.35) 18px,rgba(0,0,0,0) 19px,rgba(0,0,0,0) calc(100% - 19px),rgba(0,0,0,.35) calc(100% - 18px),rgba(255,220,170,.1) calc(100% - 14px),rgba(0,0,0,0) calc(100% - 10px),rgba(0,0,0,.5)),url(assets/lib-wood.webp);border-radius:3px;box-shadow:0 26px 46px rgba(0,0,0,.55)}',
   '#library .bk-case::before{content:"";display:block;height:26px;margin:0 -28px;border-radius:4px 4px 0 0;background:linear-gradient(rgba(255,225,180,.28),rgba(255,225,180,.04) 5px,rgba(0,0,0,.28) 9px,rgba(255,220,170,.12) 12px,rgba(0,0,0,.12) 19px,rgba(0,0,0,.6)),url(assets/lib-wood.webp) 0 40px;box-shadow:0 8px 12px -4px rgba(0,0,0,.65);position:relative;z-index:3}',
   '#library .bk-case::after{content:"";display:block;height:20px;margin:0 -28px;border-radius:0 0 4px 4px;background:linear-gradient(rgba(0,0,0,.6),rgba(255,220,170,.1) 6px,rgba(0,0,0,.15) 12px,rgba(0,0,0,.55)),url(assets/lib-wood.webp) 0 120px}',
   '#library .bk-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#B98A4A #2A170B;overscroll-behavior-x:contain;position:relative;z-index:1}',
-  '#library .bk-row{list-style:none;margin:0;padding:22px 14px 26px;box-sizing:border-box;width:max-content;min-width:100%;height:308px;display:flex;align-items:flex-end;justify-content:center;gap:1px;background:linear-gradient(rgba(0,0,0,0) calc(100% - 27px),rgba(0,0,0,.55) calc(100% - 27px),rgba(0,0,0,.12) calc(100% - 17px),rgba(255,226,180,.34) calc(100% - 16px),rgba(255,220,170,.1) calc(100% - 13px),rgba(0,0,0,.1) calc(100% - 5px),rgba(0,0,0,.55)),radial-gradient(70% 90% at 50% 8%,rgba(255,190,100,.2),rgba(255,190,100,0)),linear-gradient(rgba(12,6,2,.86),rgba(12,6,2,.6) 45%,rgba(12,6,2,.82)),url(assets/lib-wood.webp)}',
+  '#library .bk-row{list-style:none;margin:0;padding:22px 8px 26px;box-sizing:border-box;width:max-content;min-width:100%;height:308px;display:flex;align-items:flex-end;justify-content:center;gap:1px;background:linear-gradient(rgba(0,0,0,0) calc(100% - 27px),rgba(0,0,0,.55) calc(100% - 27px),rgba(0,0,0,.12) calc(100% - 17px),rgba(255,226,180,.34) calc(100% - 16px),rgba(255,220,170,.1) calc(100% - 13px),rgba(0,0,0,.1) calc(100% - 5px),rgba(0,0,0,.55)),radial-gradient(70% 90% at 50% 8%,rgba(255,190,100,.2),rgba(255,190,100,0)),linear-gradient(rgba(12,6,2,.86),rgba(12,6,2,.6) 45%,rgba(12,6,2,.82)),url(assets/lib-wood.webp)}',
   '#library .bk-slot{height:100%;display:flex;align-items:flex-end;flex:none;position:relative}',
   '#library .bk-sp{appearance:none;position:relative;width:calc(var(--w)*1px);height:calc(var(--h)*1%);border:0;border-radius:5px 5px 2px 2px/7px 7px 2px 2px;padding:0;cursor:pointer;color:#E9C878;background-color:var(--c);background-image:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.18) 9%,rgba(255,235,205,.2) 27%,rgba(255,235,205,.05) 48%,rgba(0,0,0,.2) 76%,rgba(0,0,0,.66)),linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 86%,rgba(0,0,0,.45)),url(assets/lib-leather.webp);background-size:auto,auto,150px;background-blend-mode:normal,normal,overlay;box-shadow:3px 0 6px rgba(0,0,0,.5),0 5px 6px -1px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font:700 16.5px/1.08 "Cormorant Garamond",serif;transition:translate .28s ease,box-shadow .28s ease}',
   /* leather: raised bands with worn gilt, and a title label */
@@ -643,9 +658,9 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
   '#library .bk-sp>span{writing-mode:vertical-rl;max-height:80%;max-width:100%;text-align:center;text-wrap:balance;display:flex;align-items:center;justify-content:center}#library .bk-l>span{max-height:54%}#library .bk-l>span,#library .bk-c>span{text-shadow:0 1px 1px rgba(0,0,0,.7)}',
   '#library .bk-sp:hover{translate:0 -6px}#library .bk-sp[aria-pressed=true]{translate:0 -14px;box-shadow:3px 0 6px rgba(0,0,0,.5),0 16px 12px -4px rgba(0,0,0,.75),0 0 0 2px #F3D58A,0 0 24px rgba(255,196,90,.55)}#library .bk-sp:focus-visible{outline:3px solid #F3D58A;outline-offset:3px}',
   /* a small stack and the icon of Saint Mina keep the books company */
-  '#library .bk-prop{flex:none;align-self:flex-end;position:relative}#library .bk-icon{width:92px;margin:0 10px;rotate:-1.5deg;padding:7px;box-sizing:border-box;background:linear-gradient(135deg,#8A6428,#E6C878 30%,#7A5520 60%,#C79C4C);border-radius:2px;box-shadow:4px 3px 9px rgba(0,0,0,.7)}#library .bk-icon img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #3A2208}',
+  '#library .bk-prop{flex:none;align-self:flex-end;position:relative}#library .bk-icon{width:86px;margin:0 10px;rotate:-1.5deg;padding:7px;box-sizing:border-box;background:linear-gradient(135deg,#8A6428,#E6C878 30%,#7A5520 60%,#C79C4C);border-radius:2px;box-shadow:4px 3px 9px rgba(0,0,0,.7)}#library .bk-icon img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #3A2208}',
   '#library .bk-pile{width:100px;margin:0 6px}#library .bk-pile i{display:block;border-radius:3px 2px 2px 3px;background-color:var(--c);background-image:linear-gradient(rgba(255,235,205,.28),rgba(255,235,205,.04) 35%,rgba(0,0,0,.55)),url(assets/lib-leather.webp);background-size:auto,150px;background-blend-mode:normal,overlay;box-shadow:0 2px 3px rgba(0,0,0,.6);position:relative}#library .bk-pile i::before,#library .bk-pile i::after{content:"";position:absolute;top:0;bottom:0;width:5px;background:linear-gradient(rgba(233,200,120,.8),rgba(140,100,40,.5));opacity:.7}#library .bk-pile i::before{left:16px}#library .bk-pile i::after{right:16px}',
-  '#library .bk-hint{text-align:center;margin:12px 0 0;font-size:16px;color:#ECE3CF}',
+  '#library .bk-hint{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 0;font-size:16px;color:#ECE3CF;text-align:center}#library .bk-ar{appearance:none;flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #F3D58A;background:transparent;color:#F3D58A;padding:0;display:grid;place-items:center;cursor:pointer}#library .bk-ar svg{width:20px;height:20px}html.ar #library .bk-ar svg{scale:-1 1}#library .bk-ar:hover{background:#F3D58A;color:#1F1A14}#library .bk-ar:focus-visible{outline:3px solid #F3D58A;outline-offset:3px}#library .bk-ar[aria-disabled=true]{opacity:.35;cursor:default;background:transparent;color:#F3D58A}',
   '#library .bk-card{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(30,58,110,.85),rgba(14,28,60,.75));border:1px solid rgba(201,160,74,.6);border-radius:16px;padding:20px 24px}',
   '#library .bk-in{flex:1 1 340px;min-width:0}#library h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1.15;color:#F3D58A}#library .bk-alt{font-size:18px;color:#ECE3CF;margin-top:2px}#library .bk-in p{margin:6px 0 0;font-size:16px;line-height:1.45}',
   '#library .bk-act{display:flex;flex-wrap:wrap;gap:10px}#library .bk-btn{appearance:none;font:700 16px/1.2 "Source Sans 3",sans-serif;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;border:2px solid #F3D58A;background:transparent;color:#F3D58A}#library .bk-btn.p{background:#F3D58A;color:#1F1A14}#library .bk-btn:hover{background:#FFE7A8;color:#1F1A14}#library .bk-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}',
@@ -655,8 +670,8 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
   '#library fieldset{border:0;margin:16px 0 0;padding:0}#library legend{font-weight:600;font-size:16px;padding:0;margin-bottom:4px}#library fieldset label{display:inline-flex;align-items:center;gap:8px;font-weight:400;min-height:44px;margin-inline-end:20px}#library input[type=radio]{width:20px;height:20px;margin:0;accent-color:#1E3A6E}',
   '#library form .bk-act{margin-top:14px}#library form .bk-btn{border-color:#1E3A6E;color:#1E3A6E}#library form .bk-btn.p{background:#1E3A6E;color:#fff}#library .bk-out{margin:14px 0 0;font-size:17px;font-weight:600;color:#1E3A6E}#library .bk-out:empty{display:none}#library .bk-out a{color:#8E2A22;white-space:nowrap;unicode-bidi:isolate}#library [hidden]{display:none!important}',
   'html.ar #library{direction:rtl;font-family:"Noto Naskh Arabic","Source Sans 3",sans-serif}html.ar #library .bk-btn{font-family:"Noto Naskh Arabic",sans-serif}html.ar #library h2,html.ar #library h3{font-family:Amiri,serif}html.ar #library .bk-eb{letter-spacing:0;font-size:15px}html.ar #library .bk-sp{font-family:Amiri,serif;font-size:17.5px;line-height:1.25}#library [lang=en]{direction:ltr}',
-  '@media (max-width:700px){#library .bk-w{padding:28px 16px 32px}#library .bk-case{padding:0 9px}#library .bk-case::before,#library .bk-case::after{margin:0 -13px}#library .bk-row{height:290px;padding-inline:10px}#library .bk-icon{margin:0 10px}#library .bk-card{padding:18px}#library .bk-g{grid-template-columns:1fr}#library form{padding:18px 16px}#library .bk-act .bk-btn{flex:1 1 auto}}',
-  '@media (prefers-reduced-motion:reduce){#library .bk-sp{transition:none}}@media (forced-colors:active){#library .bk-sp{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}}@media print{#library{display:none}}'
+  '@media (max-width:700px){#library .bk-w{padding:28px 16px 32px}#library .bk-case{margin:0 4px;padding:0 9px}#library .bk-case::before,#library .bk-case::after{margin:0 -13px}#library .bk-row{height:290px;padding-inline:10px}#library .bk-icon{margin:0 10px}#library .bk-card{padding:18px}#library .bk-g{grid-template-columns:1fr}#library form{padding:18px 16px}#library .bk-act .bk-btn{flex:1 1 auto}}',
+  '@media (prefers-reduced-motion:reduce){#library .bk-sp{transition:none}}@media (forced-colors:active){#library .bk-sp{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}#library .bk-sp::before,#library .bk-sp::after{display:none}#library .bk-l>span{background:ButtonFace;text-shadow:none}#library .bk-sp[aria-pressed=true]{outline:3px solid Highlight}}@media print{#library{display:none}}'
   ].join('\n'); document.head.appendChild(st);
   var cur=1, form=false, keep={t:'',a:'',n:'',c:'',w:2};
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
@@ -674,7 +689,7 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
       if (i===5) h+='<li class="bk-prop bk-icon"><img src="assets/mina-icon.webp" alt="'+L(W.icon)+'" loading="lazy" decoding="async"></li>';
       if (i===11) h+='<li class="bk-prop bk-pile" aria-hidden="true"><i style="--c:#5A2030;height:24px;width:84%;margin-inline-start:9%"></i><i style="--c:#23402F;height:30px;width:93%;margin-inline-start:2%"></i><i style="--c:#4A3218;height:36px"></i></li>';
       h+='<li class="bk-slot"'+(b.n?' style="margin-inline:2px 20px"':'')+'><button type="button" class="bk-sp bk-'+b.k+'" data-i="'+i+'"'+((ar()?b.sa:b.sp)?' aria-label="'+esc(L(b.t))+'"':'')+' aria-pressed="'+(i===cur)+'" style="--c:'+b.c+';--w:'+b.w+';--h:'+b.h+(b.lb?';--lb:'+b.lb:'')+(b.tx?';--tx:'+b.tx+';--bd:'+b.bd:'')+(b.n?';rotate:'+(ar()?-b.n:b.n)*-1+'deg;transform-origin:'+(ar()?'100%':'0')+' 100%':'')+'"><span'+lat(L(b.t))+'>'+esc((ar()?b.sa:b.sp)||L(b.t))+'</span></button></li>'; });
-    h+='</ul></div></div><p class="bk-hint" hidden>'+L(W.hint)+'</p><div class="bk-card" aria-live="polite">'+card()+'</div>'+
+    h+='</ul></div></div><div class="bk-hint" hidden>'+arrow(-1)+'<span>'+L(W.hint)+'</span>'+arrow(1)+'</div><div class="bk-card" aria-live="polite">'+card()+'</div>'+
       '<div class="bk-more"><p>'+L(W.fs)+'</p><button type="button" class="bk-btn" data-a="req" aria-expanded="'+form+'" aria-controls="bk-form">'+L(W.req)+'</button></div>'+
       '<form id="bk-form" novalidate autocomplete="off"'+(form?'':' hidden')+' aria-labelledby="bk-fh"><h3 id="bk-fh">'+L(W.fh)+'</h3><span class="tag">'+L(W.prev)+'</span><div class="bk-g">'+
       [['bt','ft','t'],['ba','fa','a'],['bn','fn','n'],['bc','fc','c']].map(function(x){ return '<label>'+L(W[x[1]])+'<input type="text" name="'+x[0]+'" value="'+esc(keep[x[2]])+'" maxlength="160"></label>'; }).join('')+
@@ -682,12 +697,16 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
       '</fieldset><div class="bk-act"><button type="submit" class="bk-btn p">'+L(W.go)+'</button><button type="button" class="bk-btn" data-a="x">'+L(W.x)+'</button></div><p class="bk-out" role="status"></p></form></div>';
     root.innerHTML=h; fit();
   }
-  function fit(){ var s=root.querySelector('.bk-scroll'); if (s) root.querySelector('.bk-hint').hidden = s.scrollWidth<=s.clientWidth+4; }
+  function arrow(d){ return '<button type="button" class="bk-ar" data-go="'+d+'" aria-label="'+L(d<0?W.prev:W.next)+'"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M12.5 4 6.5 10l6 6':'M7.5 4l6 6-6 6')+'"/></svg></button>'; }
+  function fit(){ var s=root.querySelector('.bk-scroll'); if (!s) return; var m=s.scrollWidth-s.clientWidth, x=Math.abs(s.scrollLeft), a=root.querySelectorAll('.bk-ar');
+    root.querySelector('.bk-hint').hidden=m<=4; a[0].setAttribute('aria-disabled',x<4); a[1].setAttribute('aria-disabled',x>m-4); }
+  root.addEventListener('scroll',fit,{capture:true,passive:true});
   window.addEventListener('resize',fit); window.addEventListener('load',fit);
   function show(on){ form=on; var f=root.querySelector('form'); f.hidden=!on; root.querySelector('[data-a=req]').setAttribute('aria-expanded',on); if (!on) root.querySelector('.bk-out').textContent=''; }
   function openForm(t,w){ show(true); var f=root.querySelector('form'); if (t!==null) { f.elements.bt.value=t; f.elements.ba.value=t?L(B[cur].b):''; } f.querySelectorAll('[name=bw]')[w].checked=true; root.querySelector('.bk-out').textContent='';
     f.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); (t?f.elements.bn:f.elements.bt).focus({preventScroll:true}); }
   root.addEventListener('click',function(e){
+    var g=e.target.closest('.bk-ar'); if (g){ var s=root.querySelector('.bk-scroll'); s.scrollBy({left:g.getAttribute('data-go')*(ar()?-1:1)*s.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); return; }
     var s=e.target.closest('.bk-sp'), a=e.target.closest('[data-a]');
     if (s){ cur=+s.dataset.i; root.querySelectorAll('.bk-sp').forEach(function(x){ x.setAttribute('aria-pressed',x===s); }); var c=root.querySelector('.bk-card'); c.innerHTML=card();
       var r=c.getBoundingClientRect(), q=document.querySelector('.uxq'), lim=innerHeight-(q&&q.offsetHeight||0); if (r.bottom>lim) window.scrollBy({top:r.bottom-lim+16,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); return; }
@@ -1010,12 +1029,13 @@ Midnight Praises</span>
 
 <!-- Parish -->
 <section id="visit" aria-label="Visit us" style="max-width:1200px;margin:0 auto;padding:64px 24px">
-<div style="display:flex;flex-wrap:wrap;gap:32px;background:#FBF7EF;border:1px solid #E4D6BC;border-radius:16px;padding:32px">
-<div style="flex:1 1 360px;min-width:0">
+<div class="visit-g" style="background:#FBF7EF;border:1px solid #E4D6BC;border-radius:16px;padding:32px">
+<div class="vg-a" style="min-width:0">
 <h3 style="margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:30px;color:#1E3A6E">New here? You are welcome.</h3>
 <p style="margin:0 0 14px">What to wear, how long the Liturgy lasts, when to stand, the hymns in Coptic, Arabic and English, and why visitors receive the blessed bread at the end.</p>
 <a href="#first-visit" style="font-weight:700">Your first visit guide ↓</a>
-<div id="responses" style="margin-top:22px;padding-top:16px;border-top:1px solid #B8862B">
+</div>
+<div id="responses" style="min-width:0;padding-top:16px;border-top:1px solid #B8862B">
 <div style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6214">Sing with us</div>
 <p style="margin:6px 0 10px;font-size:16px;color:#3D3426">A few of the people's responses you will hear again and again:</p>
 <dl class="resp" style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:16px">
@@ -1027,8 +1047,7 @@ Midnight Praises</span>
 <p style="margin:12px 0 0;font-size:15px;color:#5B4A2E">Listen and practice before you come.<span class="tag">Parish recordings to add</span></p>
 <p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">During the Liturgy, follow every prayer in Coptic, English and Arabic side by side with the <a href="https://apps.apple.com/app/id649434138" style="font-weight:700">Coptic Reader app</a>.</p>
 </div>
-</div>
-<div style="flex:1 1 380px;min-width:0;font-size:17px">
+<div class="vg-b" style="min-width:0;font-size:17px">
 
 <div style="font-weight:700">132 Highway 34 South, Holmdel, NJ 07733</div>
 <div><a href="tel:+17323321052" style="white-space:nowrap">(732) 332-1052</a> · <a href="mailto:info@saintminas.org">info@saintminas.org</a></div>
@@ -1037,11 +1056,11 @@ Midnight Praises</span>
 <a href="https://maps.apple.com/?q=Saint+Mina+Coptic+Orthodox+Church&amp;address=132+NJ-34,+Holmdel,+NJ+07733" style="font-weight:700">Apple Maps →</a>
 </div>
 <p style="margin:8px 0 0;font-size:15px;color:#5B4A2E">On the southbound side of Route 34, with parking on the church grounds. <a href="#getting-here" style="font-weight:700">Parking and accessibility map ↓</a></p>
-<div id="belong" style="margin-top:26px;display:flex;flex-direction:column;gap:22px">
+</div>
+<div id="belong" style="min-width:0">
 <div style="border-top:1px solid #B8862B;padding-top:14px">
 <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#1E3A6E">Exploring the Orthodox faith?</h3>
 <p style="margin:6px 0 0;font-size:16px;color:#3D3426">You are welcome to come and see, with no expectations. A father will gladly meet with you, answer your questions and walk with you, at your own pace, toward baptism and chrismation if you choose. Call the office at <a href="tel:+17323321052" style="font-weight:700;white-space:nowrap">(732) 332-1052</a>.<span class="tag">Inquirers' class to confirm</span></p>
-</div>
 </div>
 </div>
 <details id="first-visit">
@@ -1187,15 +1206,15 @@ Midnight Praises</span>
 
 <!-- Footer -->
 <footer style="background:#1F1A14;color:#D9CFBD;font-size:16px">
-<div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between">
-<div style="flex:1 1 280px">
+<div class="foot-g" style="max-width:1200px;margin:0 auto;padding:48px 24px">
+<div>
 <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#F6EFE2;font-weight:700">Saint Mina Coptic Orthodox Church</div>
 <div>132 Highway 34 South, Holmdel, NJ 07733</div>
 <div><a href="tel:+17323321052" style="color:#F6EFE2;white-space:nowrap">(732) 332-1052</a> · <a href="mailto:info@saintminas.org" style="color:#F6EFE2">info@saintminas.org</a></div>
 <div style="margin-top:12px;color:#F3D58A"><span lang="cop" style="font-family:'Noto Sans Coptic',serif">ⲁⲅⲓⲟⲥ ⲁⲅⲓⲟⲥ ⲁⲅⲓⲟⲥ</span> <span style="color:#D9CFBD;font-size:14px">· Holy, holy, holy</span></div>
 </div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
-<a href="#visit" style="color:#F6EFE2">Visit</a><a href="#worship" style="color:#F6EFE2">Worship and livestream</a><a href="#ministries" style="color:#F6EFE2">Ministries</a><a href="#faith" style="color:#F6EFE2">Our Faith</a>
+<a href="#visit" style="color:#F6EFE2">Visit</a><a href="#worship" style="color:#F6EFE2">Worship and livestream</a><a href="#ministries" style="color:#F6EFE2">Ministries</a><a href="#faith" style="color:#F6EFE2">Our Faith</a><a href="#library" style="color:#F6EFE2">The church library</a>
 </div>
 <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
 <a href="https://www.saintmina-holmdel.org/index.php/services/calendar" style="color:#F6EFE2">Calendar</a><a href="mailto:info@saintminas.org" style="color:#F6EFE2">Contact the office</a><a href="https://www.youtube.com/@stminaholmdel" style="color:#F6EFE2">YouTube @stminaholmdel</a><a href="https://www.facebook.com/saintminas" style="color:#F6EFE2">Facebook</a><a href="https://www.flickr.com/photos/saintminas/" style="color:#F6EFE2">Flickr photos</a>
