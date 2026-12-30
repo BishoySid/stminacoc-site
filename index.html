@@ -4505,7 +4505,7 @@ Midnight Praises</span>
   // the "next" and "praying now" lines name the feast instead of an ordinary service.
   function unsure(o){ var f=feast(o.day); return !!f && (o.day===dn.apply(null,f.day) || o.s>=720); }
   window.svxUnsure = unsure; // the Kids card (kids.js) follows the same rule
-  var CHECKED = [2026,11,29]; // the last day the times above were compared with the parish calendar
+  var CHECKED = [2026,11,30]; // the last day the times above were compared with the parish calendar
   // Kiahk praises season (first and last day, inclusive). After the listed years: Dec 12 to Jan 6.
   var KIAHK = [[2026,11,12,2027,0,6]];
   var CATS = [['all',['Everything','الكل']],['lit',['Liturgies','القداسات']],['pray',['Praises and prayer','التسبحة والصلاة']],['young',['Children and youth','الأطفال والشباب']],['adult',['Adults and classes','الكبار والفصول']]];
@@ -4702,6 +4702,17 @@ Midnight Praises</span>
     var o=pick(n); return o ? {day:n, open:o.i} : {day:n, open:null};
   }
 
+  // ---- follow the parish's own public Google calendar, so a visitor's calendar changes when the parish changes it (unlike our .ics files, which are copies)
+  var PCAL='livestream%40stminas.org', ANDROID=/Android/i.test(navigator.userAgent), APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  function follow(){
+    var ap=ANDROID?'':'<a class="svx-btn" data-follow="apple" href="webcal://calendar.google.com/calendar/ical/'+PCAL+'/public/basic.ics">'+CAL+(ar()?'آيفون أو آيباد أو ماك':'iPhone, iPad or Mac')+'</a>';
+    var go='<a class="svx-btn" data-follow="google" href="https://calendar.google.com/calendar/embed?src='+PCAL+'&amp;ctz=America%2FNew_York&amp;mode=AGENDA">'+CAL+(ar()?'تقويم جوجل':'Google Calendar')+'</a>';
+    return '<div class="svx-follow"><h4>'+(ar()?'تابع تقويم الكنيسة':'Follow the parish calendar')+'</h4><p>'
+      +(ar()?'تقويمك يتحدّث من نفسه كلما أضافت الكنيسة خدمة إلى تقويمها أو غيّرت موعدها أو ألغتها. أسماء الخدمات فيه بالإنجليزية.':'Your own calendar updates by itself when the parish adds, moves or cancels a service on its calendar.')+'</p>'
+      +'<div class="acts">'+(APPLE?ap+go:go+ap)+'</div><p class="fn">'
+      +(ar()?'في تقويم جوجل: من جهاز كمبيوتر، اضغط «Add to Google Calendar» أسفل الصفحة التي تُفتح، وسيظهر على هاتفك أيضًا. وإن تابعت التقويم فلا حاجة إلى إضافة الأسبوع كله.':'For Google Calendar, use a computer and press “Add to Google Calendar” at the bottom of the page that opens; it then shows on your phone too. If you follow the calendar, there is no need to add the whole week as well.')+'</p></div>';
+  }
+
   // ---- styles
   var css = [
   '#services{background:linear-gradient(180deg,#14264A 0,#1E3A6E var(--svx-cut,340px),#F6EFE2 var(--svx-cut,340px));padding:0 0 56px;position:relative}',
@@ -4802,6 +4813,10 @@ Midnight Praises</span>
   '.svx-ahead .ad{font-weight:700;color:#1E3A6E;font-size:16px}.svx-ahead .an{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:700;line-height:1.2}.svx-ahead .at{font-size:15px;color:#6B5A3E}',
   '@media (max-width:760px){.svx-ahead button{grid-template-columns:minmax(0,1fr) auto}.svx-ahead .an{grid-column:1/-1;grid-row:1}}',
   'html.ar .svx-feast b,html.ar .svx-ahead .an{font-family:"Amiri",serif}html.ar .svx-ahead h4{letter-spacing:0;font-size:15px;font-family:"Noto Naskh Arabic",sans-serif}',
+  '.svx-follow{margin-top:24px}.svx-follow h4{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #B8862B;font:700 13px/1.4 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6214}',
+  '.svx-follow p{margin:10px 6px 12px;font-size:16px;color:#3D3426;max-width:760px}.svx-follow .fn{font-size:14px;color:#6B5A3E;margin:12px 6px 0}.svx-follow .acts{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 6px}',
+  '@media (max-width:700px){.svx-follow .svx-btn{flex:1 1 100%;justify-content:center;min-height:44px}}',
+  'html.ar .svx-follow h4{letter-spacing:0;font-size:15px;font-family:"Noto Naskh Arabic",sans-serif}',
   '.svx-foot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}',
   '.svx-foot .nt{flex:1 1 280px;font-size:14px;color:#6B5A3E;min-width:0}',
   '#services>.svx-coming{max-width:1200px;margin:18px auto 0;padding:0 24px;box-sizing:border-box}',
@@ -4834,7 +4849,7 @@ Midnight Praises</span>
   'html.ar .svx-row .t{direction:rtl}',
   'html.ar .svx-it.live{background:linear-gradient(270deg,rgba(142,42,34,.08),transparent 70%)}',
   '@media (min-width:761px){html.ar .svx-more{padding:0 calc(150px + 34px + 34px) 18px 6px}}',
-  '@media print{#services{background:none!important;padding:0!important}#services .svx{padding:0!important}.svx-now,.svx-card,.svx-season,.svx-foot .svx-btn,.svx-top .svx-ps{display:none!important}.svx-top{color:#000!important;margin:0 0 8px}.svx-top h2{color:#000!important;font-size:28px}.svx-eye{color:#000!important}.svx-print{display:block!important;color:#000}.svx-print table{width:100%;border-collapse:collapse;font-size:12pt}.svx-print th{text-align:start;vertical-align:top;padding:6px 10px 6px 0;border-top:1px solid #999;width:22%}.svx-print td{padding:6px 0;border-top:1px solid #999}.svx-print td div{display:flex;justify-content:space-between;gap:12px}#worship.svx-solo{padding-top:24px!important}}'
+  '@media print{#services{background:none!important;padding:0!important}#services .svx{padding:0!important}.svx-now,.svx-card,.svx-season,.svx-follow,.svx-foot .svx-btn,.svx-top .svx-ps{display:none!important}.svx-top{color:#000!important;margin:0 0 8px}.svx-top h2{color:#000!important;font-size:28px}.svx-eye{color:#000!important}.svx-print{display:block!important;color:#000}.svx-print table{width:100%;border-collapse:collapse;font-size:12pt}.svx-print th{text-align:start;vertical-align:top;padding:6px 10px 6px 0;border-top:1px solid #999;width:22%}.svx-print td{padding:6px 0;border-top:1px solid #999}.svx-print td div{display:flex;justify-content:space-between;gap:12px}#worship.svx-solo{padding-top:24px!important}}'
   ].join('\n');
   var styleEl=document.createElement('style'); styleEl.id='svx-css'; styleEl.textContent=css; document.head.appendChild(styleEl);
 
@@ -4984,7 +4999,7 @@ Midnight Praises</span>
       h+='<button type="button" class="svx-btn" data-share="'+o.i+'" data-day="'+st.sel+'">'+SHARE+'<span>'+(ar()?'ادعُ صديقًا':'Invite a friend')+'</span></button>';
       h+='<a class="svx-btn" href="#getting-here">'+PIN+(ar()?'الاتجاهات':'Directions')+'</a></div></div></li>';
     });
-    h+='</ol>'+ahead()+'</div></div>';
+    h+='</ol>'+ahead()+follow()+'</div></div>';
     h+='<div class="svx-foot"><button type="button" class="svx-btn" data-icsweek="1">'+CAL+(ar()?'أضف الأسبوع كله إلى تقويمي':'Add the whole week to my calendar')+'</button><button type="button" class="svx-btn" data-print="1">'+PRINT+(ar()?'اطبع الأسبوع':'Print this week')+'</button>';
     h+='<a class="svx-btn" href="https://www.saintmina-holmdel.org/index.php/services/calendar">'+(ar()?'تقويم الكنيسة الكامل':'Full parish calendar')+' <span aria-hidden="true">'+(ar()?'←':'→')+'</span></a>';
     var ck=CHECKED;
