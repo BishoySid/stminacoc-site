@@ -477,6 +477,12 @@ html.ar .today{text-align:right!important}
 html.ar #welcome-h{line-height:1.45!important;margin-top:10px!important}
 @media (min-width:701px){.today{max-width:760px!important}.today>div:last-child{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:start}.today>div:last-child>div{grid-column:1}.today #agpeya-line{grid-column:2;grid-row:1/5;align-self:center;margin:0!important;padding-inline-start:28px;border-inline-start:1px solid #E4D6BC;max-width:230px}}
 @media (max-width:700px){.testbar~div>[role=region]>div>div:first-child{flex-wrap:nowrap!important;align-items:flex-start!important}#live-badge{flex:none;margin-top:1px}}
+/* a soft light behind Saint Mina's halo (Bishop, Dec 30). #halo has the same box and transform as #fig, so it stays with him; only opacity moves */
+#halo{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:928/1152;z-index:4;pointer-events:none;transform-origin:50% 100%;transform:translate(0,0) scale(1.28)}
+#halo i{position:absolute;left:50.2%;top:23%;width:88%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,228,160,.95) 0,rgba(255,224,150,.95) 46%,rgba(255,208,118,.55) 55%,rgba(250,192,92,.25) 69%,rgba(243,195,100,.07) 85%,rgba(243,195,100,0) 100%);-webkit-mask-image:linear-gradient(#000 48%,transparent 65%);mask-image:linear-gradient(#000 48%,transparent 65%);opacity:.8;animation:halo-breathe 7s ease-in-out infinite alternate}
+@keyframes halo-breathe{from{opacity:.62}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#halo i{animation:none}}
+@media print,(forced-colors:active){#halo{display:none}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22;white-space:nowrap}</style>
@@ -565,6 +571,7 @@ html.ar #welcome-h{line-height:1.45!important;margin-top:10px!important}
 <img id="shadow" src="assets/mina-figure.webp" srcset="assets/mina-figure-560.webp 560w, assets/mina-figure-760.webp 760w, assets/mina-figure.webp 928w" sizes="(max-width:700px) 97vw, (max-width:1199px) 54vw, 680px" alt="" style="position:absolute;left:0;bottom:-14.79%;width:100%;height:auto;display:block;transform-origin:50% 100%;transform:translate(26.00px,14.00px) scale(1.26);filter:brightness(0) blur(6.00px);opacity:0.50;mix-blend-mode:multiply">
 <div id="sheen" style="position:absolute;inset:0;background:radial-gradient(circle at 32.00% 18.00%, rgba(255,244,214,.55), rgba(255,244,214,0) 48%);mix-blend-mode:soft-light;pointer-events:none"></div>
 </div>
+<span id="halo" aria-hidden="true"><i></i></span>
 <img id="fig" src="assets/mina-figure.webp" srcset="assets/mina-figure-560.webp 560w, assets/mina-figure-760.webp 760w, assets/mina-figure.webp 928w" sizes="(max-width:700px) 97vw, (max-width:1199px) 54vw, 680px" fetchpriority="high" alt="Saint Mina stepping out of his icon with his two kneeling camels: a young soldier saint with a golden halo and red cloak, holding a cross and raising his hand in welcome, his church in the desert behind him" style="position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;z-index:5;transform-origin:50% 100%;transform:translate(0.00px,0.00px) scale(1.28);filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));pointer-events:none">
 </div>
 <nav aria-label="Explore, right" class="ring" style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:40px;align-items:flex-start;padding-bottom:40px">
@@ -1232,6 +1239,7 @@ Midnight Praises</span>
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ids=['bg','panelbox','fig','shadow','sheen'], el={};
   for (var i=0;i<ids.length;i++){ el[ids[i]]=document.getElementById(ids[i]); if(!el[ids[i]]) return; }
+  var halo=document.getElementById('halo'); // the light behind his halo moves with him
   var mx=0,my=0,sy=0,raf=null,d=1;
   function f(n){return n.toFixed(2);}
   function draw(){
@@ -1240,6 +1248,7 @@ Midnight Praises</span>
     el.bg.style.transform='translate('+f(-mx*12*d)+'px,'+f(-my*8*d+lift*0.25*d)+'px)';
     el.panelbox.style.transform='perspective(1400px) translate('+f(mx*6*d)+'px,'+f(my*4*d+p*12)+'px) rotateY('+f(mx*5*d)+'deg) rotateX('+f(-my*4*d)+'deg) scale('+f(1-0.03*p)+')';
     el.fig.style.transform='translate('+f(mx*20*d)+'px,'+f(my*10*d-lift*0.08*d)+'px) scale('+f(1.28+0.07*p)+')';
+    if(halo) halo.style.transform=el.fig.style.transform;
     el.shadow.style.transform='translate('+f(26+20*p-mx*6*d)+'px,'+f(14+12*p-my*4*d)+'px) scale('+f(1.26+0.05*p)+')';
     el.shadow.style.filter='brightness(0) blur('+f(6+6*p)+'px)';
     el.shadow.style.opacity=f(0.5-0.12*p);
