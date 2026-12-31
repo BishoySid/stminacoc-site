@@ -472,6 +472,11 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 [style*="text-align:center"]>.tag,html.ar main section[aria-labelledby="welcome-h"]>p .tag,main section[aria-labelledby="welcome-h"]>p .tag,section[aria-labelledby="welcome-h"]>div:not(.today)>.tag{margin-left:auto!important;margin-right:auto!important}}
 #visit{padding-top:16px!important}
 @media (min-width:701px) and (max-width:1023px){#text-join [style*="text-align:center"]{flex:1 1 100%;text-align:start!important}#text-join [style*="text-align:center"] .tag{margin-left:0!important;margin-right:0!important}}
+/* refine, Dec 31: Today card in two even halves, readable in Arabic; live badge beside its text on phones */
+html.ar .today{text-align:right!important}
+html.ar #welcome-h{line-height:1.45!important;margin-top:10px!important}
+@media (min-width:701px){.today{max-width:760px!important}.today>div:last-child{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:start}.today>div:last-child>div{grid-column:1}.today #agpeya-line{grid-column:2;grid-row:1/5;align-self:center;margin:0!important;padding-inline-start:28px;border-inline-start:1px solid #E4D6BC;max-width:230px}}
+@media (max-width:700px){.testbar~div>[role=region]>div>div:first-child{flex-wrap:nowrap!important;align-items:flex-start!important}#live-badge{flex:none;margin-top:1px}}
 /* polish:end */
 </style>
 <style>.testbar{background:#F3D58A;color:#1F1A14;font:600 15px/1.4 'Source Sans 3',sans-serif;text-align:center;padding:10px 16px;border-bottom:2px solid #8E2A22}.testbar a{color:#8E2A22;white-space:nowrap}</style>
@@ -780,7 +785,7 @@ html.ar .kdx-age{line-height:1.4;gap:2px}
 <div style="background:#1E3A6E;color:#F6EFE2;border-radius:8px;padding:8px 12px;text-align:center;line-height:1.1;min-width:72px"><div id="copt-day" style="font-size:26px;font-weight:700">29</div><div id="copt-month" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Hatour</div><div id="copt-year" style="font-size:11px;opacity:.8;margin-top:2px">1743 A.M.</div></div>
 <div style="font-size:16px"><div style="font-weight:700;color:#1E3A6E">Today in the Coptic Church</div><div id="copt-season">Nativity Fast, day 14 of 43</div><div><a id="saint-link" href="https://suscopts.org/readings/">Saint of the day</a> · <a id="read-link" href="https://suscopts.org/readings/">Today's readings</a></div><div id="fast-line" style="color:#5B4A2E">Fasting today: <span id="fast-rule">see the parish calendar</span><span class="tag">Fasting rules to confirm with the clergy</span></div><div id="agpeya-line" style="margin-top:2px">Pray the hour: <a id="agpeya-link" href="https://www.agpeya.org/">the Agpeya</a></div></div>
 </div>
-<p style="margin:18px 0 0;font-size:14px;color:#6B5A3E">Icon draft<span class="tag">Final icon to be approved by the clergy</span></p>
+<p style="margin:18px 0 0;font-size:14px;color:#6B5A3E">The icon of Saint Mina on this page is a draft.<span class="tag">Final icon to be approved by the clergy</span></p>
 </section>
 
 <!-- Worship schedule + live -->
@@ -4202,7 +4207,7 @@ Midnight Praises</span>
 "Plan your first visit":"خطط لزيارتك الأولى","Watch the Liturgy live":"شاهد القداس مباشرة",
 "Today in the Coptic Church":"اليوم في الكنيسة القبطية","Saint of the day":"سنكسار اليوم","Today's readings":"قراءات اليوم",
 "Fasting today:":"الصوم اليوم:","Pray the hour:":"صلاة الساعة:","Pray the Agpeya":"صلِّ الأجبية",
-"Icon draft":"مسودة الأيقونة",
+"The icon of Saint Mina on this page is a draft.":"أيقونة مارمينا في هذه الصفحة مسودة.",
 "Weekly schedule":"المواعيد الأسبوعية",
 "Divine Liturgy six days a week, with three Liturgies every Sunday in our two churches. Times from the parish calendar; feasts and fasts can change them.":"القداس الإلهي ستة أيام في الأسبوع، وثلاثة قداسات كل أحد في كنيستينا. المواعيد من تقويم الكنيسة، وقد تتغير في الأعياد والأصوام.",
 "Sunday":"الأحد","Monday":"الاثنين","Tuesday":"الثلاثاء","Wednesday":"الأربعاء","Thursday":"الخميس","Friday":"الجمعة","Saturday":"السبت","Today":"اليوم",
@@ -4629,6 +4634,15 @@ Midnight Praises</span>
     var last=KIAHK[KIAHK.length-1]; if (n<=dn(last[3],last[4],last[5])) return false;
     return (y[1]===11 && y[2]>=12) || (y[1]===0 && y[2]<=6);
   }
+  // Which of the parish's two churches a service is in, from the descriptions of its Livestream calendar (Dec 31 2026).
+  // PL: every week. PLD: one date only, 'year-month(0-11)-day-type'. church3d.js (SMALL, SMALLD) follows the same calendar.
+  var BIG=['Big Church','الكنيسة الكبيرة'], SML=['Small Church','الكنيسة الصغيرة'];
+  var PL={lit:[0,0,SML,BIG,SML,BIG,BIG],vesp:SML,midn:SML,kiahk:SML,agp:SML,adultar:SML,nye:BIG,litny:BIG}, PLD={'2027-0-1-lit':SML};
+  function churchOf(o, weekly){ // weekly: the usual church, for a calendar entry that repeats
+    if (!weekly && PLD[ymd(o.day).join('-')+'-'+o.key]) return PLD[ymd(o.day).join('-')+'-'+o.key];
+    if (weekly && Object.keys(PLD).some(function(k){ var x=k.split('-'), n=dn(+x[0],+x[1],+x[2]); return x[3]===o.key && n>=o.day && dow(n)===dow(o.day); })) return null; // one of its dates is in the other church: say none rather than a wrong one
+    var p=o.ty.p||PL[o.key]; return o.key==='lit' ? p[dow(o.day)] : p;
+  }
   function skipped(n,key){ return SKIP.some(function(x){ return x[3]===key && dn(x[0],x[1],x[2])===n; }); }
   // weekly services the parish took off day n: the schedule keeps their row, marked "Not held", so a regular does not read a gap as a mistake
   function off(n){ return W.map(function(r,i){ return {i:i,day:n,s:r[1],e:r[2],ty:TY[r[3]],key:r[3],rule:r[4]}; }).filter(function(o){ return W[o.i][0]===dow(n) && skipped(n,o.key) && !(o.rule==='k'&&!inKiahk(n)) && !(o.rule==='n'&&inKiahk(n)); }); }
@@ -4747,7 +4761,7 @@ Midnight Praises</span>
       'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
       'BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
     list.forEach(function(o0){ seasonal(o0).forEach(function(v){
-      var o=v.o, d=v.day, sum=o.ty.n[0]+(o.ty.p?' ('+o.ty.p[0]+')':''), note=o.rule==='k'?'\nHeld during Kiahk (Dec 12 to Jan 6).':o.rule==='n'?'\nNot held during Kiahk (Dec 12 to Jan 6).':'';
+      var o=v.o, d=v.day, pc=churchOf(o,!!v.rr), sum=o.ty.n[0]+(pc?' ('+pc[0]+')':''), note=o.rule==='k'?'\nHeld during Kiahk (Dec 12 to Jan 6).':o.rule==='n'?'\nNot held during Kiahk (Dec 12 to Jan 6).':'';
       L2.push('BEGIN:VEVENT','UID:svx-'+o.key+'-'+o.i+'-'+stamp(d,o.s)+'@stminacoc.com','DTSTAMP:'+u,'DTSTART;TZID=America/New_York:'+stamp(d,o.s),'DTEND;TZID=America/New_York:'+stamp(d,o.e)); if (v.rr) L2.push(v.rr);
       if (v.ex && v.ex.length) L2.push('EXDATE;TZID=America/New_York:'+v.ex.join(','));
       L2.push('SUMMARY:'+icsEsc(sum+' · Saint Mina'),'LOCATION:'+icsEsc(ADDR),'DESCRIPTION:'+icsEsc(o.ty.d[0]+(o.ty.live?'\nWatch live: '+YTL:'')+note+'\nTimes can change for feasts and fasts; see the parish calendar.'),'END:VEVENT');
@@ -4837,6 +4851,8 @@ Midnight Praises</span>
   '.svx-btn.done{background:#F3E6C8;border-color:#8A6214}',
   '.svx-season{display:flex;gap:10px;align-items:center;color:#F3D58A;font-size:15px;margin:-8px 0 18px}',
   '.svx-season b{color:#fff;font-weight:600}',
+  '.svx-notes{flex:1 1 100%}.svx-notes:empty{display:none}.svx-notes .svx-season{margin:0 0 10px;line-height:1.45}.svx-notes .svx-season:last-child{margin-bottom:0}',
+  '@media (min-width:900px){.svx-top{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;gap:18px 48px;align-items:start}.svx-now{grid-column:2;grid-row:1/3;align-self:center}.svx-notes{grid-column:1;grid-row:2}.svx-notes:empty+*{margin:0}}',
   '.svx-card{background:#FBF7EF;border:1px solid #E4D6BC;border-radius:18px;box-shadow:0 18px 40px rgba(20,38,74,.16);overflow:hidden}',
   '.svx-tabs{grid-column:2/9;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}','.svx-days{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr)) 44px;border-bottom:1px solid #E4D6BC;background:#F6EFE2}',
   '.svx-wk{font:inherit;border:0;background:none;cursor:pointer;color:#8A6214;font-size:26px;line-height:1}.svx-wk:disabled{opacity:.25;cursor:default}.svx-wk:hover:not(:disabled){color:#8E2A22}',
@@ -4919,6 +4935,7 @@ Midnight Praises</span>
    ' .svx{padding:40px 14px 0}',
   ' .svx-top h2{font-size:36px}.svx-ps{font-size:19px}',
   ' .svx-now{flex:1 1 100%}',
+  ' .svx-top{row-gap:18px;margin-bottom:18px}',
   ' .svx-days{grid-template-columns:28px repeat(7,minmax(0,1fr)) 28px}',
   ' .svx-day{padding:12px 0 8px}.svx-day .dw{font-size:11px;letter-spacing:.04em}.svx-day .dd{font-size:24px;width:36px;height:36px}.svx-day .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
   ' .svx-body{padding:18px 14px 20px}',
@@ -4934,6 +4951,7 @@ Midnight Praises</span>
   '@media (prefers-reduced-motion:reduce){.svx-pulse{animation:none}.svx-row .chev{transition:none}}',
   'html.ar .svx-eye,html.ar .svx-day .dw,html.ar .svx-now .k,html.ar .svx-now .th .tk{letter-spacing:0;font-size:15px}',
   'html.ar .svx-top h2,html.ar .svx-dh h3,html.ar .svx-now .n{font-family:"Amiri","Cormorant Garamond",serif}',
+  'html.ar .svx-now .n{line-height:1.4;margin:0}',
   'html.ar .svx-ps{font-family:"Amiri",serif;font-style:normal}',
   'html.ar .svx-wk{transform:scaleX(-1)}',
   'html.ar .svx-row .t{direction:rtl}',
@@ -4990,7 +5008,7 @@ Midnight Praises</span>
       var o=x.live[0], more=x.live.length-1;
       h+='<div class="k"><span class="svx-pulse" aria-hidden="true"></span>'+(prayer(o)?(ar()?'نصلّي الآن':'Praying now'):(ar()?'يُقام الآن':'Happening now'))+'</div>';
       h+='<div class="n">'+esc(tx(o.ty.n))+'</div>';
-      h+='<div class="w">'+(o.ty.p?esc(tx(o.ty.p))+' · ':'')+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b>'+(more>0?(ar()?' · '+(more===1?'وخدمة أخرى':more===2?'وخدمتان أخريان':'و'+more+' خدمات أخرى'):' · and '+more+' more'):'')+'</div>';
+      h+='<div class="w">'+(churchOf(o)?esc(tx(churchOf(o)))+' · ':'')+(ar()?'حتى ':'until ')+'<b>'+tm(o.e)+'</b>'+(more>0?(ar()?' · '+(more===1?'وخدمة أخرى':more===2?'وخدمتان أخريان':'و'+more+' خدمات أخرى'):' · and '+more+' more'):'')+'</div>';
       h+='<div class="acts">'+(o.ty.live?'<a class="svx-btn gold" href="'+YTL+'">'+PLAY+(ar()?'شاهد مباشرة':'Watch live')+'</a>':'')+'<a class="svx-btn ghost" href="#getting-here">'+PIN+(ar()?'كيف تصل إلينا':'Find us')+'</a></div>';
       if (x.next){ // what comes after the service that is live now
         var t=x.next;
@@ -5005,7 +5023,7 @@ Midnight Praises</span>
       var n=x.next, delta=n.day*1440+n.s-x.t;
       h+='<div class="k">'+(ar()?'الخدمة التالية':'Next at Saint Mina')+'</div>';
       h+='<div class="n">'+esc(tx(n.ty.n))+'</div>';
-      h+='<div class="w"><b>'+whenAt(n)+'</b>'+(n.ty.p?' · '+esc(tx(n.ty.p)):'')+' · <span class="svx-cd">'+until(delta)+'</span></div>';
+      h+='<div class="w"><b>'+whenAt(n)+'</b>'+(churchOf(n)?' · '+esc(tx(churchOf(n))):'')+' · <span class="svx-cd">'+until(delta)+'</span></div>';
       h+='<div class="acts"><button type="button" class="svx-btn gold" data-ics="'+n.i+'" data-day="'+n.day+'">'+CAL+(ar()?'أضف إلى تقويمي':'Add to my calendar')+'</button><button type="button" class="svx-btn ghost" data-goto="'+n.day+'" data-open="'+n.i+'">'+(ar()?'التفاصيل':'Details')+'</button></div>';
     }
     return h;
@@ -5047,12 +5065,12 @@ Midnight Praises</span>
     var h='<div class="svx-top"><div><div class="svx-eye">'+esc(weekLabel(st.week,rel))+'</div>';
     h+='<h2 id="svx-h">'+(ar()?'مواعيد الصلوات والاجتماعات':'Services and meetings')+'</h2>';
     h+='<p class="svx-ps">'+(ar()?'«فرحت بالقائلين لي: إلى بيت الرب نذهب»<span>مزمور 122: 1</span>':'“I was glad when they said unto me, Let us go into the house of the Lord.”<span>Psalm 122:1</span>')+'</p></div>';
-    h+='<div class="svx-now" role="status" aria-live="polite">'+nowCard()+'</div></div>';
+    h+='<div class="svx-now" role="status" aria-live="polite">'+nowCard()+'</div><div class="svx-notes">';
     if (inKiahk(st.week) || inKiahk(st.week+6)) h+='<div class="svx-season">'+icon('lamp','#F3D58A')+'<span>'+(ar()?'<b>شهر كيهك:</b> تسبحة كيهك مساء الثلاثاء والخميس، وسهرة السبت حتى 11 مساءً.':'<b>The month of Kiahk:</b> Kiahk Praises on Tuesday and Thursday evenings, and a vigil every Saturday until 11 PM.')+SKIP.filter(function(x){ var n=dn(x[0],x[1],x[2]); return x[3]==='kiahk' && n>=st.week && n<st.week+7; }).map(function(x){ var d=longDate(dn(x[0],x[1],x[2])); return ar()?' لا توجد تسبحة كيهك يوم '+d+'.':' No Praises on '+d+'.'; }).join('')+'</span></div>';
     // a weekly service left out this week is said once above the days, until its time has passed
     var gone=[]; for (var g=0;g<7;g++) off(st.week+g).forEach(function(o){ if (o.key!=='kiahk' && o.day*1440+o.e>N.t) gone.push(o); });
     if (gone.length) h+='<div class="svx-season svx-change">'+icon('star','#F3D58A')+'<span><b>'+(ar()?'تغيير هذا الأسبوع:':'Change this week:')+'</b> '+gone.map(function(o){ return ar()?'لا يُقام '+esc(tx(o.ty.n))+' '+tm(o.s)+' يوم '+esc(longDate(o.day))+'.':'no '+tm(o.s)+' '+esc(tx(o.ty.n))+' on '+esc(longDate(o.day))+'.'; }).join(' ')+gone.map(vigil).filter(function(v){ return v && v.day*1440+v.e>N.t; }).map(function(v){ return ar()?' تُقام '+esc(tx(v.ty.n))+' يوم '+esc(longDate(v.day))+'، '+tm(v.s)+'.':' The '+esc(tx(v.ty.n))+' is on '+esc(longDate(v.day))+', at '+tm(v.s)+'.'; }).join('')+'</span></div>';
-    h+='<div class="svx-card"><div class="svx-days">';
+    h+='</div></div><div class="svx-card"><div class="svx-days">';
     h+='<button type="button" class="svx-wk" data-wk="-1" aria-label="'+(ar()?'الأسبوع السابق':'Previous week')+'"'+(rel<=-1?' disabled':'')+'>‹</button><div class="svx-tabs" role="tablist" aria-label="'+(ar()?'أيام الأسبوع':'Days of the week')+'">';
     for (var k=0;k<7;k++){
       var n=st.week+k, d=ymd(n), sel=n===st.sel, isT=n===N.day;
@@ -5077,7 +5095,7 @@ Midnight Praises</span>
         return;
       }
       var a=st.sel*1440+o.s, b=st.sel*1440+o.e, isLive=T>=a&&T<b&&!unsure(o), past=T>=b, soon=!unsure(o)&&!isLive&&a>T&&a-T<=90, open=st.open===o.i, id='svx-m'+o.i;
-      var sub=[]; if (o.ty.p) sub.push(tx(o.ty.p)); if (o.ty.s) sub.push(tx(o.ty.s)); if (o.ty.a) sub.push(tx(o.ty.a));
+      var sub=[]; if (churchOf(o)) sub.push(tx(churchOf(o))); if (o.ty.s) sub.push(tx(o.ty.s)); if (o.ty.a) sub.push(tx(o.ty.a));
       h+='<li class="svx-it'+(isLive?' live':'')+(past?' past':'')+'"><button type="button" class="svx-row" aria-expanded="'+open+'" aria-controls="'+id+'" data-tog="'+o.i+'">';
       h+='<span class="t">'+tm(o.s)+'<small>'+(ar()?'حتى ':'to ')+tm(o.e)+'</small></span>'+icon(o.ty.g,COL[o.ty.c]);
       h+='<span><span class="nm">'+esc(tx(o.ty.n))+(isLive?'<span class="svx-badge"><span class="svx-pulse" aria-hidden="true" style="width:7px;height:7px;background:#fff"></span>'+(ar()?'الآن':'Now')+'</span>':'')+(soon?'<span class="svx-badge soon">'+(ar()?'قريبًا':'Soon')+'</span>':'')+(o.ty.live&&!isLive&&!past&&!unsure(o)?'<span class="svx-badge str">'+(ar()?'بث مباشر':'Streamed')+'</span>':'')+'</span>'+(sub.length?'<span class="sub">'+esc(sub.join(' · '))+'</span>':'')+'</span><span class="chev">'+CHEV+'</span></button>';
@@ -5096,7 +5114,7 @@ Midnight Praises</span>
     h+='<span class="nt">'+(ar()?'المواعيد بتوقيت هولمدل، روجعت على تقويم الكنيسة في '+ck[2]+' '+tx(MON[ck[1]])+'. قد تتغير في الأعياد والأصوام.':'Holmdel time, checked against the parish calendar on '+tx(MON[ck[1]])+' '+ck[2]+'. Feasts and fasts can change them.')+'</span></div>';
     // print: the whole week as a plain table
     h+='<div class="svx-print"><table>';
-    for (var p=0;p<7;p++){ var pn=st.week+p, pl=on(pn); h+='<tr><th>'+esc(longDate(pn))+'</th><td>'+(feast(pn)?'<div><b>'+esc(tx(feast(pn).n))+'</b><span>'+(ar()?'يُعلن موعد القداس، والمواعيد أدناه قد تتغير':'Liturgy time to be posted; times below may change')+'</span></div>':'')+(pl.length?pl.map(function(o){ return '<div><span>'+esc(tx(o.ty.n))+(o.ty.p?' ('+esc(tx(o.ty.p))+')':'')+(o.s<180?' ('+esc(nightDate(pn))+')':'')+'</span><span>'+span(o.s,o.e)+'</span></div>'; }).join(''):off(pn).length?'':'—')+off(pn).map(function(o){ return '<div><span><s>'+esc(tx(o.ty.n))+'</s></span><span>'+tm(o.s)+' · '+(ar()?'لا يُقام هذا اليوم':'not held this day')+'</span></div>'; }).join('')+'</td></tr>'; }
+    for (var p=0;p<7;p++){ var pn=st.week+p, pl=on(pn); h+='<tr><th>'+esc(longDate(pn))+'</th><td>'+(feast(pn)?'<div><b>'+esc(tx(feast(pn).n))+'</b><span>'+(ar()?'يُعلن موعد القداس، والمواعيد أدناه قد تتغير':'Liturgy time to be posted; times below may change')+'</span></div>':'')+(pl.length?pl.map(function(o){ return '<div><span>'+esc(tx(o.ty.n))+(churchOf(o)?' ('+esc(tx(churchOf(o)))+')':'')+(o.s<180?' ('+esc(nightDate(pn))+')':'')+'</span><span>'+span(o.s,o.e)+'</span></div>'; }).join(''):off(pn).length?'':'—')+off(pn).map(function(o){ return '<div><span><s>'+esc(tx(o.ty.n))+'</s></span><span>'+tm(o.s)+' · '+(ar()?'لا يُقام هذا اليوم':'not held this day')+'</span></div>'; }).join('')+'</td></tr>'; }
     h+='</table></div>';
     var focusSel = root.contains(document.activeElement) ? document.activeElement.getAttribute('data-day') || document.activeElement.getAttribute('data-tog') || document.activeElement.getAttribute('data-cat') || document.activeElement.getAttribute('data-wk') : null, fattr = focusSel==null?null:(document.activeElement.hasAttribute('data-day')&&document.activeElement.getAttribute('role')==='tab'?'data-day':document.activeElement.hasAttribute('data-tog')?'data-tog':document.activeElement.hasAttribute('data-cat')?'data-cat':'data-wk');
     root.innerHTML=h;
