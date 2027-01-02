@@ -6919,7 +6919,8 @@ Midnight Praises</span>
 </script>
 <script>
 (function(){ // together:start  (praying the Agpeya together: see test-site/together/ and tools/together.js)
-  // Shows how many people are praying right now and invites the visitor to join them, or to pray quietly and not be counted.
+  // Shows how many people are praying right now and invites the visitor to join them, or to pray on their own and not be counted.
+  // The people praying are a circle of lights, one light each; the visitor's own place waits at the bottom of the circle.
   // Nobody is counted until they choose to join. Only a number is shared: no names, no accounts.
   // Live counts need CFG (the Supabase project's address and its public key, set up with together/supabase.sql).
   // Until then nothing shows, except at ?together=preview, which uses sample numbers and says so.
@@ -6928,7 +6929,7 @@ Midnight Praises</span>
   if (window.__together || (!PREVIEW && !CFG.url)) return; window.__together=true;
 
   var BEAT=45000, IDLE=45*60000, KEY='agpeya-together';
-  var data=null, choice=null, room=null, bar=null, inRoom=false, counted=false, touched=Date.now(), seq=0;
+  var data=null, choice=null, room=null, bar=null, box=null, asked=false, askT=0, back=null, inRoom=false, counted=false, touched=Date.now(), seq=0;
   try { if (!PREVIEW) choice=(JSON.parse(localStorage.getItem(KEY)||'{}')).choice||null; } catch(e) {}
 
   // a random number for this device, new every day
@@ -6944,7 +6945,7 @@ Midnight Praises</span>
 
   function send(state){
     var n=++seq;
-    if (PREVIEW){ data={now:4+(state==='praying'?1:0), today:17+(state==='praying'?1:0)}; paint(); return; }
+    if (PREVIEW){ data={now:8+(state==='praying'?1:0), today:17+(state==='praying'?1:0), leader:true}; paint(); return; }
     var body={p_state:state}; if (state!=='look') body.p_id=myId();
     fetch(CFG.url+'/rest/v1/rpc/pray_together',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:CFG.key},body:JSON.stringify(body)})
       .then(function(r){ if (!r.ok) throw 0; return r.json(); })
@@ -6964,49 +6965,90 @@ Midnight Praises</span>
   function dig(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function ppl(n){ return n===1?'1 person':n+' people'; }
   function others(n){ return n===1?'1 other person':n+' others'; }
+  // mine: this visitor is one of the lights. o: everyone else.
+  function parts(){ var d=data||{now:0,today:0}, m=counted?1:0; return {o:Math.max(0,d.now-m), t:Math.max(0,d.today-m)}; }
   function say(ar){
-    var d=data||{now:0,today:0}, mine=counted?1:0, o=Math.max(0,d.now-mine), t=Math.max(0,d.today-mine);
-    if (choice==='join') return ar ? (o?'أنت تصلّي مع الجماعة. عدد المصلّين الآن: '+dig(o+1):'أنت تصلّي الآن، ومن يأتي بعدك لن يصلّي وحده.')
-                                   : (o?'You and '+others(o)+' are praying now.':'You are praying now. The next to come will not be alone.');
-    if (choice==='quiet') return ar ? 'تصلّي في الخفاء، ولا يُحسب حضورك.'+(o?' عدد المصلّين الآن: '+dig(o):'')
-                                    : 'You are praying quietly, not counted.'+(o?' '+(o===1?'1 person is':o+' people are')+' praying now.':'');
-    if (o) return ar ? 'عدد المصلّين الآن: '+dig(o)+'. هل تنضم إليهم؟' : ppl(o)+(o===1?' is':' are')+' praying now. Will you join them?';
-    if (t) return ar ? 'عدد من صلّوا هنا اليوم: '+dig(t)+'. هل تصلّي معنا؟' : ppl(t)+' prayed here today. Will you join them?';
-    return ar ? 'كن أول من يصلّي معنا اليوم.' : 'Be the first to pray with us today.';
+    var p=parts(), o=p.o, t=p.t;
+    if (choice==='join') return ar ? (o?'أنت في دائرة الصلاة. عدد المصلّين الآن: '+dig(o+1):'أنت أول نور في الدائرة، ومن يأتي بعدك لن يصلّي وحده.')
+                                   : (o?'You are in the circle with '+others(o)+'.':'You are the first light in the circle. The next to come will not be alone.');
+    if (choice==='own') return ar ? 'تصلّي بمفردك.'+(o?' عدد المصلّين في الدائرة: '+dig(o):'')
+                                  : 'You are praying on your own.'+(o?' '+(o===1?'1 person is':o+' people are')+' in the circle.':'');
+    if (o) return ar ? 'عدد المصلّين الآن: '+dig(o) : ppl(o)+(o===1?' is':' are')+' praying now.';
+    if (t) return ar ? 'عدد من صلّوا هنا اليوم: '+dig(t) : ppl(t)+' prayed here today.';
+    return ar ? 'كن أول نور في الدائرة اليوم.' : 'Be the first light in the circle today.';
   }
 
-  // ---- inside the prayer room ----
-  function candles(){
-    var n=Math.min(7, data?data.now:0), h='';
-    for (var i=0;i<n;i++) h+='<i'+(counted && i===0?' class="me"':'')+' style="animation-delay:-'+(i*.7).toFixed(1)+'s"></i>';
-    return h;
+  // ---- the circle of lights ----
+  // One light for each person. The visitor's place is at the bottom; the leader, when there is one, is at the top.
+  function ring(big,ar){
+    var p=parts(), lead=!!(data&&data.leader&&p.o), o=Math.min(58,p.o-(lead?1:0)), n=Math.max(12, 2*Math.ceil((o+2)/2)), free=[], on={}, i, h='';
+    for (i=1;i<n;i++) if (i!==n/2 && !(lead && i===0)) free.push(i); if (!lead) free.unshift(0);
+    for (i=0;i<o;i++) on[free[Math.floor((i+.5)*free.length/o)]]=1;
+    var R=96, rad=Math.max(3.4,Math.min(7.5,200/n));
+    for (i=0;i<n;i++){
+      var a=-Math.PI/2+i/n*2*Math.PI, x=(130+R*Math.cos(a)).toFixed(1), y=(130+R*Math.sin(a)).toFixed(1), at='cx="'+x+'" cy="'+y+'"';
+      if (i===n/2) h+=counted ? '<circle class="gw" '+at+' r="22"/><circle class="me" '+at+' r="'+(big?11:20)+'"/>' : '<circle class="place" '+at+' r="'+(big?11:18)+'"/>';
+      else if (i===0 && lead) h+='<circle class="gw" '+at+' r="24"/><circle class="ld" '+at+' r="'+(big?14:20)+'"/>'+(big?'<path class="lc" d="M'+x+' '+(y-8)+'v16M'+(x-6)+' '+(y-2)+'h12"/>':'');
+      else if (on[i]) h+='<circle class="gw" '+at+' r="'+(rad*2.3).toFixed(1)+'"/><circle class="on" '+at+' r="'+(big?rad:rad*1.9).toFixed(1)+'" style="animation-delay:-'+(i*1.37%4).toFixed(2)+'s"/>';
+      else if (big) h+='<circle class="off" '+at+' r="2.6"/>';
+    }
+    return '<svg viewBox="0 0 260 260" aria-hidden="true"><circle class="tr" cx="130" cy="130" r="'+R+'"/>'+h+
+      (big?'<text x="130" y="134" text-anchor="middle" class="nb">'+(ar?dig(data?data.now:0):(data?data.now:0))+'</text><text x="130" y="157" text-anchor="middle" class="nl">'+(ar?'يصلّون الآن':'praying now')+'</text>':'')+'</svg>';
   }
+  function btn(act,en,arT,ar,main){ return '<button type="button" class="agp-btn'+(main?' tg-main':'')+'" data-tg="'+act+'">'+(ar?arT:en)+'</button>'; }
   function paint(){
     if (bar){
-      var ar=roomAr(), b=function(act,en,arT,main){ return '<button type="button" class="agp-btn'+(main?' tg-main':'')+'" data-tg="'+act+'">'+(ar?arT:en)+'</button>'; };
-      var key=[ar,choice,counted,data&&data.now,data&&data.today].join();
+      var ar=roomAr(), key=[ar,choice,counted,data&&data.now,data&&data.today,data&&data.leader].join();
       if (bar._k!==key){
-        var had=bar.contains(document.activeElement);
-        bar._k=key; bar.hidden=!data; bar.classList.toggle('chosen',!!choice); bar.lang=ar?'ar':'en'; bar.dir=ar?'rtl':'ltr';
-        bar.querySelector('.tg-c').innerHTML=candles();
+        bar._k=key; bar.hidden=!data; bar.lang=box.lang=ar?'ar':'en'; bar.dir=box.dir=ar?'rtl':'ltr';
+        bar.querySelector('.tg-c').innerHTML=ring(false,ar);
         bar.querySelector('.tg-t').textContent=say(ar);
-        bar.querySelector('.tg-n').textContent=(PREVIEW?(ar?'أرقام تجريبية. ':'Sample numbers. '):'')+(choice?'':(ar?'يظهر العدد فقط، بدون أسماء.':'Only the number is shown, never your name.'));
-        bar.querySelector('.tg-b').innerHTML = choice==='join' ? b('quiet','Pray quietly','أصلّي في الخفاء') : choice==='quiet' ? b('join','Join in prayer','أنضم للصلاة')
-          : b('join','Join in prayer','أنضم للصلاة',true)+b('quiet','Pray quietly','أصلّي في الخفاء');
-        if (had){ var f=bar.querySelector('button'); if (f) f.focus({preventScroll:true}); }
-        fit();
+        bar.querySelector('.tg-n').textContent=PREVIEW?(ar?'أرقام تجريبية.':'Sample numbers.'):'';
+        bar.querySelector('.tg-b').innerHTML=choice?btn('see','The circle','الدائرة',ar):btn('see','Join the circle','انضم إلى الدائرة',ar,true);
+        circle(ar); fit();
       }
+      if (!data && !box.hidden) shut();
     }
     home();
   }
+  function circle(ar){
+    var p=parts(), lead=data&&data.leader&&p.o, had=box.contains(document.activeElement) && document.activeElement.getAttribute('data-tg');
+    var ask=choice==='join'?(p.o?(ar?'نورك مضيء مع الباقين.':'Your light is burning with the others.'):(ar?'نورك هو الأول.':'Yours is the first light.'))
+      :p.o?(ar?'لك مكان في الدائرة. هل تنضم إليهم؟':'There is a place for you. Will you join them?')
+      :p.t?(ar?'عدد من صلّوا هنا اليوم: '+dig(p.t)+'. هل تبدأ أنت هذه الصلاة؟':ppl(p.t)+' prayed here today. Will you begin this prayer?')
+      :(ar?'كن أول نور في الدائرة اليوم.':'Be the first light in the circle today.');
+    box.querySelector('.tg-card').innerHTML='<button type="button" class="tg-x" data-tg="shut" aria-label="'+(ar?'إغلاق':'Close')+'">×</button>'+
+      '<h2 id="tg-h">'+(ar?'دائرة الصلاة':'The circle of prayer')+'</h2><div class="tg-ring">'+ring(true,ar)+'</div>'+
+      '<p class="tg-key">'+(lead?'<span><b class="l"></b>'+(ar?'قائد الصلاة':'Leading')+'</span>':'')+'<span><b class="o"></b>'+(ar?'المصلّون':'Praying')+'</span><span><b class="'+(counted?'m':'p')+'"></b>'+(counted?(ar?'أنت':'You'):(ar?'مكانك':'Your place'))+'</span></p>'+
+      '<p class="tg-ask">'+ask+'</p>'+
+      '<div class="tg-acts">'+(choice==='join'?btn('shut','Continue the prayer','أكمل الصلاة',ar,true)+btn('own','Pray on your own','أصلّي بمفردي',ar)
+        :btn('join','Join the circle','انضم إلى الدائرة',ar,true)+btn('own','Pray on your own','أصلّي بمفردي',ar))+'</div>'+
+      '<p class="tg-fine">'+(ar?'يظهر العدد فقط، بدون أسماء. ومن يصلّي بمفرده لا يُحسب.':'Only the number is shown, never names. If you pray on your own, you are not counted.')+'</p>'+
+      (PREVIEW?'<p class="tg-samp">'+(ar?'<b>معاينة بأرقام تجريبية.</b> صلاة '+next(1)+' القادمة معًا، يقودها من تعيّنه الكنيسة. الصوت لم يُوصَل بعد.'
+        :'<b>Preview with sample numbers.</b> Next prayer together: '+next(0)+', led by someone the church chooses. Voice is not connected yet.')+'</p>':'');
+    if (had){ var f=box.querySelector('[data-tg="'+had+'"]')||box.querySelector('.tg-main'); if (f) f.focus({preventScroll:true}); }
+  }
+  // the next hour of prayer at its customary time (sunset and bedtime are approximate; the church will set the real times)
+  function next(a){
+    var T=[[6,'Prime','باكر','6:00 AM'],[9,'Terce','الساعة الثالثة','9:00 AM'],[12,'Sext','الساعة السادسة','12:00 noon'],[15,'the Ninth hour','الساعة التاسعة','3:00 PM'],[17,'Vespers','الغروب','5:00 PM'],[21,'Compline','النوم','9:00 PM'],[24,'Midnight','نصف الليل','12:00 midnight']];
+    var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date());
+    for (var i=0;i<T.length;i++) if (T[i][0]>h) return a?T[i][2]+' ('+dig(T[i][0]%12||12)+(T[i][0]<12||T[i][0]===24?' ص':' م')+')':T[i][1]+' at '+T[i][3];
+  }
+  function others2(on){ [].forEach.call(room.children,function(c){ if (c!==box) c.inert=on; }); }
+  function show(){ if (!data || !box.hidden) return; asked=true; back=document.activeElement; box.hidden=false; others2(true); var f=box.querySelector('.tg-main'); if (f) f.focus({preventScroll:true}); }
+  function shut(){ if (box.hidden) return; box.hidden=true; others2(false); var f=back&&back.isConnected&&back!==document.body?back:room.querySelector('.agp-pgR .agp-in'); if (f) f.focus({preventScroll:true}); }
+
   // the room measures its header when the window changes size: tell it only when our line changed the height
-  var lastH=0;
+  var lastH=0, shutT=0;
   function fit(){ if (!inRoom) return; var h=bar.parentNode.offsetHeight; if (h!==lastH){ lastH=h; window.dispatchEvent(new Event('resize')); } }
   function pick(e){
-    var t=e.target.closest('[data-tg]'); if (!t) return;
-    if (t.dataset.tg==='join'){ keep('join'); touched=Date.now(); beat(); }
-    else { keep('quiet'); counted=false; send('forget'); }
-    paint();
+    if (e.target===box){ shut(); return; }
+    var t=e.target.closest('[data-tg]'); if (!t) return; var a=t.dataset.tg;
+    clearTimeout(shutT);
+    if (a==='see') show();
+    else if (a==='shut') shut();
+    else if (a==='join'){ keep('join'); touched=Date.now(); beat(); paint(); shutT=setTimeout(shut,2600); } // long enough to see one's own light among the others
+    else if (a==='own'){ keep('own'); counted=false; send('forget'); paint(); shut(); }
   }
   function enter(r){
     room=r;
@@ -7015,12 +7057,24 @@ Midnight Praises</span>
       bar.innerHTML='<span class="tg-c" aria-hidden="true"></span><span class="tg-w"><span class="tg-t" role="status"></span> <span class="tg-n"></span></span><span class="tg-b"></span>';
       bar.addEventListener('click',pick);
       r.querySelector('.agp-head').appendChild(bar);
+      box=document.createElement('div'); box.className='tg-box'; box.hidden=true; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-labelledby','tg-h');
+      box.innerHTML='<div class="tg-card"></div>'; box.addEventListener('click',pick); r.appendChild(box);
+      // while the circle is open, Escape and Tab belong to it, not to the room behind it
+      window.addEventListener('keydown',function(e){
+        if (box.hidden || !inRoom) return;
+        if (e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); shut(); }
+        else if (e.key==='Tab'){ e.stopImmediatePropagation(); var f=box.querySelectorAll('button'), i=[].indexOf.call(f,document.activeElement), L=f.length-1;
+          if (e.shiftKey ? i<=0 : i<0||i===L){ e.preventDefault(); f[e.shiftKey?L:0].focus(); } }
+      },true);
       r.addEventListener('click',function(e){ if (e.target.closest('[data-l]')) setTimeout(paint,0); });
       ['pointerdown','keydown','scroll','wheel'].forEach(function(k){ r.addEventListener(k,function(){ touched=Date.now(); },{capture:true,passive:true}); });
     }
     var sync=function(){
-      var now=r.classList.contains('open'); if (now===inRoom) return; inRoom=now;
-      if (now){ touched=Date.now(); lastH=0; bar._k=null; beat(); paint(); } else { leave(); paint(); }
+      var now=r.classList.contains('open');
+      // the invitation waits until the book has opened
+      if (now && !choice && !asked && r.classList.contains('isopen')){ asked=true; askT=setTimeout(function(){ if (inRoom && !choice) show(); },1700); }
+      if (now===inRoom) return; inRoom=now;
+      if (now){ touched=Date.now(); lastH=0; bar._k=null; beat(); paint(); } else { clearTimeout(askT); clearTimeout(shutT); asked=false; if (!box.hidden){ box.hidden=true; others2(false); } leave(); paint(); }
     };
     new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['class']}); sync();
   }
@@ -7030,26 +7084,34 @@ Midnight Praises</span>
     var ms=document.querySelector('#top .agp-entry .hx-ms'); if (!ms) return;
     var s=ms.parentNode.querySelector('.tg-home'); if (!s){ s=document.createElement('span'); s.className='tg-home skip-ar'; ms.parentNode.insertBefore(s, ms.nextSibling); }
     var ar=pageAr(), n=data?data.now:0, t=data?data.today:0;
-    var w = n ? (ar?'عدد المصلّين الآن: '+dig(n)+'. انضم إليهم':ppl(n)+(n===1?' is':' are')+' praying now. Join them') : t ? (ar?'عدد من صلّوا هنا اليوم: '+dig(t):ppl(t)+' prayed here today') : '';
+    var w = n ? (ar?'عدد المصلّين الآن: '+dig(n)+'. انضم إلى الدائرة':ppl(n)+(n===1?' is':' are')+' praying now. Join the circle') : t ? (ar?'عدد من صلّوا هنا اليوم: '+dig(t):ppl(t)+' prayed here today') : '';
     if (w && PREVIEW) w+=ar?' (رقم تجريبي)':' (sample)';
     if (s.textContent!==w) s.textContent=w; s.hidden=!w; s.classList.toggle('live',!!n);
   }
 
   var css=document.createElement('style'); css.textContent=[
     '.tg{display:flex;align-items:center;justify-content:center;gap:8px 14px;padding:0 18px 12px;color:#F3E9D6;font:400 15px/1.35 "Source Sans 3",sans-serif}.tg[hidden],.tg-home[hidden]{display:none!important}',
-    '.tg-c{display:flex;gap:5px;align-items:flex-end;flex:none;padding-top:10px}.tg-c:empty{display:none}',
-    '.tg-c i{position:relative;width:5px;height:13px;border-radius:1.5px;background:linear-gradient(90deg,#CDBB92,#FBF4E2 45%,#B9A67C)}',
-    '.tg-c i:before{content:"";position:absolute;left:-1px;bottom:13px;width:7px;height:11px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 72%,#fff 0,#FFE9A0 30%,#FFB43C 62%,rgba(255,120,30,0) 100%);transform-origin:50% 100%;animation:inherit;animation-name:tgF;box-shadow:0 0 9px 2px rgba(255,180,80,.35)}',
-    '.tg-c i{animation:tgN 2.8s ease-in-out infinite}.tg-c i.me{height:18px}.tg-c i.me:before{bottom:18px}',
-    '@keyframes tgN{from,to{opacity:1}}@keyframes tgF{0%,100%{transform:scale(1) rotate(-2deg)}40%{transform:scale(.93,1.07) rotate(2deg)}70%{transform:scale(1.04,.95)}}',
+    '.tg-c{flex:none;width:44px;height:44px}.tg svg,.tg-ring svg{display:block;width:100%;height:100%;overflow:visible}',
+    '.tg .tr,.tg-box .tr{fill:none;stroke:rgba(201,154,59,.35);stroke-width:1.5}.tg .tr{stroke-width:4}.tg .gw,.tg-box .gw{fill:rgba(255,178,70,.2)}.tg .on,.tg-box .on{fill:#FFC65C}.tg-box .on{animation:tgG 4s ease-in-out infinite}.tg-box .off{fill:rgba(201,154,59,.4)}',
+    '.tg .me,.tg-box .me{fill:#FFFDF4;stroke:#FFC65C;stroke-width:3}.tg .ld,.tg-box .ld{fill:#A8322A;stroke:#F3D58A;stroke-width:2.5}.tg-box .lc{stroke:#F7E6B8;stroke-width:2.4;stroke-linecap:round;fill:none}.tg .place,.tg-box .place{fill:rgba(20,14,9,.7);stroke:#F3E2BC;stroke-width:2.4;stroke-dasharray:4 4}.tg .place{stroke-width:5;stroke-dasharray:9 7}',
+    '.tg-box .place{animation:tgP 2.4s ease-in-out infinite}.tg-box .me{transform-box:fill-box;transform-origin:center;animation:tgM .9s cubic-bezier(.2,.9,.3,1.3) both}@keyframes tgM{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}@keyframes tgG{0%,100%{opacity:1}50%{opacity:.78}}@keyframes tgP{0%,100%{stroke-opacity:1}50%{stroke-opacity:.45}}',
+    '.tg-box{position:absolute;inset:0;z-index:20;display:flex;overflow-y:auto;padding:14px;background:rgba(6,4,3,.72);animation:agpIn .5s ease both}.tg-box[hidden]{display:none}',
+    '.tg-card{position:relative;margin:auto;width:min(430px,100%);padding:22px 24px 18px;text-align:center;color:#F3E9D6;background:radial-gradient(90% 60% at 50% 38%,#3a2614,#1d130b 75%);border:1px solid rgba(201,154,59,.7);border-radius:14px;box-shadow:0 0 0 5px rgba(20,12,6,.9),0 0 0 6px rgba(201,154,59,.35),0 24px 60px rgba(0,0,0,.7)}',
+    '.tg-card h2{margin:0 36px;font:600 30px/1.1 "Cormorant Garamond",serif;color:#F7EBD3}[lang=ar] .tg-card h2{font-family:Amiri,serif;line-height:1.5}.tg-ring{width:min(250px,64vw,42vh);aspect-ratio:1;margin:4px auto 0}',
+    '.tg-box .nb{font:600 58px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;fill:#F7EBD3}[lang=ar] .tg-ring .nb{font-family:Amiri,serif}.tg-box .nl{font:600 14px/1 "Source Sans 3",sans-serif;fill:#D9C79F}',
+    '.tg-card p{margin:0}.tg-key{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;font:600 14px/1.3 "Source Sans 3",sans-serif;color:#D9C79F}.tg-key span{display:inline-flex;align-items:center;gap:6px}.tg-key b{width:11px;height:11px;border-radius:50%;background:#FFC65C;box-sizing:border-box}.tg-key .l{background:#A8322A;border:1.5px solid #F3D58A}.tg-key .m{background:#FFFDF4;border:2px solid #FFC65C}.tg-key .p{background:none;border:1.5px dashed #F3E2BC}',
+    '.tg-card .tg-ask{margin:12px 0 14px;font:600 21px/1.3 "Cormorant Garamond",serif}[lang=ar] .tg-card .tg-ask{font-family:Amiri,serif;line-height:1.6}.tg-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.agp .tg-acts .agp-btn{min-height:46px;padding:0 20px;font-size:15.5px}',
+    '.tg-card .tg-fine{margin-top:12px;font:400 14px/1.4 "Source Sans 3",sans-serif;color:#CDBD9C}.tg-card .tg-samp{margin-top:12px;padding-top:10px;border-top:1px solid rgba(201,154,59,.35);font:400 14px/1.4 "Source Sans 3",sans-serif;color:#E9C77B}',
+    '.tg-x{position:absolute;inset-inline-end:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#F3E2BC;font:400 26px/1 "Source Sans 3",sans-serif;cursor:pointer}.tg-x:focus-visible{outline:2px solid #F3D58A}',
     '.tg-t{font-weight:600}.tg-n{color:#CDBD9C;font-size:14px}.tg-b{display:flex;gap:8px;flex:none}',
-    '.agp .tg .agp-btn{min-height:36px}.agp .tg .tg-main{background:#F3D58A;color:#1F1A14;border-color:#F3D58A}.agp .tg .tg-main:hover,.agp .tg .tg-main:focus-visible{background:#FFE7A8}.agp .tg .agp-btn:focus-visible{outline:2px solid #F3D58A;outline-offset:2px}',
-    '@media (max-width:820px){.tg{padding:0 12px 10px;gap:8px 10px;flex-wrap:wrap}.tg-w{flex:1 1 200px}.agp .tg .agp-btn{min-height:44px}.tg.chosen{flex-wrap:nowrap}.tg.chosen .tg-w{flex:1 1 auto;min-width:0}.tg.chosen .tg-t{font-size:14px}}',
-    '@media (max-width:820px) and (max-height:640px) and (orientation:portrait){.tg-c{display:none}}',
-    '@media (max-height:520px){.tg{flex-wrap:nowrap;padding-bottom:6px}.tg-n{display:none}.tg-w{flex:0 1 auto}.agp .tg .agp-btn{min-height:36px}}',
+    '.agp .tg .agp-btn{min-height:36px}.agp .tg-main{background:#F3D58A;color:#1F1A14;border-color:#F3D58A}.agp .tg-main:hover,.agp .tg-main:focus-visible{background:#FFE7A8}.agp .tg .agp-btn:focus-visible,.agp .tg-acts .agp-btn:focus-visible{outline:2px solid #F3D58A;outline-offset:2px}',
+    '@media (max-width:820px){.tg{padding:0 12px 10px;gap:10px}.tg-w{flex:1 1 auto;min-width:0}.tg-t{font-size:14px}.agp .tg .agp-btn{min-height:44px}}',
+    '@media (max-width:360px){.tg-card{padding:16px 14px 14px}.tg-card h2{font-size:25px}.tg-ring{width:min(180px,32vh)}.tg-key{gap:6px 12px}.tg-card .tg-ask{margin:8px 0 10px;font-size:19px}.agp .tg-acts .agp-btn{padding:0 13px;font-size:14.5px}}',
+    '@media (max-height:520px){.tg{flex-wrap:nowrap;padding-bottom:6px}.tg-c{width:34px;height:34px}.tg-n{display:none}.tg-w{flex:0 1 auto}.agp .tg .agp-btn{min-height:36px}}',
     '#top .tg-home{font:600 14.5px/1.35 "Source Sans 3",sans-serif;color:#F3D58A;margin-top:3px}#top .tg-home.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFC24D;box-shadow:0 0 8px 2px rgba(255,190,80,.7);margin-inline-end:7px}',
     '@media (max-height:520px) and (max-width:950px) and (orientation:landscape){#top .tg-home{display:none}}',
-    '@media (prefers-reduced-motion:reduce){.tg-c i,.tg-c i:before{animation:none}}'
+    '@media (max-height:520px) and (min-width:600px){.tg-card{width:min(700px,100%);padding:14px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}.tg-card>*{grid-column:2}.tg-card .tg-ring{grid-column:1;grid-row:1/8;width:min(230px,60vh)}.tg-card .tg-ask{margin:6px 0 8px}.tg-card .tg-x{grid-column:auto}}',
+    '@media (prefers-reduced-motion:reduce){.tg-box,.tg-box *{animation:none!important}}'
   ].join('\n'); document.head.appendChild(css);
 
   var r0=document.querySelector('body>.agp');
