@@ -6917,5 +6917,148 @@ Midnight Praises</span>
   if (document.readyState === 'complete') { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); frames(); verse(); shelf(); } else window.addEventListener('load', function () { setTimeout(start, 300); sheen(); road(); explore(); wayIn(); chapters(); agios(); frames(); verse(); shelf(); });
 })(); // motion:end
 </script>
+<script>
+(function(){ // together:start  (praying the Agpeya together: see test-site/together/ and tools/together.js)
+  // Shows how many people are praying right now and invites the visitor to join them, or to pray quietly and not be counted.
+  // Nobody is counted until they choose to join. Only a number is shared: no names, no accounts.
+  // Live counts need CFG (the Supabase project's address and its public key, set up with together/supabase.sql).
+  // Until then nothing shows, except at ?together=preview, which uses sample numbers and says so.
+  var CFG={url:'', key:''};
+  var PREVIEW=/[?&]together=preview\b/.test(location.search);
+  if (window.__together || (!PREVIEW && !CFG.url)) return; window.__together=true;
+
+  var BEAT=45000, IDLE=45*60000, KEY='agpeya-together';
+  var data=null, choice=null, room=null, bar=null, inRoom=false, counted=false, touched=Date.now(), seq=0;
+  try { if (!PREVIEW) choice=(JSON.parse(localStorage.getItem(KEY)||'{}')).choice||null; } catch(e) {}
+
+  // a random number for this device, new every day
+  var mem={};
+  function myId(){
+    var day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()), o=mem;
+    try { o=JSON.parse(localStorage.getItem(KEY)||'{}'); } catch(e) {}
+    if (o.day!==day || !o.id){ o.day=day; o.id=uuid(); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) { mem=o; } }
+    return o.id;
+  }
+  function uuid(){ var b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; return [].map.call(b,function(x){ return (x+256).toString(16).slice(1); }).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-'); }
+  function keep(c){ choice=c; if (PREVIEW) return; try { var o=JSON.parse(localStorage.getItem(KEY)||'{}'); o.choice=c; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {} }
+
+  function send(state){
+    var n=++seq;
+    if (PREVIEW){ data={now:4+(state==='praying'?1:0), today:17+(state==='praying'?1:0)}; paint(); return; }
+    var body={p_state:state}; if (state!=='look') body.p_id=myId();
+    fetch(CFG.url+'/rest/v1/rpc/pray_together',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:CFG.key},body:JSON.stringify(body)})
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d){ if (n===seq){ data=d; paint(); } })
+      .catch(function(){ if (n===seq){ data=null; paint(); } }); // never show a number we are not sure of
+  }
+  function beat(){
+    if (document.hidden) return;                       // a closed or covered page is not someone praying
+    if (inRoom && choice==='join' && Date.now()-touched<IDLE){ counted=true; send('praying'); }
+    else { if (counted){ counted=false; send('left'); } else send('look'); }
+  }
+  function leave(){ if (counted){ counted=false; send('left'); } }
+
+  // ---- words ----
+  function pageAr(){ return document.documentElement.lang==='ar'; }
+  function roomAr(){ var b=room && room.querySelector('.agp-seg [data-l="ar"]'); return !!b && b.getAttribute('aria-pressed')==='true'; }
+  function dig(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function ppl(n){ return n===1?'1 person':n+' people'; }
+  function others(n){ return n===1?'1 other person':n+' others'; }
+  function say(ar){
+    var d=data||{now:0,today:0}, mine=counted?1:0, o=Math.max(0,d.now-mine), t=Math.max(0,d.today-mine);
+    if (choice==='join') return ar ? (o?'أنت تصلّي مع الجماعة. عدد المصلّين الآن: '+dig(o+1):'أنت تصلّي الآن، ومن يأتي بعدك لن يصلّي وحده.')
+                                   : (o?'You and '+others(o)+' are praying now.':'You are praying now. The next to come will not be alone.');
+    if (choice==='quiet') return ar ? 'تصلّي في الخفاء، ولا يُحسب حضورك.'+(o?' عدد المصلّين الآن: '+dig(o):'')
+                                    : 'You are praying quietly, not counted.'+(o?' '+(o===1?'1 person is':o+' people are')+' praying now.':'');
+    if (o) return ar ? 'عدد المصلّين الآن: '+dig(o)+'. هل تنضم إليهم؟' : ppl(o)+(o===1?' is':' are')+' praying now. Will you join them?';
+    if (t) return ar ? 'عدد من صلّوا هنا اليوم: '+dig(t)+'. هل تصلّي معنا؟' : ppl(t)+' prayed here today. Will you join them?';
+    return ar ? 'كن أول من يصلّي معنا اليوم.' : 'Be the first to pray with us today.';
+  }
+
+  // ---- inside the prayer room ----
+  function candles(){
+    var n=Math.min(7, data?data.now:0), h='';
+    for (var i=0;i<n;i++) h+='<i'+(counted && i===0?' class="me"':'')+' style="animation-delay:-'+(i*.7).toFixed(1)+'s"></i>';
+    return h;
+  }
+  function paint(){
+    if (bar){
+      var ar=roomAr(), b=function(act,en,arT,main){ return '<button type="button" class="agp-btn'+(main?' tg-main':'')+'" data-tg="'+act+'">'+(ar?arT:en)+'</button>'; };
+      var key=[ar,choice,counted,data&&data.now,data&&data.today].join();
+      if (bar._k!==key){
+        var had=bar.contains(document.activeElement);
+        bar._k=key; bar.hidden=!data; bar.classList.toggle('chosen',!!choice); bar.lang=ar?'ar':'en'; bar.dir=ar?'rtl':'ltr';
+        bar.querySelector('.tg-c').innerHTML=candles();
+        bar.querySelector('.tg-t').textContent=say(ar);
+        bar.querySelector('.tg-n').textContent=(PREVIEW?(ar?'أرقام تجريبية. ':'Sample numbers. '):'')+(choice?'':(ar?'يظهر العدد فقط، بدون أسماء.':'Only the number is shown, never your name.'));
+        bar.querySelector('.tg-b').innerHTML = choice==='join' ? b('quiet','Pray quietly','أصلّي في الخفاء') : choice==='quiet' ? b('join','Join in prayer','أنضم للصلاة')
+          : b('join','Join in prayer','أنضم للصلاة',true)+b('quiet','Pray quietly','أصلّي في الخفاء');
+        if (had){ var f=bar.querySelector('button'); if (f) f.focus({preventScroll:true}); }
+        fit();
+      }
+    }
+    home();
+  }
+  // the room measures its header when the window changes size: tell it only when our line changed the height
+  var lastH=0;
+  function fit(){ if (!inRoom) return; var h=bar.parentNode.offsetHeight; if (h!==lastH){ lastH=h; window.dispatchEvent(new Event('resize')); } }
+  function pick(e){
+    var t=e.target.closest('[data-tg]'); if (!t) return;
+    if (t.dataset.tg==='join'){ keep('join'); touched=Date.now(); beat(); }
+    else { keep('quiet'); counted=false; send('forget'); }
+    paint();
+  }
+  function enter(r){
+    room=r;
+    if (!bar){
+      bar=document.createElement('div'); bar.className='tg'; bar.hidden=true; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Praying together');
+      bar.innerHTML='<span class="tg-c" aria-hidden="true"></span><span class="tg-w"><span class="tg-t" role="status"></span> <span class="tg-n"></span></span><span class="tg-b"></span>';
+      bar.addEventListener('click',pick);
+      r.querySelector('.agp-head').appendChild(bar);
+      r.addEventListener('click',function(e){ if (e.target.closest('[data-l]')) setTimeout(paint,0); });
+      ['pointerdown','keydown','scroll','wheel'].forEach(function(k){ r.addEventListener(k,function(){ touched=Date.now(); },{capture:true,passive:true}); });
+    }
+    var sync=function(){
+      var now=r.classList.contains('open'); if (now===inRoom) return; inRoom=now;
+      if (now){ touched=Date.now(); lastH=0; bar._k=null; beat(); paint(); } else { leave(); paint(); }
+    };
+    new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['class']}); sync();
+  }
+
+  // ---- on the homepage's Agpeya card ----
+  function home(){
+    var ms=document.querySelector('#top .agp-entry .hx-ms'); if (!ms) return;
+    var s=ms.parentNode.querySelector('.tg-home'); if (!s){ s=document.createElement('span'); s.className='tg-home skip-ar'; ms.parentNode.insertBefore(s, ms.nextSibling); }
+    var ar=pageAr(), n=data?data.now:0, t=data?data.today:0;
+    var w = n ? (ar?'عدد المصلّين الآن: '+dig(n)+'. انضم إليهم':ppl(n)+(n===1?' is':' are')+' praying now. Join them') : t ? (ar?'عدد من صلّوا هنا اليوم: '+dig(t):ppl(t)+' prayed here today') : '';
+    if (w && PREVIEW) w+=ar?' (رقم تجريبي)':' (sample)';
+    if (s.textContent!==w) s.textContent=w; s.hidden=!w; s.classList.toggle('live',!!n);
+  }
+
+  var css=document.createElement('style'); css.textContent=[
+    '.tg{display:flex;align-items:center;justify-content:center;gap:8px 14px;padding:0 18px 12px;color:#F3E9D6;font:400 15px/1.35 "Source Sans 3",sans-serif}.tg[hidden],.tg-home[hidden]{display:none!important}',
+    '.tg-c{display:flex;gap:5px;align-items:flex-end;flex:none;padding-top:10px}.tg-c:empty{display:none}',
+    '.tg-c i{position:relative;width:5px;height:13px;border-radius:1.5px;background:linear-gradient(90deg,#CDBB92,#FBF4E2 45%,#B9A67C)}',
+    '.tg-c i:before{content:"";position:absolute;left:-1px;bottom:13px;width:7px;height:11px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 72%,#fff 0,#FFE9A0 30%,#FFB43C 62%,rgba(255,120,30,0) 100%);transform-origin:50% 100%;animation:inherit;animation-name:tgF;box-shadow:0 0 9px 2px rgba(255,180,80,.35)}',
+    '.tg-c i{animation:tgN 2.8s ease-in-out infinite}.tg-c i.me{height:18px}.tg-c i.me:before{bottom:18px}',
+    '@keyframes tgN{from,to{opacity:1}}@keyframes tgF{0%,100%{transform:scale(1) rotate(-2deg)}40%{transform:scale(.93,1.07) rotate(2deg)}70%{transform:scale(1.04,.95)}}',
+    '.tg-t{font-weight:600}.tg-n{color:#CDBD9C;font-size:14px}.tg-b{display:flex;gap:8px;flex:none}',
+    '.agp .tg .agp-btn{min-height:36px}.agp .tg .tg-main{background:#F3D58A;color:#1F1A14;border-color:#F3D58A}.agp .tg .tg-main:hover,.agp .tg .tg-main:focus-visible{background:#FFE7A8}.agp .tg .agp-btn:focus-visible{outline:2px solid #F3D58A;outline-offset:2px}',
+    '@media (max-width:820px){.tg{padding:0 12px 10px;gap:8px 10px;flex-wrap:wrap}.tg-w{flex:1 1 200px}.agp .tg .agp-btn{min-height:44px}.tg.chosen{flex-wrap:nowrap}.tg.chosen .tg-w{flex:1 1 auto;min-width:0}.tg.chosen .tg-t{font-size:14px}}',
+    '@media (max-width:820px) and (max-height:640px) and (orientation:portrait){.tg-c{display:none}}',
+    '@media (max-height:520px){.tg{flex-wrap:nowrap;padding-bottom:6px}.tg-n{display:none}.tg-w{flex:0 1 auto}.agp .tg .agp-btn{min-height:36px}}',
+    '#top .tg-home{font:600 14.5px/1.35 "Source Sans 3",sans-serif;color:#F3D58A;margin-top:3px}#top .tg-home.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFC24D;box-shadow:0 0 8px 2px rgba(255,190,80,.7);margin-inline-end:7px}',
+    '@media (max-height:520px) and (max-width:950px) and (orientation:landscape){#top .tg-home{display:none}}',
+    '@media (prefers-reduced-motion:reduce){.tg-c i,.tg-c i:before{animation:none}}'
+  ].join('\n'); document.head.appendChild(css);
+
+  var r0=document.querySelector('body>.agp');
+  if (r0) enter(r0); else { var mo=new MutationObserver(function(){ var r=document.querySelector('body>.agp'); if (r){ mo.disconnect(); enter(r); } }); mo.observe(document.body,{childList:true}); }
+  new MutationObserver(home).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']});
+  document.addEventListener('visibilitychange',function(){ if (!document.hidden) beat(); });
+  window.addEventListener('pagehide',leave);
+  setInterval(beat,BEAT); if (!inRoom) beat();
+})(); // together:end
+</script>
 </body>
 </html>
